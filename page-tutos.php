@@ -1,11 +1,99 @@
 <?php
-declare(strict_types=1);
- 
-require_once __DIR__ . '/config.php';
- 
-$pdo = getPDO();
-?>
+session_start();
+require_once __DIR__ . '/bdd.php';
 
+// Valeur de `creation.statut` pour un tutoriel visible publiquement
+// (le défaut en base est 'brouillon'). Adapte-la si tu utilises un autre mot.
+const STATUT_PUBLIE = 'publie';
+const NB_PAR_SECTION = 8;
+
+require_once __DIR__ . '/fonctions/e.php';
+require_once __DIR__ . '/fonctions/valeursDistinctes.php';
+require_once __DIR__ . '/fonctions/chargerCreations.php';
+require_once __DIR__ . '/fonctions/afficherSection.php';
+require_once __DIR__ . '/fonctions/afficherSelect.php';
+
+// Utilisateur connecté (null si visiteur)
+$idUtilisateur = isset($_SESSION['idUtilisateur']) ? (int) $_SESSION['idUtilisateur'] : null;
+
+/* =========================================================
+   1. Valeurs possibles des filtres (lues dans la base)
+   ========================================================= */
+$options = [
+    'dimension'  => valeursDistinctes($pdo, 'dimension'),
+    'difficulte' => valeursDistinctes($pdo, 'difficulte'),
+    'taille'     => valeursDistinctes($pdo, 'taille'),
+];
+
+// Tranches de temps (tempsEstime est supposé en minutes)
+$tranchesTemps = [
+    'court' => ['libelle' => 'Moins d\'1 h', 'sql' => 'c.tempsEstime < 60'],
+    'moyen' => ['libelle' => '1 h à 3 h',    'sql' => 'c.tempsEstime BETWEEN 60 AND 180'],
+    'long'  => ['libelle' => 'Plus de 3 h',  'sql' => 'c.tempsEstime > 180'],
+];
+
+/* =========================================================
+   2. Lecture et validation des filtres envoyés (GET)
+   ========================================================= */
+$filtres = [
+    'q'          => trim($_GET['q'] ?? ''),
+    'dimension'  => $_GET['dimension']  ?? '',
+    'difficulte' => $_GET['difficulte'] ?? '',
+    'taille'     => $_GET['taille']     ?? '',
+    'temps'      => $_GET['temps']      ?? '',
+];
+
+// On n'accepte que des valeurs qui existent vraiment
+foreach (['dimension', 'difficulte', 'taille'] as $cle) {
+    if (!in_array($filtres[$cle], $options[$cle], true)) {
+        $filtres[$cle] = '';
+    }
+}
+if (!isset($tranchesTemps[$filtres['temps']])) {
+    $filtres['temps'] = '';
+}
+
+$aucunFiltre = !array_filter($filtres);
+
+/* =========================================================
+   3. Contenu de chaque section
+   ========================================================= */
+
+// Structures classiques : les presets
+$classiques = chargerCreations($pdo, $filtres, $tranchesTemps, 'c.estPreset = 1', [], 'c.titre ASC');
+
+// Les plus populaires : nombre de « j'aime », puis nombre de visites
+$populaires = chargerCreations($pdo, $filtres, $tranchesTemps, '', [], 'nbAimes DESC, nbVisites DESC, c.dateCreation DESC');
+
+$recommandations = [];
+$favoris = [];
+
+if ($idUtilisateur !== null) {
+    // Mes recommandations : thèmes favoris ou niveau de l'utilisateur,
+    // hors de ses propres créations et de ses favoris
+    $recommandations = chargerCreations(
+        $pdo, $filtres, $tranchesTemps,
+        'c.idUtilisateur <> ?
+         AND (c.categorie IN (SELECT tf.theme FROM themefavori tf WHERE tf.idUtilisateur = ?)
+              OR c.difficulte = (SELECT p.niveau FROM preference p WHERE p.idUtilisateur = ?))
+         AND c.idCreation NOT IN (SELECT f.idCreation FROM favori f WHERE f.idUtilisateur = ?)',
+        [$idUtilisateur, $idUtilisateur, $idUtilisateur, $idUtilisateur],
+        'nbAimes DESC, c.dateCreation DESC'
+    );
+
+    // Favoris : les plus récemment ajoutés d'abord
+    $favoris = chargerCreations(
+        $pdo, $filtres, $tranchesTemps,
+        'f.idUtilisateur = ?', [$idUtilisateur],
+        'f.dateAjout DESC',
+        'JOIN favori f ON f.idCreation = c.idCreation'
+    );
+}
+
+// Pour les selects : clé = valeur envoyée, valeur = texte affiché
+$listeSimple = fn(array $v) => array_combine($v, $v) ?: [];
+$listeTemps  = array_map(fn($t) => $t['libelle'], $tranchesTemps);
+?>
 <!DOCTYPE html>
 <html lang="fr">
     <head>
@@ -22,73 +110,41 @@ $pdo = getPDO();
 
   <div class="tutos__entete">
     <h1 class="tutos__titre">Tutoriels de la communauté</h1>
-    <button type="button" class="btn-partager">+ Partager un tutoriel</button>
+    <a class="btn-partager" href="<?= $idUtilisateur ? 'partager.php' : 'connexion.php' ?>">+ Partager un tutoriel</a>
   </div>
 
-  <div class="filtres">
-    <input type="search" class="filtres__recherche" placeholder="Recherche..." aria-label="Rechercher un tutoriel">
-    <button type="button" class="filtre filtre--actif">Tout</button>
-    <button type="button" class="filtre">Dimension ▾</button>
-    <button type="button" class="filtre">Difficulté ▾</button>
-    <button type="button" class="filtre">Taille ▾</button>
-    <button type="button" class="filtre">Temps de construction ▾</button>
-  </div>
+  <form class="filtres" method="get" action="tutos.php">
+    <input type="search" name="q" class="filtres__recherche" placeholder="Recherche..."
+           aria-label="Rechercher un tutoriel" value="<?= e($filtres['q']) ?>">
+    <a href="tutos.php" class="filtre<?= $aucunFiltre ? ' filtre--actif' : '' ?>">Tout</a>
+    <?php
+      afficherSelect('dimension',  'Dimension',  $listeSimple($options['dimension']),  $filtres['dimension']);
+      afficherSelect('difficulte', 'Difficulté', $listeSimple($options['difficulte']), $filtres['difficulte']);
+      afficherSelect('taille',     'Taille',     $listeSimple($options['taille']),     $filtres['taille']);
+      afficherSelect('temps',      'Temps de construction', $listeTemps,              $filtres['temps']);
+    ?>
+    <noscript><button type="submit" class="filtre">Filtrer</button></noscript>
+  </form>
 
-    <!-- ===== Structures classiques ===== -->
-  <section class="section">
-    <h2 class="section__titre">Structures classiques</h2>
-    <div class="grille">
-      <article class="carte">
-        <div class="carte__apercu">Capture / aperçu 3D</div>
-        <div class="carte__corps">
-          <span class="badge">preset</span>
-          <h3 class="carte__titre">Village</h3>
-          <p class="carte__meta">Overworld · Facile · ~1 h</p>
-        </div>
-      </article>
-  </section>
+  <!-- ===== Structures classiques ===== -->
+  <?php afficherSection('Structures classiques', $classiques, 'Aucune structure classique ne correspond à ta recherche.'); ?>
 
   <!-- ===== Les plus populaires ===== -->
-  <section class="section">
-    <h2 class="section__titre">Les plus populaires</h2>
-    <div class="grille">
-      <article class="carte">
-        <div class="carte__apercu">Capture / aperçu 3D</div>
-        <div class="carte__corps">
-          <span class="badge">preset</span>
-          <h3 class="carte__titre">Village</h3>
-          <p class="carte__meta">Overworld · Facile · ~1 h</p>
-        </div>
-      </article>
-  </section>
+  <?php afficherSection('Les plus populaires', $populaires, 'Aucun tutoriel ne correspond à ta recherche.'); ?>
 
-   <!-- ===== Mes recommandations ===== -->
-  <section class="section">
-    <h2 class="section__titre">Mes recommandations</h2>
-    <div class="grille">
-      <article class="carte">
-        <div class="carte__apercu">Capture / aperçu 3D</div>
-        <div class="carte__corps">
-          <span class="badge">preset</span>
-          <h3 class="carte__titre">Village</h3>
-          <p class="carte__meta">Overworld · Facile · ~1 h</p>
-        </div>
-      </article>
-  </section>
+  <?php if ($idUtilisateur !== null): ?>
+    <!-- ===== Mes recommandations ===== -->
+    <?php afficherSection('Mes recommandations', $recommandations, 'Ajoute des thèmes favoris dans ton profil pour recevoir des recommandations.'); ?>
 
-  <!-- ===== Favoris ===== -->
-  <section class="section">
-    <h2 class="section__titre">Favoris</h2>
-    <div class="grille">
-      <article class="carte">
-        <div class="carte__apercu">Capture / aperçu 3D</div>
-        <div class="carte__corps">
-          <span class="badge">preset</span>
-          <h3 class="carte__titre">Village</h3>
-          <p class="carte__meta">Overworld · Facile · ~1 h</p>
-        </div>
-      </article>
-  </section>
+    <!-- ===== Favoris ===== -->
+    <?php afficherSection('Favoris', $favoris, 'Tu n\'as encore aucun tutoriel en favori.'); ?>
+  <?php else: ?>
+    <section class="section">
+      <h2 class="section__titre">Mes recommandations et favoris</h2>
+      <p class="section__vide"><a href="connexion.php">Connecte-toi</a> pour voir tes recommandations et tes favoris.</p>
+    </section>
+  <?php endif; ?>
+
 </main>
         <footer>
 
