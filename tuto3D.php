@@ -2,6 +2,8 @@
 session_start();
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/constantes.php';
+require_once __DIR__ . '/fonctions/chargerPreferences.php';
+require_once __DIR__ . '/fonctions/attributsPreferences.php';
 
 require_once __DIR__ . '/fonctions/e.php';
 require_once __DIR__ . '/fonctions/formaterDuree.php';
@@ -81,9 +83,12 @@ if ($tuto) {
 } else {
     http_response_code(404);
 }
+
+// Préférences d'affichage (valeurs par défaut pour un visiteur)
+$preferences = chargerPreferences($pdo, $idUtilisateur);
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html <?= attributsPreferences($preferences) ?>>
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -250,7 +255,8 @@ if ($tuto) {
     </section>
 
     <!-- ===== Visionneuse 3D ===== -->
-    <div class="visionneuse" id="visionneuse" data-fichier="<?= e($tuto['fichierNbt']) ?>">
+    <div class="visionneuse" id="visionneuse" data-fichier="<?= e($tuto['fichierNbt']) ?>"
+         data-chargement="<?= $preferences['economieDonnees'] ? 'clic' : 'auto' ?>">
       <div class="visionneuse__aide" id="aide3d">
         <p>Glisse pour tourner · molette pour zoomer · double-clic pour avancer</p>
         <p>Au clavier : flèches pour tourner, + et - pour zoomer</p>
@@ -261,6 +267,8 @@ if ($tuto) {
               aria-describedby="aide3d"></canvas>
 
       <p class="visionneuse__etat" id="etat3d" role="status">Chargement de l'aperçu 3D…</p>
+      <!-- Mode économie de données : la 3D ne se charge qu'à la demande -->
+      <button type="button" class="btn btn--principal visionneuse__charger" id="btnCharger3d" hidden>Charger la vue 3D</button>
 
       <!-- Vue Minecraft : viseur et aide, affichés pendant le déplacement -->
       <div class="hud-minecraft" id="hudMinecraft" hidden>

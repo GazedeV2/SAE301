@@ -440,6 +440,13 @@ function surPerteFocus() {
   touches.clear(); // évite qu'une touche reste « enfoncée » en changeant de fenêtre
 }
 
+// --- Mode économie de données ---
+function surClicCharger3d(e) {
+  e.currentTarget.hidden = true;
+  afficherEtat('Chargement de l\'aperçu 3D…');
+  initialiserVisionneuse();
+}
+
 // --- Mode tutoriel ---
 function surClicLancerTuto(e) {
   e.currentTarget.hidden = true;
@@ -507,6 +514,9 @@ function setupListeners() {
   window.addEventListener('blur', surPerteFocus);
   window.addEventListener('resize', surRedimensionnement);
 
+  // Mode économie de données
+  document.getElementById('btnCharger3d').addEventListener('click', surClicCharger3d);
+
   // Mode tutoriel
   document.getElementById('btnLancerTuto').addEventListener('click', surClicLancerTuto);
   document.getElementById('btnQuitterTuto').addEventListener('click', surClicQuitterTuto);
@@ -560,5 +570,15 @@ async function initialiserVisionneuse() {
   }
 }
 
+// Mode économie de données : on attend un clic avant de télécharger la 3D
+function demarrerVisionneuse() {
+  if (document.getElementById('visionneuse').dataset.chargement === 'clic') {
+    document.getElementById('btnCharger3d').hidden = false;
+    afficherEtat('Mode économie de données : la vue 3D (quelques Mo) se charge à la demande.');
+  } else {
+    initialiserVisionneuse();
+  }
+}
+
 window.addEventListener('load', setupListeners);
-window.addEventListener('load', initialiserVisionneuse);
+window.addEventListener('load', demarrerVisionneuse);
