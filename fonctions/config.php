@@ -20,8 +20,4 @@ try {
             PDO::ATTR_EMULATE_PREPARES   => false, // vraies requêtes préparées côté MariaDB
         ]
     );
-} catch (PDOException $e) {
-    // En développement local uniquement : affiche l'erreur pour déboguer.
-    // À ne jamais laisser ainsi une fois le site mis en ligne.
-    die('Connexion à la base de données impossible : ' . $e->getMessage());
 }
