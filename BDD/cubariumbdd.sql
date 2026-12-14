@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : lun. 14 déc. 2026 à 09:41
+-- Généré le : lun. 14 déc. 2026 à 17:20
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -20,9 +20,6 @@ SET time_zone = "+00:00";
 --
 -- Base de données : `cubariumbdd`
 --
-
-CREATE DATABASE IF NOT EXISTS `cubariumbdd` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `cubariumbdd`;
 
 -- --------------------------------------------------------
 
@@ -96,6 +93,23 @@ CREATE TABLE `creation` (
   `dateCreation` datetime NOT NULL DEFAULT current_timestamp(),
   `idUtilisateur` int(11) NOT NULL
 ) ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `decision`
+--
+
+CREATE TABLE `decision` (
+  `idDecision` int(11) NOT NULL,
+  `action` varchar(30) NOT NULL,
+  `typeCible` varchar(20) NOT NULL,
+  `cible` varchar(255) NOT NULL,
+  `nbSignalements` int(11) NOT NULL,
+  `motifs` text DEFAULT NULL,
+  `dateDecision` datetime NOT NULL DEFAULT current_timestamp(),
+  `idAdmin` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -246,6 +260,13 @@ ALTER TABLE `creation`
   ADD KEY `idx_creation_statut` (`statut`);
 
 --
+-- Index pour la table `decision`
+--
+ALTER TABLE `decision`
+  ADD PRIMARY KEY (`idDecision`),
+  ADD KEY `fk_decision_admin` (`idAdmin`);
+
+--
 -- Index pour la table `favori`
 --
 ALTER TABLE `favori`
@@ -322,6 +343,12 @@ ALTER TABLE `creation`
   MODIFY `idCreation` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT pour la table `decision`
+--
+ALTER TABLE `decision`
+  MODIFY `idDecision` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT pour la table `notification`
 --
 ALTER TABLE `notification`
@@ -374,6 +401,12 @@ ALTER TABLE `contient`
 --
 ALTER TABLE `creation`
   ADD CONSTRAINT `fk_creation_utilisateur` FOREIGN KEY (`idUtilisateur`) REFERENCES `utilisateur` (`idUtilisateur`) ON DELETE CASCADE;
+
+--
+-- Contraintes pour la table `decision`
+--
+ALTER TABLE `decision`
+  ADD CONSTRAINT `fk_decision_admin` FOREIGN KEY (`idAdmin`) REFERENCES `utilisateur` (`idUtilisateur`) ON DELETE SET NULL;
 
 --
 -- Contraintes pour la table `favori`
