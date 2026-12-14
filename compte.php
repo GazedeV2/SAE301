@@ -110,7 +110,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
       <div class="profil__texte">
         <h1 class="profil__pseudo">
           <?= e($utilisateur['pseudo']) ?>
-          <a href="parametres.php" class="profil__parametres" aria-label="Paramètres du compte"></a>
+          <a href="parametres-compte.php" class="profil__parametres" aria-label="Paramètres du compte"></a>
         </h1>
         <p class="profil__infos"><?= e(implode(' · ', $infos)) ?></p>
       </div>
