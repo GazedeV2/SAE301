@@ -4,6 +4,9 @@ import { creerMatriceVue } from './creerMatriceVue.js';
 import { structureJusquA } from './structureJusquA.js';
 import { compterBlocsCouche } from './compterBlocsCouche.js';
 import { formaterStacks } from './formaterStacks.js';
+import { creerMatriceVuePremierePersonne } from './creerMatriceVuePremierePersonne.js';
+import { creerGrilleCollision } from './creerGrilleCollision.js';
+import { deplacerJoueur, degagerJoueur } from './deplacerJoueur.js';
 
 /* =========================================================
    Réglages
@@ -12,6 +15,12 @@ const VITESSE_SOURIS   = 0.01;               // radians par pixel glissé
 const PAS_CLAVIER      = 0.1;                // radians par appui sur une flèche
 const FACTEUR_ZOOM     = 1.2;                // zoom des boutons, du clavier et du double-clic
 const INCLINAISON_MAX  = Math.PI / 2 - 0.05; // évite de passer sous la structure
+const SENSIBILITE_SOURIS = 0.0025;           // vue Minecraft : radians par pixel
+const DELAI_DOUBLE_ESPACE = 300;             // ms entre deux appuis pour basculer le vol
+const TOUCHES_JEU = new Set([
+  'KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'ShiftRight',
+  'ControlLeft', 'ControlRight', 'KeyF',
+]);
 
 /* =========================================================
    Données partagées entre les gestionnaires
@@ -29,6 +38,15 @@ let compteursAffiches = null;   // null = matériaux de toute la structure
 let materiauxDeplies = false;
 let glissement = null;          // dernière position du pointeur pendant un glisser
 let dessinPrevu = false;
+
+// Vue « Minecraft » (première personne)
+let estSolide = () => false;    // collisions de la structure affichée
+let modeMinecraft = false;
+let joueur = null;
+const touches = new Set();      // touches enfoncées (e.code)
+let idBoucle = null;
+let dernierTemps = 0;
+let dernierEspace = 0;
 
 /* =========================================================
    Affichage 3D
@@ -52,7 +70,15 @@ function dessiner() {
   dessinPrevu = false;
   gl.clearColor(0, 0, 0, 0); // fond transparent : on voit le fond de la page
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  rendu.drawStructure(creerMatriceVue(camera, taille));
+  const vue = modeMinecraft ? creerMatriceVuePremierePersonne(joueur) : creerMatriceVue(camera, taille);
+  rendu.drawStructure(vue);
+}
+
+// Change la structure dessinée (et ses collisions)
+function changerStructure(structure) {
+  estSolide = creerGrilleCollision(structure);
+  rendu.setStructure(structure);
+  if (modeMinecraft) degagerJoueur(joueur, estSolide);
 }
 
 // On ne redessine qu'une fois par image, et seulement quand quelque chose change
@@ -121,7 +147,7 @@ function afficherCouche(couche) {
   const nbCouches = taille[1];
   coucheActuelle = Math.min(nbCouches, Math.max(1, couche));
 
-  rendu.setStructure(structureJusquA(structureComplete, coucheActuelle));
+  changerStructure(structureJusquA(structureComplete, coucheActuelle));
 
   document.getElementById('curseurCouche').value = coucheActuelle;
   document.getElementById('libelleCouche').textContent = `Couche ${coucheActuelle} sur ${nbCouches}`;
@@ -136,7 +162,7 @@ function afficherCouche(couche) {
 function quitterTutoriel() {
   coucheActuelle = null;
   compteursAffiches = null;
-  rendu.setStructure(structureComplete);
+  changerStructure(structureComplete);
 
   document.getElementById('barreTuto').hidden = true;
   document.getElementById('btnLancerTuto').hidden = false;
@@ -144,6 +170,60 @@ function quitterTutoriel() {
 
   majMateriaux();
   demanderDessin();
+}
+
+/* =========================================================
+   Vue « Minecraft » : déplacement à la première personne
+   ========================================================= */
+function creerJoueur() {
+  // Départ devant la structure, les pieds sur le sol invisible, regard vers elle
+  const nouveau = {
+    x: taille[0] / 2, y: 0, z: taille[2] + 3,
+    lacet: 0, tangage: 0.15,
+    vitesseY: 0, auSol: true, vole: false,
+  };
+  degagerJoueur(nouveau, estSolide);
+  return nouveau;
+}
+
+function afficherModeDeplacement() {
+  document.getElementById('modeDeplacement').textContent = joueur.vole ? 'Mode : vol' : 'Mode : marche';
+}
+
+function basculerVol() {
+  joueur.vole = !joueur.vole;
+  joueur.vitesseY = 0;
+  afficherModeDeplacement();
+}
+
+function boucleMinecraft(temps) {
+  const duree = Math.min((temps - dernierTemps) / 1000, 0.05); // au plus 50 ms par image
+  dernierTemps = temps;
+
+  deplacerJoueur(joueur, touches, duree, estSolide);
+  dessiner();
+
+  if (modeMinecraft) idBoucle = requestAnimationFrame(boucleMinecraft);
+}
+
+function entrerModeMinecraft() {
+  modeMinecraft = true;
+  if (!joueur) joueur = creerJoueur(); // on reprend où l'on s'était arrêté
+  afficherModeDeplacement();
+  document.getElementById('visionneuse').classList.add('visionneuse--minecraft');
+  document.getElementById('hudMinecraft').hidden = false;
+
+  dernierTemps = performance.now();
+  idBoucle = requestAnimationFrame(boucleMinecraft);
+}
+
+function sortirModeMinecraft() {
+  modeMinecraft = false;
+  touches.clear();
+  cancelAnimationFrame(idBoucle);
+  document.getElementById('visionneuse').classList.remove('visionneuse--minecraft');
+  document.getElementById('hudMinecraft').hidden = true;
+  demanderDessin(); // retour à la vue orbitale
 }
 
 /* =========================================================
@@ -237,7 +317,7 @@ async function surClicCopier(e) {
 
 // --- Souris et clavier sur la vue 3D ---
 function surPointeurBas(e) {
-  if (e.button !== 0) return;
+  if (e.button !== 0 || modeMinecraft) return;
   glissement = { x: e.clientX, y: e.clientY };
   e.currentTarget.setPointerCapture(e.pointerId);
 }
@@ -257,14 +337,17 @@ function surPointeurHaut(e) {
 
 function surMolette(e) {
   e.preventDefault(); // empêche la page de défiler
+  if (modeMinecraft) return;
   zoomer(Math.exp(e.deltaY * 0.001));
 }
 
 function surDoubleClic() {
+  if (modeMinecraft) return;
   zoomer(1 / FACTEUR_ZOOM); // « avancer » vers la structure
 }
 
 function surToucheVisionneuse(e) {
+  if (modeMinecraft) return; // le clavier sert alors à se déplacer
   const actions = {
     ArrowLeft:  () => tourner(-PAS_CLAVIER, 0),
     ArrowRight: () => tourner(PAS_CLAVIER, 0),
@@ -311,6 +394,50 @@ function surClicZoomPlus() {
 
 function surClicZoomMoins() {
   zoomer(FACTEUR_ZOOM);
+}
+
+// --- Vue Minecraft ---
+function surClicVueMinecraft() {
+  // Cache le curseur : la souris oriente alors le regard (Échap pour sortir)
+  document.getElementById('canvas3d').requestPointerLock();
+}
+
+function surChangementVerrouillage() {
+  const verrouille = document.pointerLockElement === document.getElementById('canvas3d');
+  if (verrouille && !modeMinecraft) entrerModeMinecraft();
+  if (!verrouille && modeMinecraft) sortirModeMinecraft();
+}
+
+function surMouvementSouris(e) {
+  if (!modeMinecraft) return;
+  joueur.lacet += e.movementX * SENSIBILITE_SOURIS;
+  joueur.tangage = Math.min(INCLINAISON_MAX, Math.max(-INCLINAISON_MAX,
+    joueur.tangage + e.movementY * SENSIBILITE_SOURIS));
+}
+
+function surToucheEnfoncee(e) {
+  if (!modeMinecraft || !TOUCHES_JEU.has(e.code)) return;
+  e.preventDefault(); // évite le défilement de la page (Espace) et les raccourcis
+
+  if (!e.repeat && e.code === 'KeyF') basculerVol();
+  if (!e.repeat && e.code === 'Space') {
+    // Double appui sur Espace : bascule marche / vol, comme en créatif
+    if (e.timeStamp - dernierEspace < DELAI_DOUBLE_ESPACE) {
+      basculerVol();
+      dernierEspace = 0;
+    } else {
+      dernierEspace = e.timeStamp;
+    }
+  }
+  touches.add(e.code);
+}
+
+function surToucheRelachee(e) {
+  touches.delete(e.code);
+}
+
+function surPerteFocus() {
+  touches.clear(); // évite qu'une touche reste « enfoncée » en changeant de fenêtre
 }
 
 // --- Mode tutoriel ---
@@ -370,6 +497,14 @@ function setupListeners() {
   document.getElementById('btnZoomPlus').addEventListener('click', surClicZoomPlus);
   document.getElementById('btnZoomMoins').addEventListener('click', surClicZoomMoins);
   document.addEventListener('fullscreenchange', surChangementPleinEcran);
+
+  // Vue Minecraft
+  document.getElementById('btnVueMinecraft').addEventListener('click', surClicVueMinecraft);
+  document.addEventListener('pointerlockchange', surChangementVerrouillage);
+  document.addEventListener('mousemove', surMouvementSouris);
+  document.addEventListener('keydown', surToucheEnfoncee);
+  document.addEventListener('keyup', surToucheRelachee);
+  window.addEventListener('blur', surPerteFocus);
   window.addEventListener('resize', surRedimensionnement);
 
   // Mode tutoriel
@@ -408,11 +543,16 @@ async function initialiserVisionneuse() {
     taille = [...structureComplete.getSize()];
 
     rendu = new StructureRenderer(gl, structureComplete, ressources);
+    estSolide = creerGrilleCollision(structureComplete);
     ajusterTailleCanvas();
     recentrerCamera();
 
     document.getElementById('curseurCouche').max = taille[1];
     document.getElementById('btnLancerTuto').disabled = false;
+    // La vue Minecraft demande une souris et un clavier (pas de tactile seul)
+    const btnVueMinecraft = document.getElementById('btnVueMinecraft');
+    btnVueMinecraft.disabled = false;
+    btnVueMinecraft.hidden = !('requestPointerLock' in canvas) || !matchMedia('(any-pointer: fine)').matches;
     afficherEtat('');
   } catch (erreur) {
     console.error(erreur);

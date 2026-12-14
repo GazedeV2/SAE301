@@ -262,7 +262,18 @@ if ($tuto) {
 
       <p class="visionneuse__etat" id="etat3d" role="status">Chargement de l'aperçu 3D…</p>
 
+      <!-- Vue Minecraft : viseur et aide, affichés pendant le déplacement -->
+      <div class="hud-minecraft" id="hudMinecraft" hidden>
+        <span class="hud-minecraft__viseur" aria-hidden="true">+</span>
+        <p class="hud-minecraft__mode" id="modeDeplacement" aria-live="polite">Mode : marche</p>
+        <p class="hud-minecraft__aide">
+          ZQSD : se déplacer · Souris : regarder · Espace : sauter / monter · Maj : descendre ·
+          F ou double Espace : voler / marcher · Ctrl : courir · Échap : quitter
+        </p>
+      </div>
+
       <div class="visionneuse__outils">
+        <button type="button" class="btn-outil" id="btnVueMinecraft" disabled>Vue Minecraft</button>
         <button type="button" class="btn-outil" id="btnPleinEcran">Plein écran</button>
         <button type="button" class="btn-outil btn-outil--recentrer" id="btnRecentrer" aria-label="Recentrer la vue"></button>
         <button type="button" class="btn-outil" id="btnZoomPlus" aria-label="Zoomer">+</button>
