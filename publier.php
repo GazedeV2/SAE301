@@ -47,7 +47,8 @@ if ($idCreation) {
     }
 }
 $modification = $existante !== null;
-$dejaPublie   = $modification && $existante['statut'] === STATUT_PUBLIE;
+$dejaPublie   = $modification && in_array($existante['statut'], [STATUT_PUBLIE, STATUT_MASQUE], true);
+$estMasque    = $modification && $existante['statut'] === STATUT_MASQUE;
 
 // Captures déjà enregistrées : la miniature d'un côté, les autres de l'autre
 $miniatureExistante = null;
@@ -226,7 +227,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'taille'        => $nouveauNbt || !$modification ? ($taille ?: null) : $existante['taille'],
                     'tempsEstime'   => $valeurs['tempsEstime'] !== '' ? (int) $valeurs['tempsEstime'] : null,
                     'lienVideo'     => $valeurs['lienVideo'] ?: null,
-                    'statut'        => $publier ? STATUT_PUBLIE : STATUT_BROUILLON,
+                    // Masqué après signalements : seul un admin peut le rendre de nouveau visible
+                    'statut'        => $estMasque ? STATUT_MASQUE : ($publier ? STATUT_PUBLIE : STATUT_BROUILLON),
                     'idUtilisateur' => $idUtilisateur,
                 ];
 
@@ -286,6 +288,13 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
     <h1 class="publier__titre"><?= $titrePage ?></h1>
     <a href="aide-publication.php" class="lien-aide">Comment publier mon tutoriel ?</a>
   </div>
+
+  <?php if ($estMasque): ?>
+    <p class="alerte alerte--info">
+      Ce tutoriel est masqué suite à des signalements. Tu peux le corriger :
+      un administrateur décidera ensuite de le rendre de nouveau visible.
+    </p>
+  <?php endif; ?>
 
   <?php if ($erreurs): ?>
     <div class="alerte alerte--erreur" role="alert">
