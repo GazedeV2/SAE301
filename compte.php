@@ -2,6 +2,8 @@
 session_start();
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/constantes.php';
+require_once __DIR__ . '/fonctions/chargerPreferences.php';
+require_once __DIR__ . '/fonctions/attributsPreferences.php';
 
 require_once __DIR__ . '/fonctions/e.php';
 require_once __DIR__ . '/fonctions/jetonCsrf.php';
@@ -72,9 +74,12 @@ $messages = [
     'erreur'   => ['erreur', 'La suppression a échoué, réessaie.'],
 ];
 $message = $messages[$_GET['message'] ?? ''] ?? null;
+
+// Préférences d'affichage (valeurs par défaut pour un visiteur)
+$preferences = chargerPreferences($pdo, $idUtilisateur);
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html <?= attributsPreferences($preferences) ?>>
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
