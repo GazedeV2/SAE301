@@ -57,7 +57,7 @@ $compteurs = compterCreationsParStatut($pdo, $idUtilisateur);
 $creations = chargerCreationsAuteur(
     $pdo,
     $idUtilisateur,
-    $onglet === 'brouillons' ? STATUT_BROUILLON : STATUT_PUBLIE
+    $onglet === 'brouillons' ? [STATUT_BROUILLON] : [STATUT_PUBLIE, STATUT_MASQUE] // un tutoriel masqué reste dans « Publiés »
 );
 $jeton = jetonCsrf();
 
@@ -110,7 +110,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
       <div class="profil__texte">
         <h1 class="profil__pseudo">
           <?= e($utilisateur['pseudo']) ?>
-          <a href="parametres-compte.php" class="profil__parametres" aria-label="Paramètres du compte"></a>
+          <a href="parametres.php" class="profil__parametres" aria-label="Paramètres du compte"></a>
         </h1>
         <p class="profil__infos"><?= e(implode(' · ', $infos)) ?></p>
       </div>
@@ -124,7 +124,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
     <a href="compte.php?onglet=publies"
        class="onglet<?= $onglet === 'publies' ? ' onglet--actif' : '' ?>"
        <?= $onglet === 'publies' ? 'aria-current="page"' : '' ?>>
-      Publiés (<?= $compteurs[STATUT_PUBLIE] ?>)
+      Publiés (<?= $compteurs[STATUT_PUBLIE] + $compteurs[STATUT_MASQUE] ?>)
     </a>
     <a href="compte.php?onglet=brouillons"
        class="onglet<?= $onglet === 'brouillons' ? ' onglet--actif' : '' ?>"
