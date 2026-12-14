@@ -15,6 +15,8 @@ Arborescence claire et répartie en fichiers.
 
 JS : camelCase et événementiel ; bien utiliser la méthode SetupListeners et seulement la lancer après le load de la page.
 
+Bibliothèque JS utilisé : NBTify pour l'extraction des données du .nbt et Deepslate pour l'affichage 3D.
+
 Accessibilité : donner un nom alternatif aux images en français.
 
 Responsive : utiliser les flexbox et ensuite les media queries.
