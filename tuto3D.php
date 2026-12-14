@@ -10,6 +10,7 @@ require_once __DIR__ . '/fonctions/formaterDuree.php';
 require_once __DIR__ . '/fonctions/jetonCsrf.php';
 require_once __DIR__ . '/fonctions/verifierJetonCsrf.php';
 require_once __DIR__ . '/fonctions/chargerTutoriel.php';
+require_once __DIR__ . '/fonctions/estAdmin.php';
 require_once __DIR__ . '/fonctions/chargerMateriaux.php';
 require_once __DIR__ . '/fonctions/chargerCaptures.php';
 require_once __DIR__ . '/fonctions/enregistrerVisite.php';
@@ -26,7 +27,7 @@ $idUtilisateur = isset($_SESSION['idUtilisateur']) ? (int) $_SESSION['idUtilisat
 $idCreation    = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: 0;
 $adresseTuto   = 'tuto.php?id=' . $idCreation;
 
-$tuto = $idCreation ? chargerTutoriel($pdo, $idCreation, $idUtilisateur) : null;
+$tuto = $idCreation ? chargerTutoriel($pdo, $idCreation, $idUtilisateur, estAdmin($pdo, $idUtilisateur)) : null;
 
 /* =========================================================
    Actions « J'aime » et « Favori » (formulaires POST)
@@ -115,7 +116,9 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
   <?php elseif (isset($_GET['brouillon'])): ?>
     <p class="alerte alerte--info" role="status">Ton brouillon est enregistré.</p>
   <?php endif; ?>
-  <?php if ($tuto['statut'] !== STATUT_PUBLIE): ?>
+  <?php if ($tuto['statut'] === STATUT_MASQUE): ?>
+    <p class="alerte alerte--erreur">Masqué suite à des signalements : un administrateur va l'examiner.</p>
+  <?php elseif ($tuto['statut'] !== STATUT_PUBLIE): ?>
     <p class="alerte alerte--info">Brouillon : ce tutoriel n'est visible que par toi.</p>
   <?php endif; ?>
 
