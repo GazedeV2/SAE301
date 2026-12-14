@@ -20,7 +20,7 @@ function afficherCarteCompte(array $c, string $jetonCsrf, string $ongletActuel):
       </div>
 
       <div class="carte__actions">
-        <a href="modifier.php?id=<?= $id ?>" class="carte__modifier"
+        <a href="publier.php?id=<?= $id ?>" class="carte__modifier"
            aria-label="Modifier « <?= e($c['titre']) ?> »"></a>
         <form method="post" action="compte.php?onglet=<?= e($ongletActuel) ?>" data-supprimer>
           <input type="hidden" name="csrf" value="<?= e($jetonCsrf) ?>">
