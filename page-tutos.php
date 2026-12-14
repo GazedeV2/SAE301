@@ -1,10 +1,10 @@
 <?php
 session_start();
-require_once __DIR__ . '/bdd.php';
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/constantes.php';
+require_once __DIR__ . '/fonctions/chargerPreferences.php';
+require_once __DIR__ . '/fonctions/attributsPreferences.php';
 
-// Valeur de `creation.statut` pour un tutoriel visible publiquement
-// (le défaut en base est 'brouillon'). Adapte-la si tu utilises un autre mot.
-const STATUT_PUBLIE = 'publie';
 const NB_PAR_SECTION = 8;
 
 require_once __DIR__ . '/fonctions/e.php';
@@ -93,9 +93,12 @@ if ($idUtilisateur !== null) {
 // Pour les selects : clé = valeur envoyée, valeur = texte affiché
 $listeSimple = fn(array $v) => array_combine($v, $v) ?: [];
 $listeTemps  = array_map(fn($t) => $t['libelle'], $tranchesTemps);
+
+// Préférences d'affichage (valeurs par défaut pour un visiteur)
+$preferences = chargerPreferences($pdo, $idUtilisateur);
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html <?= attributsPreferences($preferences) ?>>
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
