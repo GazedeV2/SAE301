@@ -15,3 +15,7 @@ const DOSSIER_NBT        = 'uploads/nbt';
 const DOSSIER_CAPTURES   = 'uploads/captures';
 const TAILLE_MAX_AVATAR   = 5 * 1024 * 1024;  // 5 Mo pour l'image de profil
 const DOSSIER_AVATARS    = 'uploads/avatars';
+
+// Espace admin
+const ROLE_ADMIN = 'admin';            // valeur de `utilisateur.role`
+const ETAT_SIGNALEMENT_ATTENTE = 'en_attente'; // valeur de `signalement.etat`
