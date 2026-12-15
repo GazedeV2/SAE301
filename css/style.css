@@ -1,5 +1,10 @@
 /* =========================================================
-   Cubarium – page « Mon compte »
+   Cubarium – style.css
+
+   PARTIE 1 : COMMUN À TOUT LE SITE
+   (polices, couleurs, base, accessibilité)
+   → lors d'une fusion avec le CSS d'une autre page,
+     garder cette partie UNE SEULE FOIS
    ========================================================= */
 
 /* ----- Polices (hébergées dans le dossier font/, pas d'appel à Google) ----- */
@@ -137,348 +142,8 @@ img {
   border: 0;
 }
 
-/* =========================================================
-   Mise en page
-   ========================================================= */
-
-/* Contenu principal : centré, avec les marges de la maquette */
-.compte {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: var(--espace-6) var(--marge-page);
-}
-
-/* ----- Messages après une action (suppression réussie / échouée) ----- */
-/* Le texte dit toujours ce qui se passe : l'info ne passe pas que par la couleur */
-.alerte {
-  margin: 0 0 var(--espace-3);
-  padding: var(--espace-2);
-  background-color: var(--blanc);
-  border-left: 8px solid var(--gris-pierre);
-  border-radius: var(--arrondi-bouton);
-  font-weight: 600;
-}
-
-.alerte--succes {
-  border-left-color: var(--vert-emeraude);
-}
-
-.alerte--erreur {
-  border-left-color: var(--rouge);
-  color: var(--rouge);
-}
-
-/* ----- Message quand il n'y a aucune création ----- */
-.section__vide {
-  padding: var(--espace-6) var(--espace-3);
-  text-align: center;
-  color: var(--gris-texte);
-}
-
-/* Lien « Partager un tutoriel » sous le message */
-.section__vide a {
-  display: block;
-  margin-top: var(--espace-1);
-  color: var(--texte);
-  font-weight: 600;
-}
-/* =========================================================
-   Bloc profil
-   ========================================================= */
-
-/* Ligne du haut : profil à gauche, bouton « Partager » à droite */
-.compte__entete {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--espace-3);
-  margin-bottom: var(--espace-4);
-}
-
-/* Avatar + texte côte à côte */
-.profil {
-  display: flex;
-  align-items: center;
-  gap: var(--espace-3);
-}
-
-/* Avatar rond de 80px (photo ou initiale) */
-.profil__avatar {
-  flex-shrink: 0;            /* l'avatar ne s'écrase pas si le pseudo est long */
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  object-fit: cover;         /* la photo remplit le rond sans être déformée */
-}
-
-/* Sans photo : initiale blanche sur fond vert herbe */
-.profil__avatar--initiale {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: var(--vert-herbe);
-  color: var(--blanc);
-  font-family: var(--police-titre);
-  font-size: 2.5rem;         /* 40px : gros texte, contraste suffisant */
-  font-weight: 700;
-}
-
-/* Pseudo en H1 (48px) avec l'engrenage juste à droite */
-.profil__pseudo {
-  display: flex;
-  align-items: center;
-  gap: var(--espace-2);
-  font-size: 3rem;
-  line-height: 1.1;
-  overflow-wrap: anywhere;   /* un pseudo très long passe à la ligne */
-}
-
-/* Bouton carré « Paramètres du compte » */
-.profil__parametres {
-  display: flex;
-  flex-shrink: 0;
-  justify-content: center;
-  align-items: center;
-  width: 48px;
-  height: 48px;
-  background-color: var(--blanc);
-  border: 2px solid var(--marron-terre);
-  border-radius: var(--arrondi-bouton);
-  color: var(--texte);
-  font-family: var(--police-texte);
-  font-size: 1.5rem;
-  text-decoration: none;
-}
-
-/* Icône engrenage ajoutée en CSS (le lien a déjà son aria-label) */
-.profil__parametres::before {
-  content: "⚙";
-}
-
-.profil__parametres:hover {
-  background-color: var(--gris-clair);
-}
-
-/* Ligne d'infos en gris sous le pseudo */
-.profil__infos {
-  margin: var(--espace-1) 0 0;
-  color: var(--gris-texte);
-}
-/* =========================================================
-   Bouton principal « + Partager un tutoriel »
-   ========================================================= */
-.btn-partager {
-  display: inline-flex;
-  flex-shrink: 0;            /* le bouton garde sa taille à côté du profil */
-  justify-content: center;
-  align-items: center;
-  min-height: 52px;
-  padding: 0 var(--espace-3);
-  background-color: var(--vert-herbe);
-  color: var(--blanc);
-  border-radius: var(--arrondi-bouton);
-  font-size: 1.1875rem;      /* 19px gras = « gros texte » : contraste suffisant sur le vert */
-  font-weight: 700;
-  text-decoration: none;
-}
-
-/* Survol : vert plus foncé */
-.btn-partager:hover {
-  background-color: var(--vert-foret);
-}
-
-/* =========================================================
-   Onglets « Publiés / Brouillons »
-   ========================================================= */
-
-/* Les deux onglets côte à côte, avec une ligne fine marron dessous */
-.onglets {
-  display: flex;
-  gap: var(--espace-4);
-  margin-bottom: var(--espace-4);
-  border-bottom: 1px solid var(--marron-terre);
-}
-
-/* Onglet inactif : texte gris, sans soulignement */
-.onglet {
-  display: flex;
-  align-items: center;
-  min-height: 48px;                      /* zone cliquable assez grande */
-  margin-bottom: -1px;                   /* la barre verte recouvre la ligne marron */
-  border-bottom: 4px solid transparent;  /* place réservée : rien ne bouge au changement d'onglet */
-  color: var(--gris-texte);
-  font-size: 1.125rem;                   /* 18px */
-  text-decoration: none;
-}
-
-.onglet:hover {
-  color: var(--texte);
-}
-
-/* Onglet actif : texte noir gras + barre vert herbe de 4px */
-.onglet--actif {
-  border-bottom-color: var(--vert-herbe);
-  color: var(--texte);
-  font-weight: 700;
-}
-
-/* =========================================================
-   Grille des créations
-   ========================================================= */
-
-/* 4 cartes par ligne, 24px d'écart */
-.grille {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--espace-3);
-}
-
-/* =========================================================
-   Carte d'une création
-   ========================================================= */
-.carte {
-  position: relative;          /* repère pour placer les boutons modifier/supprimer */
-  overflow: hidden;            /* l'image suit les coins arrondis */
-  background-color: var(--blanc);
-  border: 2px solid var(--marron-terre);
-  border-radius: var(--arrondi-carte);
-}
-
-/* Zone de l'image : fond bleu ciel, 180px de haut */
-.carte__apercu {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 180px;
-  background-color: var(--bleu-ciel);
-  color: var(--gris-texte);
-  font-size: 0.8125rem;        /* 13px : texte « Capture / aperçu 3D » sans image */
-}
-
-/* L'image du build entière, sans être coupée ni déformée */
-.carte__apercu img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-/* Texte de la carte : badge, titre, infos, les uns sous les autres */
-.carte__corps {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;     /* le badge garde sa taille au lieu de s'étirer */
-  gap: var(--espace-1);
-  padding: var(--espace-2);
-}
-
-/* Titre de la carte : 19px gras, en Poppins pour rester lisible */
-.carte__titre {
-  font-family: var(--police-texte);
-  font-size: 1.1875rem;
-  line-height: 1.3;
-}
-
-.carte__titre a {
-  color: var(--texte);
-  text-decoration: none;
-}
-
-/* Survol : soulignement pour montrer que c'est un lien */
-.carte__titre a:hover {
-  text-decoration: underline;
-}
-
-/* Ligne « ♥ 54 · 320 vues » en gris */
-.carte__meta {
-  margin: 0;
-  color: var(--gris-texte);
-  font-size: 0.8125rem;        /* 13px = taille des légendes */
-}
-/* =========================================================
-   Badges de statut « Publié » / « Brouillon »
-   ========================================================= */
-
-/* Petite pastille arrondie : le texte dit toujours le statut */
-.badge {
-  display: inline-block;
-  padding: 0 var(--espace-1);
-  border-radius: 999px;        /* coins complètement arrondis */
-  font-size: 0.8125rem;        /* 13px */
-  font-weight: 700;
-  line-height: 24px;
-}
-
-/* Publié : fond émeraude, texte noir (meilleur contraste que le blanc) */
-.badge--publie {
-  background-color: var(--vert-emeraude);
-  color: var(--noir-obsidienne);
-}
-
-/* Brouillon : fond or, texte noir */
-.badge--brouillon {
-  background-color: var(--or);
-  color: var(--noir-obsidienne);
-}
-
-/* =========================================================
-   Boutons modifier / supprimer (en haut à droite de l'image)
-   ========================================================= */
-.carte__actions {
-  position: absolute;          /* placé par rapport à la carte */
-  top: var(--espace-1);
-  right: var(--espace-1);
-  display: flex;
-  gap: var(--espace-1);
-}
-
-/* Le formulaire de suppression ne doit pas ajouter de marge */
-.carte__actions form {
-  margin: 0;
-}
-
-/* Les deux boutons : carrés blancs, bordure marron */
-.carte__modifier,
-.carte__supprimer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  background-color: var(--blanc);
-  border: 2px solid var(--marron-terre);
-  border-radius: var(--arrondi-bouton);
-  color: var(--texte);
-  font-family: inherit;        /* un <button> ne reprend pas la police tout seul */
-  font-size: 1.125rem;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-/* Icônes ajoutées en CSS (les boutons ont déjà leur aria-label) */
-.carte__modifier::before {
-  content: "✎";
-}
-
-.carte__supprimer::before {
-  content: "🗑";
-}
-
-.carte__modifier:hover {
-  background-color: var(--gris-clair);
-}
-
-/* Survol de « supprimer » en rouge : action dangereuse */
-.carte__supprimer:hover {
-  background-color: var(--rouge);
-  border-color: var(--rouge);
-  color: var(--blanc);
-}
-/* =========================================================
-   Mouvement réduit
-   ========================================================= */
-
-/* La page n'a pas d'animation (éco-conception) ; on bloque quand même
+/* ----- Mouvement réduit ----- */
+/* Le site n'a pas d'animation (éco-conception) ; on bloque quand même
    toute animation ajoutée plus tard si l'utilisateur les a désactivées
    dans son système ou dans ses préférences Cubarium */
 @media (prefers-reduced-motion: reduce) {
@@ -499,17 +164,352 @@ html[data-animations="reduites"] *::after {
   scroll-behavior: auto !important;
 }
 
-/* =========================================================
-   Responsive
-   ========================================================= */
-
-/* ----- Tablette (1024px et moins) : 2 cartes par ligne ----- */
+/* ----- Marges de page plus petites sur tablette et mobile ----- */
 @media (max-width: 1024px) {
   :root {
-    --marge-page: 32px;        /* marges plus petites */
+    --marge-page: 32px;
   }
+}
 
-  .grille {
+@media (max-width: 640px) {
+  :root {
+    --marge-page: 16px;
+  }
+}
+
+
+/* =========================================================
+   PARTIE 2 : PAGE « MON COMPTE » (compte.php)
+
+   Toutes les règles commencent par .compte (la classe du
+   <main> de la page) : elles ne touchent jamais les autres
+   pages, même si celles-ci utilisent aussi .carte, .badge…
+   ========================================================= */
+
+/* ----- Mise en page ----- */
+/* Contenu principal : centré, avec les marges de la maquette */
+.compte {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--espace-6) var(--marge-page);
+}
+
+/* ----- Messages après une action (suppression réussie / échouée) ----- */
+/* Le texte dit toujours ce qui se passe : l'info ne passe pas que par la couleur */
+.compte .alerte {
+  margin: 0 0 var(--espace-3);
+  padding: var(--espace-2);
+  background-color: var(--blanc);
+  border-left: 8px solid var(--gris-pierre);
+  border-radius: var(--arrondi-bouton);
+  font-weight: 600;
+}
+
+.compte .alerte--succes {
+  border-left-color: var(--vert-emeraude);
+}
+
+.compte .alerte--erreur {
+  border-left-color: var(--rouge);
+  color: var(--rouge);
+}
+
+/* ----- Message quand il n'y a aucune création ----- */
+.compte .section__vide {
+  padding: var(--espace-6) var(--espace-3);
+  text-align: center;
+  color: var(--gris-texte);
+}
+
+/* Lien « Partager un tutoriel » sous le message */
+.compte .section__vide a {
+  display: block;
+  margin-top: var(--espace-1);
+  color: var(--texte);
+  font-weight: 600;
+}
+
+/* ----- Bloc profil ----- */
+/* Ligne du haut : profil à gauche, bouton « Partager » à droite */
+.compte__entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espace-3);
+  margin-bottom: var(--espace-4);
+}
+
+/* Avatar + texte côte à côte */
+.compte .profil {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+}
+
+/* Avatar rond de 80px (photo ou initiale) */
+.compte .profil__avatar {
+  flex-shrink: 0;            /* l'avatar ne s'écrase pas si le pseudo est long */
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;         /* la photo remplit le rond sans être déformée */
+}
+
+/* Sans photo : initiale blanche sur fond vert herbe */
+.compte .profil__avatar--initiale {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--vert-herbe);
+  color: var(--blanc);
+  font-family: var(--police-titre);
+  font-size: 2.5rem;         /* 40px : gros texte, contraste suffisant */
+  font-weight: 700;
+}
+
+/* Pseudo en H1 (48px) avec l'engrenage juste à droite */
+.compte .profil__pseudo {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  font-size: 3rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;   /* un pseudo très long passe à la ligne */
+}
+
+/* Bouton carré « Paramètres du compte » */
+.compte .profil__parametres {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-bouton);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+/* Icône engrenage ajoutée en CSS (le lien a déjà son aria-label) */
+.compte .profil__parametres::before {
+  content: "⚙";
+}
+
+.compte .profil__parametres:hover {
+  background-color: var(--gris-clair);
+}
+
+/* Ligne d'infos en gris sous le pseudo */
+.compte .profil__infos {
+  margin: var(--espace-1) 0 0;
+  color: var(--gris-texte);
+}
+
+/* ----- Bouton principal « + Partager un tutoriel » ----- */
+.compte .btn-partager {
+  display: inline-flex;
+  flex-shrink: 0;            /* le bouton garde sa taille à côté du profil */
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 var(--espace-3);
+  background-color: var(--vert-herbe);
+  color: var(--blanc);
+  border-radius: var(--arrondi-bouton);
+  font-size: 1.1875rem;      /* 19px gras = « gros texte » : contraste suffisant sur le vert */
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Survol : vert plus foncé */
+.compte .btn-partager:hover {
+  background-color: var(--vert-foret);
+}
+
+/* ----- Onglets « Publiés / Brouillons » ----- */
+/* Les deux onglets côte à côte, avec une ligne fine marron dessous */
+.compte .onglets {
+  display: flex;
+  gap: var(--espace-4);
+  margin-bottom: var(--espace-4);
+  border-bottom: 1px solid var(--marron-terre);
+}
+
+/* Onglet inactif : texte gris, sans soulignement */
+.compte .onglet {
+  display: flex;
+  align-items: center;
+  min-height: 48px;                      /* zone cliquable assez grande */
+  margin-bottom: -1px;                   /* la barre verte recouvre la ligne marron */
+  border-bottom: 4px solid transparent;  /* place réservée : rien ne bouge au changement d'onglet */
+  color: var(--gris-texte);
+  font-size: 1.125rem;                   /* 18px */
+  text-decoration: none;
+}
+
+.compte .onglet:hover {
+  color: var(--texte);
+}
+
+/* Onglet actif : texte noir gras + barre vert herbe de 4px */
+.compte .onglet--actif {
+  border-bottom-color: var(--vert-herbe);
+  color: var(--texte);
+  font-weight: 700;
+}
+
+/* ----- Grille des créations ----- */
+/* 4 cartes par ligne, 24px d'écart */
+.compte .grille {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espace-3);
+}
+
+/* ----- Carte d'une création ----- */
+.compte .carte {
+  position: relative;          /* repère pour placer les boutons modifier/supprimer */
+  overflow: hidden;            /* l'image suit les coins arrondis */
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+}
+
+/* Zone de l'image : fond bleu ciel, 180px de haut */
+.compte .carte__apercu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 180px;
+  background-color: var(--bleu-ciel);
+  color: var(--gris-texte);
+  font-size: 0.8125rem;        /* 13px : texte « Capture / aperçu 3D » sans image */
+}
+
+/* L'image du build entière, sans être coupée ni déformée */
+.compte .carte__apercu img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Texte de la carte : badge, titre, infos, les uns sous les autres */
+.compte .carte__corps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;     /* le badge garde sa taille au lieu de s'étirer */
+  gap: var(--espace-1);
+  padding: var(--espace-2);
+}
+
+/* Titre de la carte : 19px gras, en Poppins pour rester lisible */
+.compte .carte__titre {
+  font-family: var(--police-texte);
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+
+.compte .carte__titre a {
+  color: var(--texte);
+  text-decoration: none;
+}
+
+/* Survol : soulignement pour montrer que c'est un lien */
+.compte .carte__titre a:hover {
+  text-decoration: underline;
+}
+
+/* Ligne « ♥ 54 · 320 vues » en gris */
+.compte .carte__meta {
+  margin: 0;
+  color: var(--gris-texte);
+  font-size: 0.8125rem;        /* 13px = taille des légendes */
+}
+
+/* ----- Badges de statut « Publié » / « Brouillon » ----- */
+/* Petite pastille arrondie : le texte dit toujours le statut */
+.compte .badge {
+  display: inline-block;
+  padding: 0 var(--espace-1);
+  border-radius: 999px;        /* coins complètement arrondis */
+  font-size: 0.8125rem;        /* 13px */
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* Publié : fond émeraude, texte noir (meilleur contraste que le blanc) */
+.compte .badge--publie {
+  background-color: var(--vert-emeraude);
+  color: var(--noir-obsidienne);
+}
+
+/* Brouillon : fond or, texte noir */
+.compte .badge--brouillon {
+  background-color: var(--or);
+  color: var(--noir-obsidienne);
+}
+
+/* ----- Boutons modifier / supprimer (en haut à droite de l'image) ----- */
+.compte .carte__actions {
+  position: absolute;          /* placé par rapport à la carte */
+  top: var(--espace-1);
+  right: var(--espace-1);
+  display: flex;
+  gap: var(--espace-1);
+}
+
+/* Le formulaire de suppression ne doit pas ajouter de marge */
+.compte .carte__actions form {
+  margin: 0;
+}
+
+/* Les deux boutons : carrés blancs, bordure marron */
+.compte .carte__modifier,
+.compte .carte__supprimer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-bouton);
+  color: var(--texte);
+  font-family: inherit;        /* un <button> ne reprend pas la police tout seul */
+  font-size: 1.125rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Icônes ajoutées en CSS (les boutons ont déjà leur aria-label) */
+.compte .carte__modifier::before {
+  content: "✎";
+}
+
+.compte .carte__supprimer::before {
+  content: "🗑";
+}
+
+.compte .carte__modifier:hover {
+  background-color: var(--gris-clair);
+}
+
+/* Survol de « supprimer » en rouge : action dangereuse */
+.compte .carte__supprimer:hover {
+  background-color: var(--rouge);
+  border-color: var(--rouge);
+  color: var(--blanc);
+}
+
+/* ----- Responsive de la page ----- */
+/* Tablette (1024px et moins) : 2 cartes par ligne */
+@media (max-width: 1024px) {
+  .compte .grille {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -519,17 +519,13 @@ html[data-animations="reduites"] *::after {
   }
 }
 
-/* ----- Mobile (640px et moins) : 1 carte par ligne ----- */
+/* Mobile (640px et moins) : 1 carte par ligne */
 @media (max-width: 640px) {
-  :root {
-    --marge-page: 16px;
-  }
-
   .compte {
     padding-top: var(--espace-3);
   }
 
-  .grille {
+  .compte .grille {
     grid-template-columns: 1fr;
   }
 
@@ -539,26 +535,26 @@ html[data-animations="reduites"] *::after {
     align-items: stretch;
   }
 
-  .profil {
+  .compte .profil {
     gap: var(--espace-2);
   }
 
   /* Avatar et pseudo plus petits */
-  .profil__avatar {
+  .compte .profil__avatar {
     width: 64px;
     height: 64px;
   }
 
-  .profil__pseudo {
+  .compte .profil__pseudo {
     font-size: 2rem;           /* 32px au lieu de 48px */
   }
 
   /* Bouton « Partager » sur toute la largeur : plus facile au doigt */
-  .btn-partager {
+  .compte .btn-partager {
     width: 100%;
   }
 
-  .onglets {
+  .compte .onglets {
     gap: var(--espace-3);
   }
 }
