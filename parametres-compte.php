@@ -1,5 +1,7 @@
 <?php
-session_start();
+require_once __DIR__ . '/fonctions/demarrerSession.php';
+require_once __DIR__ . '/fonctions/afficherLienEspaceAdmin.php';
+demarrerSession();
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/constantes.php';
 require_once __DIR__ . '/fonctions/chargerPreferences.php';
@@ -19,6 +21,7 @@ require_once __DIR__ . '/fonctions/estMotDePasseValide.php';
 require_once __DIR__ . '/fonctions/verifierMotDePasseActuel.php';
 require_once __DIR__ . '/fonctions/noterEchecConnexion.php';
 require_once __DIR__ . '/fonctions/delaiConnexion.php';
+require_once __DIR__ . '/fonctions/limitesConnexion.php';
 require_once __DIR__ . '/fonctions/mettreAJourPseudo.php';
 require_once __DIR__ . '/fonctions/mettreAJourEmail.php';
 require_once __DIR__ . '/fonctions/mettreAJourMotDePasse.php';
@@ -48,12 +51,13 @@ $saisie  = [];  // valeurs à réafficher
  * Renvoie un message d'erreur, ou null si c'est bon.
  */
 $controlerMotDePasse = function (string $motDePasse) use ($pdo, $idUtilisateur): ?string {
-    $attente = delaiConnexion();
+    $limites = limitesConnexion('id:' . $idUtilisateur);
+    $attente = delaiConnexion($pdo, $limites);
     if ($attente > 0) {
         return "Trop d'essais. Réessaie dans $attente secondes.";
     }
     if (!verifierMotDePasseActuel($pdo, $idUtilisateur, $motDePasse)) {
-        noterEchecConnexion();
+        noterEchecConnexion($pdo, $limites);
         return 'Mot de passe incorrect.';
     }
     return null;
@@ -228,7 +232,7 @@ $aria = fn(string $champ, string $idErreur) =>
     </head>
     <body>
         <header>
-
+            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, ''); ?>
         </header>
 <main class="parametres parametres--compte">
 
