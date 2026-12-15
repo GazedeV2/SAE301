@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : lun. 14 déc. 2026 à 17:20
+-- Généré le : mar. 15 déc. 2026 à 08:51
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -58,6 +58,32 @@ CREATE TABLE `capture` (
   `vue` varchar(50) DEFAULT NULL,
   `idCreation` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `categorie`
+--
+
+CREATE TABLE `categorie` (
+  `idCategorie` int(11) NOT NULL,
+  `nom` varchar(80) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `categorie`
+--
+
+INSERT INTO `categorie` (`idCategorie`, `nom`) VALUES
+(9, 'Autre'),
+(2, 'Château'),
+(6, 'Décoration'),
+(4, 'Ferme'),
+(1, 'Maison'),
+(8, 'Monument'),
+(7, 'Pixel art'),
+(5, 'Redstone'),
+(3, 'Village');
 
 -- --------------------------------------------------------
 
@@ -245,6 +271,13 @@ ALTER TABLE `capture`
   ADD KEY `fk_capture_creation` (`idCreation`);
 
 --
+-- Index pour la table `categorie`
+--
+ALTER TABLE `categorie`
+  ADD PRIMARY KEY (`idCategorie`),
+  ADD UNIQUE KEY `uq_categorie_nom` (`nom`);
+
+--
 -- Index pour la table `contient`
 --
 ALTER TABLE `contient`
@@ -335,6 +368,12 @@ ALTER TABLE `bloc`
 --
 ALTER TABLE `capture`
   MODIFY `idCapture` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `categorie`
+--
+ALTER TABLE `categorie`
+  MODIFY `idCategorie` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT pour la table `creation`
