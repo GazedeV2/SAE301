@@ -20,3 +20,9 @@ html[data-animations="reduites"] *::after {
   transition: none !important;
   scroll-behavior: auto !important;
 }
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("font/PixelifySans-VariableFont_wght.ttf");
+  font-weight: normal;
+  font-style: normal;
+}
