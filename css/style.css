@@ -593,3 +593,100 @@ html[data-animations="reduites"] *::after {
     gap: var(--espace-3);
   }
 }
+/* =========================================================
+   PAGE « PUBLIER / MODIFIER UN TUTORIEL » (publier.php)
+
+   Toutes les règles commencent par .publier (la classe du
+   <main> de la page) : elles ne touchent pas les autres pages.
+   ========================================================= */
+
+/* ----- Mise en page ----- */
+/* Contenu principal : centré, avec les marges de la maquette */
+.publier {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--espace-6) var(--marge-page);
+}
+
+/* Titre à gauche, lien d'aide à droite */
+.publier__entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espace-2);
+  margin-bottom: var(--espace-4);
+}
+
+.publier__titre {
+  font-size: 3rem;             /* 48px = H1 de la charte */
+  line-height: 1.1;
+}
+
+/* Liens d'aide : noirs et soulignés, lisibles sur le sable */
+.publier .lien-aide {
+  color: var(--texte);
+  font-weight: 600;
+}
+
+.publier .lien-aide:hover {
+  text-decoration: none;
+}
+
+/* ----- Messages (tuto masqué, erreurs d'envoi) ----- */
+.publier .alerte {
+  margin: 0 0 var(--espace-3);
+  padding: var(--espace-2);
+  background-color: var(--blanc);
+  border-left: 8px solid var(--gris-pierre);
+  border-radius: var(--arrondi-bouton);
+}
+
+.publier .alerte p {
+  margin: 0;
+}
+
+/* Liste des erreurs à l'intérieur du message */
+.publier .alerte ul {
+  margin: var(--espace-1) 0;
+  padding-left: var(--espace-3);
+}
+
+/* Information : bordure bleu diamant */
+.publier .alerte--info {
+  border-left-color: var(--bleu-diamant);
+}
+
+/* Erreur : bordure et texte rouges */
+.publier .alerte--erreur {
+  border-left-color: var(--rouge);
+  color: var(--rouge);
+  font-weight: 600;
+}
+
+/* ----- Deux colonnes : le fichier .nbt à gauche, les champs à droite ----- */
+.publier__formulaire {
+  display: grid;
+  grid-template-columns: 2fr 3fr;   /* colonne de droite plus large */
+  gap: var(--espace-6);
+  align-items: start;               /* chaque colonne garde sa hauteur */
+}
+
+/* Colonne de gauche : éléments les uns sous les autres */
+.publier__nbt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+}
+
+/* Le lien d'aide ne s'étire pas sur toute la largeur */
+.publier__nbt .lien-aide {
+  align-self: flex-start;
+}
+
+/* Colonne de droite : un champ sous l'autre, 24px d'écart */
+.publier__champs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
