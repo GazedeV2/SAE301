@@ -1,7 +1,10 @@
 <?php
+require_once __DIR__ . '/infosBloc.php';
+
 /**
  * Liste des blocs d'un tutoriel, du plus utilisé au moins utilisé.
  * Chaque ligne : nom, texture, tailleStack, quantite.
+ * La taille de stack vient des données du jeu (infosBloc), toujours à jour.
  */
 function chargerMateriaux(PDO $pdo, int $idCreation): array
 {
@@ -13,5 +16,9 @@ function chargerMateriaux(PDO $pdo, int $idCreation): array
         ORDER BY ct.quantite DESC, b.nom ASC
     ');
     $req->execute([$idCreation]);
-    return $req->fetchAll();
+
+    return array_map(
+        fn($bloc) => ['tailleStack' => infosBloc($bloc['nom'])['stack']] + $bloc,
+        $req->fetchAll()
+    );
 }

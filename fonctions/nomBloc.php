@@ -1,10 +1,10 @@
 <?php
+require_once __DIR__ . '/infosBloc.php';
+
 /**
- * Transforme un identifiant Minecraft en nom lisible :
- * « minecraft:oak_planks » → « Oak planks ».
+ * Nom français d'un bloc : « minecraft:oak_planks » → « Planches de chêne ».
  */
 function nomBloc(string $identifiant): string
 {
-    $nom = preg_replace('/^[a-z0-9_.\-]+:/', '', $identifiant);
-    return ucfirst(str_replace('_', ' ', $nom));
+    return infosBloc($identifiant)['nom'];
 }

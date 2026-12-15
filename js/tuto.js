@@ -121,8 +121,8 @@ function majMateriaux() {
       ? (compteursAffiches[bloc] ?? 0)
       : Number(ligne.dataset.qteTotale);
 
-    ligne.querySelector('.materiaux__qte').textContent = quantite;
-    ligne.querySelector('.materiaux__stacks').textContent = formaterStacks(quantite, tailleStack);
+    ligne.querySelector('.tuto3d-materiaux__qte').textContent = quantite;
+    ligne.querySelector('.tuto3d-materiaux__stacks').textContent = formaterStacks(quantite, tailleStack);
 
     const repliee = ligne.hasAttribute('data-supplementaire') && !materiauxDeplies;
     ligne.hidden = quantite === 0 || repliee;
@@ -149,7 +149,10 @@ function afficherCouche(couche) {
 
   changerStructure(structureJusquA(structureComplete, coucheActuelle));
 
-  document.getElementById('curseurCouche').value = coucheActuelle;
+  const curseur = document.getElementById('curseurCouche');
+  curseur.value = coucheActuelle;
+  // Part remplie de la barre (utilisée par le CSS pour colorer le curseur)
+  curseur.style.setProperty('--progression', nbCouches > 1 ? (coucheActuelle - 1) / (nbCouches - 1) : 1);
   document.getElementById('libelleCouche').textContent = `Couche ${coucheActuelle} sur ${nbCouches}`;
   document.getElementById('btnCouchePrecedente').disabled = coucheActuelle === 1;
   document.getElementById('btnCoucheSuivante').disabled = coucheActuelle === nbCouches;
@@ -210,7 +213,7 @@ function entrerModeMinecraft() {
   modeMinecraft = true;
   if (!joueur) joueur = creerJoueur(); // on reprend où l'on s'était arrêté
   afficherModeDeplacement();
-  document.getElementById('visionneuse').classList.add('visionneuse--minecraft');
+  document.getElementById('visionneuse').classList.add('tuto3d-visionneuse--minecraft');
   document.getElementById('hudMinecraft').hidden = false;
 
   dernierTemps = performance.now();
@@ -221,7 +224,7 @@ function sortirModeMinecraft() {
   modeMinecraft = false;
   touches.clear();
   cancelAnimationFrame(idBoucle);
-  document.getElementById('visionneuse').classList.remove('visionneuse--minecraft');
+  document.getElementById('visionneuse').classList.remove('tuto3d-visionneuse--minecraft');
   document.getElementById('hudMinecraft').hidden = true;
   demanderDessin(); // retour à la vue orbitale
 }
@@ -234,7 +237,7 @@ function ouvrirPanneau(ongletChoisi) {
     const actif = onglet === ongletChoisi;
     onglet.setAttribute('aria-selected', String(actif));
     onglet.tabIndex = actif ? 0 : -1;
-    onglet.classList.toggle('onglet--actif', actif);
+    onglet.classList.toggle('tuto3d-onglet--actif', actif);
     document.getElementById(onglet.getAttribute('aria-controls')).hidden = !actif;
   });
 }
@@ -242,7 +245,7 @@ function ouvrirPanneau(ongletChoisi) {
 function fermerPanneaux() {
   document.querySelectorAll('[role="tab"]').forEach((onglet) => {
     onglet.setAttribute('aria-selected', 'false');
-    onglet.classList.remove('onglet--actif');
+    onglet.classList.remove('tuto3d-onglet--actif');
     document.getElementById(onglet.getAttribute('aria-controls')).hidden = true;
   });
 }
@@ -296,14 +299,14 @@ async function surClicCopier(e) {
 
   const lignes = [...document.querySelectorAll('#listeMateriaux tr')]
     .map((ligne) => ({
-      nom: ligne.querySelector('.materiaux__nom').textContent,
-      quantite: Number(ligne.querySelector('.materiaux__qte').textContent),
-      stacks: ligne.querySelector('.materiaux__stacks').textContent,
+      nom: ligne.querySelector('.tuto3d-materiaux__nom').textContent,
+      quantite: Number(ligne.querySelector('.tuto3d-materiaux__qte').textContent),
+      stacks: ligne.querySelector('.tuto3d-materiaux__stacks').textContent,
     }))
     .filter((l) => l.quantite > 0)
     .map((l) => `${l.nom} : ${l.quantite} (${l.stacks} stacks)`);
 
-  const titre = document.querySelector('.tuto__titre').textContent
+  const titre = document.querySelector('.tuto3d-titre').textContent
     + (coucheActuelle ? ` – couche ${coucheActuelle}` : '');
 
   try {
