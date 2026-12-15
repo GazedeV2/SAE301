@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : mar. 15 déc. 2026 à 08:51
+-- Généré le : mar. 15 déc. 2026 à 09:25
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -206,6 +206,18 @@ CREATE TABLE `signalement` (
 -- --------------------------------------------------------
 
 --
+-- Structure de la table `tentative_connexion`
+--
+
+CREATE TABLE `tentative_connexion` (
+  `idTentative` int(11) NOT NULL,
+  `cle` char(64) NOT NULL,
+  `dateTentative` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Structure de la table `themefavori`
 --
 
@@ -331,6 +343,13 @@ ALTER TABLE `signalement`
   ADD KEY `fk_signalement_utilisateur_signale` (`idUtilisateurSignale`);
 
 --
+-- Index pour la table `tentative_connexion`
+--
+ALTER TABLE `tentative_connexion`
+  ADD PRIMARY KEY (`idTentative`),
+  ADD KEY `idx_tentative_cle_date` (`cle`,`dateTentative`);
+
+--
 -- Index pour la table `themefavori`
 --
 ALTER TABLE `themefavori`
@@ -398,6 +417,12 @@ ALTER TABLE `notification`
 --
 ALTER TABLE `signalement`
   MODIFY `idSignalement` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `tentative_connexion`
+--
+ALTER TABLE `tentative_connexion`
+  MODIFY `idTentative` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `utilisateur`
