@@ -690,3 +690,113 @@ html[data-animations="reduites"] *::after {
   flex-direction: column;
   gap: var(--espace-3);
 }
+/* ----- Zones de dépôt (fichier .nbt et images) ----- */
+/* Grand cadre blanc en pointillés : on clique ou on dépose un fichier */
+.publier .depot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espace-1);
+  padding: var(--espace-4) var(--espace-3);
+  background-color: var(--blanc);
+  border: 2px dashed var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+  text-align: center;
+  cursor: pointer;
+}
+
+/* La zone du .nbt est la plus grande de la page */
+.publier .depot--nbt {
+  min-height: 240px;
+}
+
+/* Survol, ou fichier glissé au-dessus (classe ajoutée par le JS) */
+.publier .depot:hover,
+.publier .depot--survol {
+  border-style: solid;
+  border-color: var(--vert-herbe);
+}
+
+/* Au clavier, le focus va sur le champ caché : on entoure toute la zone */
+.publier .depot:focus-within {
+  outline: 3px solid var(--bleu-diamant);
+  outline-offset: 2px;
+}
+
+/* Le vrai champ « fichier » est caché, mais reste utilisable au clavier
+   et par les lecteurs d'écran (même technique que .sr-only) */
+.publier .depot__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Icône flèche ajoutée en CSS (décorative) */
+.publier .depot__icone {
+  color: var(--vert-foret);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.publier .depot__icone::before {
+  content: "⬆";
+}
+
+.publier .depot__titre {
+  font-size: 1.125rem;         /* 18px */
+}
+
+/* Texte d'aide en petit et en gris */
+.publier .depot__aide {
+  color: var(--gris-texte);
+  font-size: 0.8125rem;        /* 13px */
+}
+
+/* En modification : « Fichier actuel conservé… » */
+.publier .depot__actuel {
+  margin: 0;
+  color: var(--gris-texte);
+  font-size: 0.8125rem;
+}
+
+/* ----- Résultat de l'analyse du fichier .nbt ----- */
+/* Pas de « display » ici : la zone est cachée avec l'attribut hidden
+   tant qu'aucun fichier n'est déposé (sinon elle resterait visible) */
+.publier .analyse-nbt {
+  padding: var(--espace-2);
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+}
+
+.publier .analyse-nbt p {
+  margin: 0 0 var(--espace-1);
+}
+
+/* Fichier refusé (classe ajoutée par le JS) : bordure et texte rouges */
+.publier .analyse-nbt--erreur {
+  border-color: var(--rouge);
+  color: var(--rouge);
+  font-weight: 600;
+}
+
+/* « Voir la liste des blocs » : on montre que c'est cliquable */
+.publier .analyse-nbt summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Liste des blocs : elle défile si elle est très longue */
+.publier .analyse-nbt ul {
+  max-height: 240px;
+  overflow-y: auto;
+  margin: var(--espace-1) 0 0;
+  padding-left: var(--espace-3);
+}
