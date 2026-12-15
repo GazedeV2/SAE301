@@ -3,7 +3,6 @@
  * Page d'accueil.
  */
 require_once __DIR__ . '/fonctions/demarrerSession.php';
-require_once __DIR__ . '/fonctions/afficherLienEspaceAdmin.php';
 demarrerSession();
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/constantes.php';
@@ -11,6 +10,8 @@ require_once __DIR__ . '/fonctions/chargerPreferences.php';
 require_once __DIR__ . '/fonctions/attributsPreferences.php';
 
 require_once __DIR__ . '/fonctions/e.php';
+require_once __DIR__ . '/fonctions/afficherEnTete.php';
+require_once __DIR__ . '/fonctions/afficherPiedDePage.php';
 require_once __DIR__ . '/fonctions/afficherCarteAccueil.php';
 
 $idUtilisateur = isset($_SESSION['idUtilisateur']) ? (int) $_SESSION['idUtilisateur'] : null;
@@ -29,34 +30,41 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Cubarium – Tutoriels de construction Minecraft en 3D</title>
         <meta name="description" content="Explore en 3D les structures officielles et les créations de la communauté Minecraft, et apprends à les reproduire couche par couche.">
+        <link rel="preload" href="fonts/PixelifySans-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" href="css/style.css">
     </head>
-    <body>
-        <header>
-            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, ''); ?>
-        </header>
-<main class="accueil">
+    <body class="page-accueil">
+        <?php afficherEnTete($pdo, $idUtilisateur); ?>
+
+<main class="accueil-contenu" id="contenu">
 
   <!-- ===== Présentation ===== -->
-  <section class="accueil__presentation" aria-labelledby="titreAccueil">
-    <img src="img/cube-accueil.png" alt="" class="accueil__cube" width="160" height="160">
+  <section class="accueil-presentation" aria-labelledby="titreAccueil">
+    <div class="accueil-marque">
+      <img src="images/cube-accueil.webp" alt="" class="accueil-cube" width="160" height="176">
 
-    <h1 class="accueil__titre" id="titreAccueil">
-      <img src="img/logo-cubarium.png" alt="Cubarium" class="accueil__logo">
-    </h1>
+      <div class="accueil-titre-zone">
+        <h1 class="accueil-titre" id="titreAccueil">
+          <img src="images/logo-cubarium.webp" alt="Cubarium" class="accueil-logo" width="2048" height="321">
+        </h1>
 
-    <!-- Petite phrase penchée, comme sur l'écran titre de Minecraft (changée au hasard par js/accueil.js) -->
-    <p class="accueil__phrase" id="phraseAccueil" aria-hidden="true">Visite en 3D !</p>
+        <!-- Petite phrase penchée, comme sur l'écran titre de Minecraft (changée au hasard par js/accueil.js) -->
+        <p class="accueil-phrase" id="phraseAccueil" aria-hidden="true">Visite en 3D !</p>
+      </div>
+    </div>
 
-    <p class="accueil__description">
-      Le site dédié aux tutoriels de construction Minecraft. Explore en 3D les structures officielles
-      et les créations de la communauté, et apprends à les reproduire sur ton monde,
-      sans avoir à lancer le jeu !
-    </p>
+    <div class="accueil-encadre">
+      <p class="accueil-description">
+        Le site dédié aux tutoriels de construction Minecraft. Explore en 3D les structures officielles
+        et les créations de la communauté, et apprends à les reproduire sur ton monde,
+        sans avoir à lancer le jeu !
+      </p>
+      <img src="images/coeur.webp" alt="" class="accueil-coeur" width="40" height="40">
+    </div>
   </section>
 
   <!-- ===== Accès rapides ===== -->
-  <section class="accueil__cartes" aria-label="Accès rapides">
+  <section class="accueil-cartes" aria-label="Accès rapides">
     <?php
       afficherCarteAccueil(
           'Mon compte',
@@ -64,27 +72,26 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
               ? 'Retrouve tes créations et gère tes préférences.'
               : 'Connecte-toi pour retrouver tes créations et gérer tes préférences.',
           $lienCompte,
-          'img/coffre.png'
+          'images/coffre.webp'
       );
       afficherCarteAccueil(
           'Explorer les tutoriels',
           'Suis des tutoriels de construction en 3D offerts par la communauté, et partage les tiens !',
           'tutos.php',
-          'img/etabli.png',
+          'images/etabli.webp',
           true
       );
       afficherCarteAccueil(
           'Paramètres',
           'Personnalise ton expérience sur le site !',
           $lienParametres,
-          'img/bloc-redstone.png'
+          'images/bloc-redstone.webp'
       );
     ?>
   </section>
 </main>
-        <footer>
 
-        </footer>
+        <?php afficherPiedDePage(); ?>
 
         <script src="js/accueil.js"></script>
     </body>
