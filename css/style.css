@@ -800,3 +800,145 @@ html[data-animations="reduites"] *::after {
   margin: var(--espace-1) 0 0;
   padding-left: var(--espace-3);
 }
+/* ----- Champs du formulaire ----- */
+/* Un champ = son libellé au-dessus, la saisie en dessous */
+.publier .champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-1);
+}
+
+/* Libellés en gras (« Titre * », « Miniature * »…),
+   sauf les zones de dépôt qui sont aussi des <label> */
+.publier .champ > label:not(.depot),
+.publier .champ__libelle {
+  font-weight: 600;
+}
+
+/* Zones de saisie : fond blanc, bordure grise, 48px de haut minimum */
+.publier input[type="text"],
+.publier input[type="url"],
+.publier textarea,
+.publier select {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--espace-1) var(--espace-2);
+  background-color: var(--blanc);
+  border: 2px solid var(--gris-pierre);   /* contraste 4,3:1 sur blanc : assez pour une bordure */
+  border-radius: var(--arrondi-bouton);
+  color: var(--texte);
+  font: inherit;               /* les champs ne reprennent pas la police tout seuls */
+}
+
+/* La description peut s'agrandir, mais seulement en hauteur */
+.publier textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* Deux champs côte à côte (Catégorie / Dimension, Miniature / Captures…) */
+.publier .champs-ligne {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--espace-3);
+}
+
+/* Cases à cocher : plus grandes et vertes */
+.publier input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--vert-herbe);
+}
+
+/* Case CGU : la case et son texte sur la même ligne */
+.publier .champ--case {
+  flex-direction: row;
+  align-items: center;
+}
+
+/* Le texte des CGU n'est pas en gras comme les autres libellés */
+.publier .champ.champ--case > label {
+  font-weight: 400;
+}
+
+/* ----- Zones d'images (miniature, autres captures) ----- */
+.publier .depot--image {
+  min-height: 140px;
+}
+
+/* Gros « + » vert dans la zone */
+.publier .depot__icone-plus {
+  color: var(--vert-foret);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* En modification : images déjà envoyées */
+.publier .captures-existantes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--espace-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;            /* pas de puces devant les images */
+}
+
+.publier .capture-existante {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-1);
+  margin: 0;                   /* <figure> a une marge par défaut */
+  font-size: 0.8125rem;        /* 13px */
+}
+
+/* Image existante sur fond bleu ciel, comme les cartes de la page compte */
+.publier .capture-existante img {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  background-color: var(--bleu-ciel);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-bouton);
+}
+
+/* « Supprimer » : case + texte sur la même ligne */
+.publier .capture-existante label {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-1);
+}
+
+/* Aperçus des nouvelles images : 3 par ligne */
+.publier .apercus {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espace-1);
+}
+
+/* Pas d'aperçu : la zone ne prend pas de place */
+.publier .apercus:empty {
+  display: none;
+}
+
+.publier .apercus img {
+  width: 100%;
+  aspect-ratio: 1;             /* vignettes carrées */
+  object-fit: cover;
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-bouton);
+}
+
+/* Trop d'images ou image trop lourde (message ajouté par le JS) :
+   fond blanc, car le rouge n'est pas assez lisible sur le sable */
+.publier .apercus__erreur {
+  grid-column: 1 / -1;         /* le message prend toute la largeur */
+  margin: 0;
+  padding: var(--espace-1);
+  background-color: var(--blanc);
+  border-radius: var(--arrondi-bouton);
+  color: var(--rouge);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
