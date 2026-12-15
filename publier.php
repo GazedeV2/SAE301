@@ -2,6 +2,8 @@
 /**
  * Publier un nouveau tutoriel (publier.php)
  * ou modifier un tutoriel existant, brouillon ou publié (publier.php?id=12).
+ * Admins : ajouter un preset officiel (publier.php?preset=1) ou modifier n'importe quel preset.
+ * Un preset ne peut être publié qu'avec sa vidéo YouTube.
  */
 session_start();
 require_once __DIR__ . '/config.php';
@@ -23,12 +25,14 @@ require_once __DIR__ . '/fonctions/enregistrerCreation.php';
 require_once __DIR__ . '/fonctions/chargerCreationModifiable.php';
 require_once __DIR__ . '/fonctions/mettreAJourCreation.php';
 require_once __DIR__ . '/fonctions/supprimerFichiers.php';
+require_once __DIR__ . '/fonctions/estAdmin.php';
 
 /* =========================================================
    Mode : création ou modification
    ========================================================= */
-$idCreation  = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: null;
-$adressePage = 'publier.php' . ($idCreation ? '?id=' . $idCreation : '');
+$idCreation    = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: null;
+$presetDemande = !$idCreation && ($_GET['preset'] ?? '') === '1';
+$adressePage   = 'publier.php' . ($idCreation ? '?id=' . $idCreation : ($presetDemande ? '?preset=1' : ''));
 
 // Il faut être connecté pour publier
 if (!isset($_SESSION['idUtilisateur'])) {
@@ -36,10 +40,11 @@ if (!isset($_SESSION['idUtilisateur'])) {
     exit;
 }
 $idUtilisateur = (int) $_SESSION['idUtilisateur'];
+$estAdmin = estAdmin($pdo, $idUtilisateur);
 
 $existante = null;
 if ($idCreation) {
-    $existante = chargerCreationModifiable($pdo, $idCreation, $idUtilisateur);
+    $existante = chargerCreationModifiable($pdo, $idCreation, $idUtilisateur, $estAdmin);
     if (!$existante) {
         // N'existe pas ou n'appartient pas à l'utilisateur
         header('Location: compte.php');
@@ -47,6 +52,8 @@ if ($idCreation) {
     }
 }
 $modification = $existante !== null;
+// Mode preset : nouveau preset demandé par un admin, ou modification d'un preset existant
+$modePreset   = $modification ? (bool) $existante['estPreset'] : ($presetDemande && $estAdmin);
 $dejaPublie   = $modification && in_array($existante['statut'], [STATUT_PUBLIE, STATUT_MASQUE], true);
 $estMasque    = $modification && $existante['statut'] === STATUT_MASQUE;
 
@@ -131,6 +138,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         if ($valeurs['lienVideo'] !== '' && !estLienYoutube($valeurs['lienVideo'])) {
             $erreurs[] = 'Le lien vidéo doit être une adresse YouTube.';
+        }
+        if ($modePreset && $publier && $valeurs['lienVideo'] === '') {
+            $erreurs[] = 'Un preset officiel ne peut être publié qu\'avec sa vidéo YouTube. Enregistre-le en brouillon en attendant.';
         }
         if (!in_array($taille, $listes['tailles'], true)) {
             $taille = '';
@@ -227,13 +237,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'taille'        => $nouveauNbt || !$modification ? ($taille ?: null) : $existante['taille'],
                     'tempsEstime'   => $valeurs['tempsEstime'] !== '' ? (int) $valeurs['tempsEstime'] : null,
                     'lienVideo'     => $valeurs['lienVideo'] ?: null,
+                    'estPreset'     => $modePreset ? 1 : 0,
                     // Masqué après signalements : seul un admin peut le rendre de nouveau visible
                     'statut'        => $estMasque ? STATUT_MASQUE : ($publier ? STATUT_PUBLIE : STATUT_BROUILLON),
                     'idUtilisateur' => $idUtilisateur,
                 ];
 
                 if ($modification) {
-                    mettreAJourCreation($pdo, $idCreation, $idUtilisateur, $champs, $blocs, $captures);
+                    // Propriétaire d'origine : un admin peut modifier le preset d'un autre admin
+                    mettreAJourCreation($pdo, $idCreation, (int) $existante['idUtilisateur'], $champs, $blocs, $captures);
 
                     // Les anciens fichiers remplacés ou retirés ne servent plus
                     $urlsGardees = array_column($captures, 'url');
@@ -250,13 +262,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
 
                 // Redirection pour éviter un double envoi en cas d'actualisation
-                header('Location: tuto.php?id=' . $idCreation . ($publier ? '&publie=1' : '&brouillon=1'));
+                if ($modePreset) {
+                    header('Location: admin/presets.php?message=' . ($publier ? 'publie' : 'brouillon'));
+                } else {
+                    header('Location: tuto.php?id=' . $idCreation . ($publier ? '&publie=1' : '&brouillon=1'));
+                }
                 exit;
 
-            } catch (RuntimeException $e) {
-                $erreurs[] = $e->getMessage();
             } catch (PDOException $e) {
+                // À tester AVANT RuntimeException (PDOException en hérite) :
+                // on n'affiche jamais le message SQL brut à l'utilisateur
                 $erreurs[] = 'Une erreur est survenue lors de l\'enregistrement, réessaie.';
+            } catch (RuntimeException $e) {
+                $erreurs[] = $e->getMessage(); // messages des fonctions d'envoi de fichiers
             }
 
             // Échec : on supprime les fichiers qui venaient d'être copiés
@@ -265,7 +283,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$titrePage = $dejaPublie ? 'Modifier mon tutoriel' : 'Publier mon tutoriel';
+if ($modePreset) {
+    $titrePage = $modification ? 'Modifier le preset officiel' : 'Ajouter un preset officiel';
+} else {
+    $titrePage = $dejaPublie ? 'Modifier mon tutoriel' : 'Publier mon tutoriel';
+}
 
 // Préférences d'affichage (valeurs par défaut pour un visiteur)
 $preferences = chargerPreferences($pdo, $idUtilisateur);
@@ -286,6 +308,9 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
 
   <div class="publier__entete">
     <h1 class="publier__titre"><?= $titrePage ?></h1>
+    <?php if ($modePreset): ?>
+      <a href="admin/presets.php" class="lien-aide">← Retour aux presets officiels</a>
+    <?php endif; ?>
     <a href="aide-publication.php" class="lien-aide">Comment publier mon tutoriel ?</a>
   </div>
 
@@ -377,8 +402,8 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
       </div>
 
       <div class="champ">
-        <label for="lienVideo">Lien du tuto YouTube (facultatif)</label>
-        <input type="url" id="lienVideo" name="lienVideo" maxlength="500"
+        <label for="lienVideo">Lien du tuto YouTube <?= $modePreset ? '* (obligatoire pour publier un preset)' : '(facultatif)' ?></label>
+        <input type="url" id="lienVideo" name="lienVideo" maxlength="500" <?= $modePreset ? 'required' : '' ?>
                placeholder="https://youtube.com/watch?v=..." value="<?= e($valeurs['lienVideo']) ?>">
       </div>
 
