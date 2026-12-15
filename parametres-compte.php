@@ -148,6 +148,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                                'Image de profil', DOSSIER_AVATARS, TAILLE_MAX_AVATAR);
                     supprimerFichiers([mettreAJourPhotoProfil($pdo, $idUtilisateur, $chemin)]);
                     $message = 'photo';
+                } catch (PDOException $e) {
+                    // À tester avant RuntimeException (PDOException en hérite)
+                    $erreurs['photo'] = 'L\'image n\'a pas pu être enregistrée, réessaie.';
                 } catch (RuntimeException $e) {
                     $erreurs['photo'] = $e->getMessage();
                 }
