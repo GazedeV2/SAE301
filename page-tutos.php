@@ -1,5 +1,7 @@
 <?php
-session_start();
+require_once __DIR__ . '/fonctions/demarrerSession.php';
+require_once __DIR__ . '/fonctions/afficherLienEspaceAdmin.php';
+demarrerSession();
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/constantes.php';
 require_once __DIR__ . '/fonctions/chargerPreferences.php';
@@ -107,7 +109,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
     </head>
     <body>
         <header>
-
+            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, ''); ?>
         </header>
 <main class="tutos">
 
