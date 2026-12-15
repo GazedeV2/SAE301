@@ -3,7 +3,9 @@
  * Espace admin : presets officiels (structures du jeu ajoutées par l'équipe).
  * L'ajout et la modification passent par ../publier.php en « mode preset ».
  */
-session_start();
+require_once __DIR__ . '/../fonctions/demarrerSession.php';
+require_once __DIR__ . '/../fonctions/afficherLienEspaceAdmin.php';
+demarrerSession();
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../constantes.php';
 require_once __DIR__ . '/../fonctions/chargerPreferences.php';
@@ -67,7 +69,7 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
     </head>
     <body class="admin">
         <header>
-
+            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, '../'); ?>
         </header>
 
 <div class="admin__disposition">
