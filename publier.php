@@ -13,6 +13,7 @@ require_once __DIR__ . '/fonctions/attributsPreferences.php';
 
 require_once __DIR__ . '/fonctions/e.php';
 require_once __DIR__ . '/fonctions/listesChoix.php';
+require_once __DIR__ . '/fonctions/chargerNomsCategories.php';
 require_once __DIR__ . '/fonctions/afficherListeChoix.php';
 require_once __DIR__ . '/fonctions/jetonCsrf.php';
 require_once __DIR__ . '/fonctions/verifierJetonCsrf.php';
@@ -69,6 +70,7 @@ foreach ($existante['captures'] ?? [] as $capture) {
 }
 
 $listes  = listesChoix();
+$listes['categories'] = chargerNomsCategories($pdo); // gérées dans l'espace admin
 $erreurs = [];
 
 // Valeurs du formulaire : celles de la création existante, ou vides
