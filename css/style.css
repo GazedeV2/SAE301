@@ -22,7 +22,7 @@
   --or: #F2B632;
   --blanc: #FFFFFF;
   --bleu-ciel: #BFE6FA;          /* fond des aperçus de carte */
-  --gris-texte: #5F5F5F;         /* gris plus foncé pour le texte secondaire (contraste) */
+  --gris-texte: #383838;         /* gris foncé : lisible sur la texture de sable */
 
   /* Rôles : ces deux noms sont utilisés par les préférences (mode nuit, contraste) */
   --fond: var(--parchemin);
@@ -55,11 +55,25 @@
 
 body {
   margin: 0;
-  background-color: var(--fond);
+  /* Fond en blocs de sable : couleur de secours + texture répétée */
+  background: var(--fond) url("../images/fond-sable.png") repeat;
+  background-size: 1440px auto;   /* même taille de pixel que la maquette */
+  image-rendering: pixelated;     /* pixels nets, style Minecraft */
   color: var(--texte);
   font-family: var(--police-texte);
   font-size: 1rem;      /* 16px, en rem pour suivre la préférence « taille du texte » */
   line-height: 1.5;
+}
+
+/* « pixelated » est hérité : on le retire pour le contenu (photos des cartes) */
+body > * {
+  image-rendering: auto;
+}
+
+/* Mode nuit et contraste élevé : pas de texture, une couleur unie plus lisible */
+html[data-mode="nuit"] body,
+html[data-contraste="eleve"] body {
+  background-image: none;
 }
 
 /* Titres en police pixel */
@@ -138,7 +152,7 @@ img {
 .section__vide a {
   display: block;
   margin-top: var(--espace-1);
-  color: var(--vert-foret);
+  color: var(--texte);
   font-weight: 600;
 }
 /* =========================================================
