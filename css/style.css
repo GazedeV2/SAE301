@@ -942,3 +942,85 @@ html[data-animations="reduites"] *::after {
   font-size: 0.8125rem;
   font-weight: 600;
 }
+/* ----- Boutons « Enregistrer en brouillon » et « Publier » ----- */
+/* Les deux boutons alignés à droite, sous le formulaire */
+.publier__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espace-2);
+  margin-top: var(--espace-1);
+}
+
+/* Base commune aux boutons : 52px de haut, coins arrondis, texte gras */
+.publier .btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 var(--espace-3);
+  border: 2px solid transparent;
+  border-radius: var(--arrondi-bouton);
+  font: inherit;               /* un <button> ne reprend pas la police tout seul */
+  font-size: 1.1875rem;        /* 19px gras : contraste suffisant sur le vert */
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Principal (« Publier ») : fond vert herbe, texte blanc */
+.publier .btn--principal {
+  background-color: var(--vert-herbe);
+  border-color: var(--vert-herbe);
+  color: var(--blanc);
+}
+
+.publier .btn--principal:hover {
+  background-color: var(--vert-foret);
+  border-color: var(--vert-foret);
+}
+
+/* Secondaire (« Enregistrer en brouillon ») : fond blanc, bordure vert forêt */
+.publier .btn--secondaire {
+  background-color: var(--blanc);
+  border-color: var(--vert-foret);
+  color: var(--vert-foret);
+}
+
+.publier .btn--secondaire:hover {
+  background-color: var(--gris-clair);
+}
+
+/* ----- Responsive de la page ----- */
+/* Tablette (1024px et moins) : une seule colonne, le .nbt au-dessus des champs */
+@media (max-width: 1024px) {
+  .publier__formulaire {
+    grid-template-columns: 1fr;
+    gap: var(--espace-4);
+  }
+}
+
+/* Mobile (640px et moins) */
+@media (max-width: 640px) {
+  .publier {
+    padding-top: var(--espace-3);
+  }
+
+  .publier__titre {
+    font-size: 2rem;           /* 32px au lieu de 48px */
+  }
+
+  /* Les champs côte à côte passent l'un sous l'autre */
+  .publier .champs-ligne {
+    grid-template-columns: 1fr;
+    gap: var(--espace-2);
+  }
+
+  /* Boutons empilés, sur toute la largeur : plus faciles au doigt */
+  .publier__actions {
+    flex-direction: column;
+  }
+
+  .publier .btn {
+    width: 100%;
+  }
+}
