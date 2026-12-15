@@ -8,8 +8,9 @@
  *   <button type="submit">Se déconnecter</button>
  * </form>
  */
-session_start();
+require_once __DIR__ . '/fonctions/demarrerSession.php';
 require_once __DIR__ . '/fonctions/verifierJetonCsrf.php';
+demarrerSession();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifierJetonCsrf($_POST['csrf'] ?? null)) {
     $_SESSION = [];

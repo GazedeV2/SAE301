@@ -1,5 +1,7 @@
 <?php
-session_start();
+require_once __DIR__ . '/fonctions/demarrerSession.php';
+require_once __DIR__ . '/fonctions/afficherLienEspaceAdmin.php';
+demarrerSession();
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/constantes.php';
 require_once __DIR__ . '/fonctions/chargerPreferences.php';
@@ -13,6 +15,8 @@ require_once __DIR__ . '/fonctions/verifierIdentifiants.php';
 require_once __DIR__ . '/fonctions/connecterUtilisateur.php';
 require_once __DIR__ . '/fonctions/noterEchecConnexion.php';
 require_once __DIR__ . '/fonctions/delaiConnexion.php';
+require_once __DIR__ . '/fonctions/limitesConnexion.php';
+require_once __DIR__ . '/fonctions/effacerEchecsConnexion.php';
 require_once __DIR__ . '/fonctions/validerInscription.php';
 require_once __DIR__ . '/fonctions/creerUtilisateur.php';
 require_once __DIR__ . '/fonctions/afficherErreurChamp.php';
@@ -49,7 +53,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($action === 'connexion') {
         $valeurs['connexionEmail'] = trim((string) ($_POST['email'] ?? ''));
         $motDePasse = (string) ($_POST['motDePasse'] ?? '');
-        $attente = delaiConnexion();
+        $limites = limitesConnexion($valeurs['connexionEmail']); // compte visé + adresse IP
+        $attente = delaiConnexion($pdo, $limites);
 
         if ($attente > 0) {
             $erreurConnexion = "Trop d'essais. Réessaie dans $attente secondes.";
@@ -57,12 +62,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $utilisateur = verifierIdentifiants($pdo, $valeurs['connexionEmail'], $motDePasse);
 
             if (!$utilisateur) {
-                noterEchecConnexion();
+                noterEchecConnexion($pdo, $limites);
                 // Message volontairement vague : on ne dit pas si l'adresse existe
                 $erreurConnexion = 'Adresse e-mail ou mot de passe incorrect.';
             } elseif ($utilisateur['estSuspendu']) {
                 $erreurConnexion = 'Ce compte est suspendu. Contacte-nous si tu penses que c\'est une erreur.';
             } else {
+                effacerEchecsConnexion($pdo, $limites);
                 connecterUtilisateur((int) $utilisateur['idUtilisateur'], $utilisateur['pseudo']);
                 header('Location: ' . $retour);
                 exit;
@@ -113,7 +119,7 @@ $enErreur = fn(string $champ, string $idErreur, string $autres = '') =>
     </head>
     <body>
         <header>
-
+            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, ''); ?>
         </header>
 <main class="rejoindre">
   <h1 class="rejoindre__titre">Rejoins Cubarium</h1>
@@ -124,6 +130,11 @@ $enErreur = fn(string $champ, string $idErreur, string $autres = '') =>
     <section class="carte-formulaire" aria-labelledby="titreConnexion">
       <h2 class="carte-formulaire__titre" id="titreConnexion">Connexion</h2>
 
+      <?php if (isset($_GET['expiree']) && !$erreurConnexion): ?>
+        <p class="alerte alerte--info" role="status">
+          Ta session d'administration a expiré après 30 minutes sans activité. Reconnecte-toi pour continuer.
+        </p>
+      <?php endif; ?>
       <?php if ($erreurConnexion): ?>
         <p class="alerte alerte--erreur" role="alert"><?= e($erreurConnexion) ?></p>
       <?php endif; ?>
