@@ -294,3 +294,76 @@ img {
   color: var(--texte);
   font-weight: 700;
 }
+
+/* =========================================================
+   Grille des créations
+   ========================================================= */
+
+/* 4 cartes par ligne, 24px d'écart */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espace-3);
+}
+
+/* =========================================================
+   Carte d'une création
+   ========================================================= */
+.carte {
+  position: relative;          /* repère pour placer les boutons modifier/supprimer */
+  overflow: hidden;            /* l'image suit les coins arrondis */
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+}
+
+/* Zone de l'image : fond bleu ciel, 180px de haut */
+.carte__apercu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 180px;
+  background-color: var(--bleu-ciel);
+  color: var(--gris-texte);
+  font-size: 0.8125rem;        /* 13px : texte « Capture / aperçu 3D » sans image */
+}
+
+/* L'image du build entière, sans être coupée ni déformée */
+.carte__apercu img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Texte de la carte : badge, titre, infos, les uns sous les autres */
+.carte__corps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;     /* le badge garde sa taille au lieu de s'étirer */
+  gap: var(--espace-1);
+  padding: var(--espace-2);
+}
+
+/* Titre de la carte : 19px gras, en Poppins pour rester lisible */
+.carte__titre {
+  font-family: var(--police-texte);
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+
+.carte__titre a {
+  color: var(--texte);
+  text-decoration: none;
+}
+
+/* Survol : soulignement pour montrer que c'est un lien */
+.carte__titre a:hover {
+  text-decoration: underline;
+}
+
+/* Ligne « ♥ 54 · 320 vues » en gris */
+.carte__meta {
+  margin: 0;
+  color: var(--gris-texte);
+  font-size: 0.8125rem;        /* 13px = taille des légendes */
+}
