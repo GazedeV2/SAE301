@@ -38,6 +38,7 @@
   --espace-3: 24px;
   --espace-4: 32px;
   --espace-6: 48px;
+  --marge-page: 80px;            /* marges gauche/droite de la page (~84px sur la maquette) */
 
   /* Coins arrondis */
   --arrondi-bouton: 8px;
@@ -93,4 +94,50 @@ img {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* =========================================================
+   Mise en page
+   ========================================================= */
+
+/* Contenu principal : centré, avec les marges de la maquette */
+.compte {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--espace-6) var(--marge-page);
+}
+
+/* ----- Messages après une action (suppression réussie / échouée) ----- */
+/* Le texte dit toujours ce qui se passe : l'info ne passe pas que par la couleur */
+.alerte {
+  margin: 0 0 var(--espace-3);
+  padding: var(--espace-2);
+  background-color: var(--blanc);
+  border-left: 8px solid var(--gris-pierre);
+  border-radius: var(--arrondi-bouton);
+  font-weight: 600;
+}
+
+.alerte--succes {
+  border-left-color: var(--vert-emeraude);
+}
+
+.alerte--erreur {
+  border-left-color: var(--rouge);
+  color: var(--rouge);
+}
+
+/* ----- Message quand il n'y a aucune création ----- */
+.section__vide {
+  padding: var(--espace-6) var(--espace-3);
+  text-align: center;
+  color: var(--gris-texte);
+}
+
+/* Lien « Partager un tutoriel » sous le message */
+.section__vide a {
+  display: block;
+  margin-top: var(--espace-1);
+  color: var(--vert-foret);
+  font-weight: 600;
 }
