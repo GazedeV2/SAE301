@@ -223,3 +223,25 @@ img {
   margin: var(--espace-1) 0 0;
   color: var(--gris-texte);
 }
+/* =========================================================
+   Bouton principal « + Partager un tutoriel »
+   ========================================================= */
+.btn-partager {
+  display: inline-flex;
+  flex-shrink: 0;            /* le bouton garde sa taille à côté du profil */
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 var(--espace-3);
+  background-color: var(--vert-herbe);
+  color: var(--blanc);
+  border-radius: var(--arrondi-bouton);
+  font-size: 1.1875rem;      /* 19px gras = « gros texte » : contraste suffisant sur le vert */
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Survol : vert plus foncé */
+.btn-partager:hover {
+  background-color: var(--vert-foret);
+}
