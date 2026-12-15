@@ -10,6 +10,7 @@ require_once __DIR__ . '/fonctions/jetonCsrf.php';
 require_once __DIR__ . '/fonctions/verifierJetonCsrf.php';
 require_once __DIR__ . '/fonctions/afficherErreurChamp.php';
 require_once __DIR__ . '/fonctions/listesChoix.php';
+require_once __DIR__ . '/fonctions/chargerNomsCategories.php';
 require_once __DIR__ . '/fonctions/chargerUtilisateur.php';
 require_once __DIR__ . '/fonctions/estPseudoValide.php';
 require_once __DIR__ . '/fonctions/pseudoDisponible.php';
@@ -36,6 +37,7 @@ if (!isset($_SESSION['idUtilisateur'])) {
 }
 $idUtilisateur = (int) $_SESSION['idUtilisateur'];
 $listes = listesChoix();
+$listes['categories'] = chargerNomsCategories($pdo); // gérées dans l'espace admin
 
 $erreurs = [];  // erreurs par champ du formulaire envoyé
 $ouvert  = null; // formulaire à laisser ouvert (celui qui a des erreurs)
