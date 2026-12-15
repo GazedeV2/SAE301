@@ -259,3 +259,38 @@ img {
 .btn-partager:hover {
   background-color: var(--vert-foret);
 }
+
+/* =========================================================
+   Onglets « Publiés / Brouillons »
+   ========================================================= */
+
+/* Les deux onglets côte à côte, avec une ligne fine marron dessous */
+.onglets {
+  display: flex;
+  gap: var(--espace-4);
+  margin-bottom: var(--espace-4);
+  border-bottom: 1px solid var(--marron-terre);
+}
+
+/* Onglet inactif : texte gris, sans soulignement */
+.onglet {
+  display: flex;
+  align-items: center;
+  min-height: 48px;                      /* zone cliquable assez grande */
+  margin-bottom: -1px;                   /* la barre verte recouvre la ligne marron */
+  border-bottom: 4px solid transparent;  /* place réservée : rien ne bouge au changement d'onglet */
+  color: var(--gris-texte);
+  font-size: 1.125rem;                   /* 18px */
+  text-decoration: none;
+}
+
+.onglet:hover {
+  color: var(--texte);
+}
+
+/* Onglet actif : texte noir gras + barre vert herbe de 4px */
+.onglet--actif {
+  border-bottom-color: var(--vert-herbe);
+  color: var(--texte);
+  font-weight: 700;
+}
