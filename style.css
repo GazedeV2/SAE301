@@ -20,9 +20,15 @@ html[data-animations="reduites"] *::after {
   transition: none !important;
   scroll-behavior: auto !important;
 }
-@font-face {
+@title {
   font-family: "OpenDyslexic";
-  src: url("font/PixelifySans-VariableFont_wght.ttf");
+  src: url("../fonts/OpenDyslexic-Regular.otf");
+  font-weight: normal;
+  font-style: normal;
+}
+@texte {
+  font-family:poppins;
+  src: url("../fonts/poppins.ttf");
   font-weight: normal;
   font-style: normal;
 }
