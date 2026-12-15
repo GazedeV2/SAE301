@@ -2,9 +2,36 @@
    Cubarium – page « Mon compte »
    ========================================================= */
 
-/* ----- Polices ----- */
-/* Poppins depuis Google Fonts : seulement les graisses utilisées (éco-conception) */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+/* ----- Polices (hébergées dans le dossier font/, pas d'appel à Google) ----- */
+/* Titres : police pixel (une seule police « variable » pour toutes les graisses) */
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("../font/PixelifySans-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;          /* le texte s'affiche tout de suite, la police arrive après */
+}
+
+/* Texte : Poppins, seulement les 3 graisses utilisées (éco-conception) */
+@font-face {
+  font-family: "Poppins";
+  src: url("../font/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../font/Poppins-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../font/Poppins-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
 
 /* ----- Variables de la charte graphique ----- */
 :root {
@@ -29,7 +56,7 @@
   --texte: var(--noir-obsidienne);
 
   /* Polices */
-  --police-titre: "Pixellance", "Courier New", monospace;
+  --police-titre: "Pixelify Sans", "Courier New", monospace;
   --police-texte: "Poppins", Arial, sans-serif;
 
   /* Espacements : multiples de 8px */
@@ -446,4 +473,92 @@ img {
   background-color: var(--rouge);
   border-color: var(--rouge);
   color: var(--blanc);
+}
+/* =========================================================
+   Mouvement réduit
+   ========================================================= */
+
+/* La page n'a pas d'animation (éco-conception) ; on bloque quand même
+   toute animation ajoutée plus tard si l'utilisateur les a désactivées
+   dans son système ou dans ses préférences Cubarium */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-animations="reduites"] *,
+html[data-animations="reduites"] *::before,
+html[data-animations="reduites"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+/* ----- Tablette (1024px et moins) : 2 cartes par ligne ----- */
+@media (max-width: 1024px) {
+  :root {
+    --marge-page: 32px;        /* marges plus petites */
+  }
+
+  .grille {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Le bouton « Partager » passe sous le profil s'il manque de place */
+  .compte__entete {
+    flex-wrap: wrap;
+  }
+}
+
+/* ----- Mobile (640px et moins) : 1 carte par ligne ----- */
+@media (max-width: 640px) {
+  :root {
+    --marge-page: 16px;
+  }
+
+  .compte {
+    padding-top: var(--espace-3);
+  }
+
+  .grille {
+    grid-template-columns: 1fr;
+  }
+
+  /* Profil et bouton l'un sous l'autre */
+  .compte__entete {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .profil {
+    gap: var(--espace-2);
+  }
+
+  /* Avatar et pseudo plus petits */
+  .profil__avatar {
+    width: 64px;
+    height: 64px;
+  }
+
+  .profil__pseudo {
+    font-size: 2rem;           /* 32px au lieu de 48px */
+  }
+
+  /* Bouton « Partager » sur toute la largeur : plus facile au doigt */
+  .btn-partager {
+    width: 100%;
+  }
+
+  .onglets {
+    gap: var(--espace-3);
+  }
 }
