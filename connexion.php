@@ -120,10 +120,17 @@ $enErreur = fn(string $champ, string $idErreur, string $autres = '') =>
     <body>
         <header>
             <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, ''); ?>
-            <img src="../logo_simple.webp" alt="Logo Cubarium" class="logo_header">
-            <h1 class="titre_header">Cubarium</h1>
-            <input button type="button" class="bouton_connexion/inscription" value="se connecter/S'inscrire" onclick="window.location.href='connexion.php'">
-            <input button type="img" class="notification" src="../icone_cloche.webp" alt="cloche en pixel"> </header>
+            <div class="identite_header">
+                <img src="../logo_simple.webp" alt="" class="logo_header">
+                <span class="titre_header">CUBARIUM</span>
+            </div>
+            <div class="actions_header">
+                <a class="bouton_connexion" href="connexion.php#formConnexion">Se connecter/S’inscrire</a>
+                <span class="notification" role="img" aria-label="Notifications">
+                    <img src="../icone_cloche.webp" alt="">
+                </span>
+            </div>
+        </header>
 <main class="rejoindre">
   <h1 class="rejoindre__titre">Rejoins Cubarium</h1>
 
