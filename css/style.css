@@ -141,3 +141,85 @@ img {
   color: var(--vert-foret);
   font-weight: 600;
 }
+/* =========================================================
+   Bloc profil
+   ========================================================= */
+
+/* Ligne du haut : profil à gauche, bouton « Partager » à droite */
+.compte__entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espace-3);
+  margin-bottom: var(--espace-4);
+}
+
+/* Avatar + texte côte à côte */
+.profil {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+}
+
+/* Avatar rond de 80px (photo ou initiale) */
+.profil__avatar {
+  flex-shrink: 0;            /* l'avatar ne s'écrase pas si le pseudo est long */
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;         /* la photo remplit le rond sans être déformée */
+}
+
+/* Sans photo : initiale blanche sur fond vert herbe */
+.profil__avatar--initiale {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--vert-herbe);
+  color: var(--blanc);
+  font-family: var(--police-titre);
+  font-size: 2.5rem;         /* 40px : gros texte, contraste suffisant */
+  font-weight: 700;
+}
+
+/* Pseudo en H1 (48px) avec l'engrenage juste à droite */
+.profil__pseudo {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  font-size: 3rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;   /* un pseudo très long passe à la ligne */
+}
+
+/* Bouton carré « Paramètres du compte » */
+.profil__parametres {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-bouton);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+/* Icône engrenage ajoutée en CSS (le lien a déjà son aria-label) */
+.profil__parametres::before {
+  content: "⚙";
+}
+
+.profil__parametres:hover {
+  background-color: var(--gris-clair);
+}
+
+/* Ligne d'infos en gris sous le pseudo */
+.profil__infos {
+  margin: var(--espace-1) 0 0;
+  color: var(--gris-texte);
+}
