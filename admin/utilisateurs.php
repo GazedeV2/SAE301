@@ -2,7 +2,9 @@
 /**
  * Espace admin : comptes des membres (recherche, filtres, suspension / réactivation).
  */
-session_start();
+require_once __DIR__ . '/../fonctions/demarrerSession.php';
+require_once __DIR__ . '/../fonctions/afficherLienEspaceAdmin.php';
+demarrerSession();
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../constantes.php';
 require_once __DIR__ . '/../fonctions/chargerPreferences.php';
@@ -91,7 +93,7 @@ $nombre = fn(int $n) => number_format($n, 0, ',', ' ');
     </head>
     <body class="admin">
         <header>
-
+            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, '../'); ?>
         </header>
 
 <div class="admin__disposition">

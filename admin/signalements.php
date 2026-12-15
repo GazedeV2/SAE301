@@ -2,7 +2,9 @@
 /**
  * Espace admin : signalements à traiter (et historique des décisions avec ?vue=historique).
  */
-session_start();
+require_once __DIR__ . '/../fonctions/demarrerSession.php';
+require_once __DIR__ . '/../fonctions/afficherLienEspaceAdmin.php';
+demarrerSession();
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../constantes.php';
 require_once __DIR__ . '/../fonctions/chargerPreferences.php';
@@ -100,7 +102,7 @@ $date = fn(string $d) => date('d/m/Y à H:i', strtotime($d));
     </head>
     <body class="admin">
         <header>
-
+            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, '../'); ?>
         </header>
 
 <div class="admin__disposition">
