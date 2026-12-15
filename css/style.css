@@ -367,3 +367,83 @@ img {
   color: var(--gris-texte);
   font-size: 0.8125rem;        /* 13px = taille des légendes */
 }
+/* =========================================================
+   Badges de statut « Publié » / « Brouillon »
+   ========================================================= */
+
+/* Petite pastille arrondie : le texte dit toujours le statut */
+.badge {
+  display: inline-block;
+  padding: 0 var(--espace-1);
+  border-radius: 999px;        /* coins complètement arrondis */
+  font-size: 0.8125rem;        /* 13px */
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* Publié : fond émeraude, texte noir (meilleur contraste que le blanc) */
+.badge--publie {
+  background-color: var(--vert-emeraude);
+  color: var(--noir-obsidienne);
+}
+
+/* Brouillon : fond or, texte noir */
+.badge--brouillon {
+  background-color: var(--or);
+  color: var(--noir-obsidienne);
+}
+
+/* =========================================================
+   Boutons modifier / supprimer (en haut à droite de l'image)
+   ========================================================= */
+.carte__actions {
+  position: absolute;          /* placé par rapport à la carte */
+  top: var(--espace-1);
+  right: var(--espace-1);
+  display: flex;
+  gap: var(--espace-1);
+}
+
+/* Le formulaire de suppression ne doit pas ajouter de marge */
+.carte__actions form {
+  margin: 0;
+}
+
+/* Les deux boutons : carrés blancs, bordure marron */
+.carte__modifier,
+.carte__supprimer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-bouton);
+  color: var(--texte);
+  font-family: inherit;        /* un <button> ne reprend pas la police tout seul */
+  font-size: 1.125rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Icônes ajoutées en CSS (les boutons ont déjà leur aria-label) */
+.carte__modifier::before {
+  content: "✎";
+}
+
+.carte__supprimer::before {
+  content: "🗑";
+}
+
+.carte__modifier:hover {
+  background-color: var(--gris-clair);
+}
+
+/* Survol de « supprimer » en rouge : action dangereuse */
+.carte__supprimer:hover {
+  background-color: var(--rouge);
+  border-color: var(--rouge);
+  color: var(--blanc);
+}
