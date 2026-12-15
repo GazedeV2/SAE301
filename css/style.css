@@ -1,0 +1,96 @@
+/* =========================================================
+   Cubarium – page « Mon compte »
+   ========================================================= */
+
+/* ----- Polices ----- */
+/* Poppins depuis Google Fonts : seulement les graisses utilisées (éco-conception) */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+/* ----- Variables de la charte graphique ----- */
+:root {
+  /* Couleurs de la charte */
+  --vert-herbe: #5D9C3A;
+  --vert-foret: #3B6B22;
+  --marron-terre: #8B5A2B;
+  --parchemin: #F3E3B8;
+  --bleu-diamant: #3ECFC2;
+  --noir-obsidienne: #1B1B1F;
+  --gris-pierre: #7A7A7A;
+  --gris-clair: #E6E6E6;
+  --rouge: #C62828;
+  --vert-emeraude: #2E9E5B;
+  --or: #F2B632;
+  --blanc: #FFFFFF;
+  --bleu-ciel: #BFE6FA;          /* fond des aperçus de carte */
+  --gris-texte: #5F5F5F;         /* gris plus foncé pour le texte secondaire (contraste) */
+
+  /* Rôles : ces deux noms sont utilisés par les préférences (mode nuit, contraste) */
+  --fond: var(--parchemin);
+  --texte: var(--noir-obsidienne);
+
+  /* Polices */
+  --police-titre: "Pixellance", "Courier New", monospace;
+  --police-texte: "Poppins", Arial, sans-serif;
+
+  /* Espacements : multiples de 8px */
+  --espace-1: 8px;
+  --espace-2: 16px;
+  --espace-3: 24px;
+  --espace-4: 32px;
+  --espace-6: 48px;
+
+  /* Coins arrondis */
+  --arrondi-bouton: 8px;
+  --arrondi-carte: 12px;
+}
+
+/* ----- Base ----- */
+/* La largeur inclut padding et bordure : plus simple pour les calculs */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--fond);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 1rem;      /* 16px, en rem pour suivre la préférence « taille du texte » */
+  line-height: 1.5;
+}
+
+/* Titres en police pixel */
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--police-titre);
+}
+
+/* Les images ne dépassent jamais de leur conteneur */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ----- Accessibilité ----- */
+/* Focus clavier bien visible sur tous les éléments */
+:focus-visible {
+  outline: 3px solid var(--bleu-diamant);
+  outline-offset: 2px;
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
