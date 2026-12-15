@@ -1,0 +1,14 @@
+<?php
+/**
+ * Ajoute le « j'aime » de l'utilisateur, ou le retire s'il existait déjà.
+ */
+function basculerAime(PDO $pdo, int $idUtilisateur, int $idCreation): void
+{
+    $req = $pdo->prepare('DELETE FROM aime WHERE idUtilisateur = ? AND idCreation = ?');
+    $req->execute([$idUtilisateur, $idCreation]);
+
+    if ($req->rowCount() === 0) {
+        $pdo->prepare('INSERT INTO aime (idUtilisateur, idCreation) VALUES (?, ?)')
+            ->execute([$idUtilisateur, $idCreation]);
+    }
+}
