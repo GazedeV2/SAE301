@@ -6,7 +6,7 @@
  */
 require_once __DIR__ . '/fonctions/demarrerSession.php';
 demarrerSession();
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/fonctions/verifierJetonCsrf.php';
 require_once __DIR__ . '/fonctions/marquerNotificationsLues.php';
 
