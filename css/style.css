@@ -3142,3 +3142,21 @@ html[data-contraste="eleve"] {
   --gris-texte: #383838;
   color: var(--texte);
 }
+/* =========================================================
+   EN-TÊTE ET PIED DE PAGE SUR LES PAGES COMPTE, PUBLIER, PERSONNALISER
+   (le style principal est dans la PARTIE 4)
+   ========================================================= */
+
+/* La PARTIE 1 met les titres h1/h2/h3 en police pixel : les titres du pied
+   de page et des notifications restent en Poppins, comme sur la maquette */
+.site-pied__titre,
+.site-notifications__titre,
+.site-notification__titre {
+  font-family: var(--police-texte);
+}
+
+/* L'en-tête s'aligne sur les marges du contenu de ces pages (maquette) */
+body:has(> main.compte, > main.publier, > main.parametres) .site-entete {
+  width: calc(100% - 2 * var(--marge-page));
+  max-width: calc(1440px - 2 * var(--marge-page));
+}

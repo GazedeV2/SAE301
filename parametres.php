@@ -15,6 +15,8 @@ require_once __DIR__ . '/fonctions/reinitialiserPreferences.php';
 require_once __DIR__ . '/fonctions/attributsPreferences.php';
 require_once __DIR__ . '/fonctions/afficherInterrupteur.php';
 require_once __DIR__ . '/fonctions/afficherReglageListe.php';
+require_once __DIR__ . '/fonctions/afficherEnTete.php';
+require_once __DIR__ . '/fonctions/afficherPiedDePage.php';
 
 // Il faut être connecté : les réglages sont enregistrés sur le compte
 if (!isset($_SESSION['idUtilisateur'])) {
@@ -89,10 +91,8 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
         <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
-        <header>
-            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, ''); ?>
-        </header>
-<main class="parametres">
+        <?php afficherEnTete($pdo, $idUtilisateur); ?>
+<main class="parametres" id="contenu">
 
   <div class="parametres__entete">
     <h1 class="parametres__titre">Personnaliser mon expérience</h1>
@@ -166,9 +166,7 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
     <div class="parametres__illustration" aria-hidden="true"></div>
   </div>
 </main>
-        <footer>
-
-        </footer>
+        <?php afficherPiedDePage(); ?>
 
         <script src="js/parametres.js"></script>
     </body>
