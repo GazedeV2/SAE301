@@ -1,19 +1,28 @@
 <?php
 /**
- * Après 5 échecs de connexion, il faut attendre 60 secondes.
- * Renvoie le nombre de secondes à attendre (0 si on peut réessayer).
+ * Nombre de secondes à attendre avant de pouvoir réessayer (0 si c'est permis).
+ * Au-delà du nombre d'échecs permis pour une clé (compte ou IP) pendant FENETRE_ECHECS,
+ * il faut attendre ATTENTE_APRES_ECHECS secondes après le dernier échec.
+ *
+ * $limites : voir limitesConnexion()
  */
-function delaiConnexion(int $essaisMax = 5, int $attente = 60): int
+function delaiConnexion(PDO $pdo, array $limites): int
 {
-    $echecs = $_SESSION['echecsConnexion'] ?? null;
-    if (!$echecs || $echecs['nombre'] < $essaisMax) {
-        return 0;
-    }
+    $depuis = date('Y-m-d H:i:s', time() - FENETRE_ECHECS);
+    $req = $pdo->prepare('
+        SELECT COUNT(*) AS nb, MAX(dateTentative) AS dernier
+        FROM tentative_connexion
+        WHERE cle = ? AND dateTentative >= ?
+    ');
 
-    $restant = $echecs['dernier'] + $attente - time();
-    if ($restant <= 0) {
-        unset($_SESSION['echecsConnexion']); // délai écoulé : nouveaux essais
-        return 0;
+    $attente = 0;
+    foreach ($limites as $cle => $essaisMax) {
+        $req->execute([hash('sha256', $cle), $depuis]);
+        $echecs = $req->fetch();
+
+        if ($echecs['nb'] >= $essaisMax) {
+            $attente = max($attente, strtotime($echecs['dernier']) + ATTENTE_APRES_ECHECS - time());
+        }
     }
-    return $restant;
+    return max(0, $attente);
 }

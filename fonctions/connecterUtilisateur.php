@@ -9,5 +9,5 @@ function connecterUtilisateur(int $idUtilisateur, string $pseudo): void
     session_regenerate_id(true);
     $_SESSION['idUtilisateur'] = $idUtilisateur;
     $_SESSION['pseudo'] = $pseudo;
-    unset($_SESSION['echecsConnexion']);
+    unset($_SESSION['derniereActiviteAdmin']); // nouvelle connexion : le délai admin repart de zéro
 }
