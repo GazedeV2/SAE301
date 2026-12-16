@@ -2935,3 +2935,81 @@ html[data-mode="nuit"] .tuto3d-visionneuse:fullscreen {
   color: var(--gris-texte);
   font-size: 0.875rem;         /* 14px */
 }
+/* ----- Interrupteurs (Activé / Désactivé) ----- */
+/* C'est une vraie case à cocher : on efface son apparence
+   et on dessine un interrupteur à la place */
+.parametres .interrupteur {
+  position: relative;          /* repère pour placer le rond blanc */
+  flex-shrink: 0;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  appearance: none;            /* enlève la case à cocher du navigateur */
+  background-color: var(--gris-pierre);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* Le rond blanc qui glisse */
+.parametres .interrupteur::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  background-color: var(--blanc);
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+/* Activé : fond vert, le rond passe à droite */
+.parametres .interrupteur:checked {
+  background-color: var(--vert-herbe);
+}
+
+.parametres .interrupteur:checked::before {
+  transform: translateX(20px);
+}
+
+/* Mode contraste forcé de Windows : les couleurs de fond disparaissent,
+   on ajoute une bordure pour que l'interrupteur reste visible */
+@media (forced-colors: active) {
+  .parametres .interrupteur {
+    border: 2px solid;
+  }
+}
+
+/* ----- Listes déroulantes (taille du texte, langue, cookies) ----- */
+.parametres .reglage__liste {
+  min-height: 40px;
+  max-width: 200px;
+  padding: 0 var(--espace-1);
+  background-color: var(--blanc);
+  border: 2px solid var(--gris-pierre);
+  border-radius: var(--arrondi-bouton);
+  color: var(--texte);
+  font: inherit;               /* une liste ne reprend pas la police toute seule */
+  font-size: 0.875rem;
+}
+
+/* ----- Boutons « Modifier » et « Passer en nuit » ----- */
+/* Ce sont des <button>, mais ils ont l'air de liens verts soulignés */
+.parametres .reglage__modifier {
+  min-height: 40px;            /* zone cliquable assez grande */
+  padding: 0 var(--espace-1);
+  background: none;
+  border: 0;
+  border-radius: var(--arrondi-bouton);
+  color: var(--vert-foret);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.parametres .reglage__modifier:hover {
+  background-color: var(--gris-clair);
+}
