@@ -4,7 +4,7 @@
  * Exemple : pseudo-disponible.php?pseudo=Steve
  * Réponse JSON : {"valide": true, "disponible": false}
  */
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/fonctions/estPseudoValide.php';
 require_once __DIR__ . '/fonctions/pseudoDisponible.php';
 
