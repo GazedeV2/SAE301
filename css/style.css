@@ -3099,3 +3099,39 @@ html[data-mode="nuit"] .tuto3d-visionneuse:fullscreen {
     align-items: stretch;
   }
 }
+/* =========================================================
+   MODE NUIT ET CONTRASTE ÉLEVÉ
+   (pages compte, publier et personnaliser)
+   ========================================================= */
+
+/* Nuit : le gris des textes secondaires devient clair, sur le fond sombre */
+html[data-mode="nuit"] {
+  --gris-texte: #c9c9c9;
+}
+
+/* Contraste élevé : les textes secondaires prennent la couleur du texte */
+html[data-contraste="eleve"] {
+  --gris-texte: var(--texte);
+}
+
+/* Les cartes, champs et messages restent clairs dans tous les modes
+   (comme du papier) : à l'intérieur, on remet un texte foncé.
+   :where() met la priorité de ce sélecteur à zéro : les couleurs déjà
+   prévues (texte rouge des erreurs…) restent prioritaires */
+:where(
+  .compte .alerte,
+  .compte .carte,
+  .compte .profil__parametres,
+  .publier .alerte,
+  .publier .depot,
+  .publier .analyse-nbt,
+  .publier input,
+  .publier textarea,
+  .publier select,
+  .parametres .alerte,
+  .parametres .groupe-reglages
+) {
+  --texte: var(--noir-obsidienne);
+  --gris-texte: #383838;
+  color: var(--texte);
+}
