@@ -13,6 +13,7 @@ require_once __DIR__ . '/fonctions/e.php';
 require_once __DIR__ . '/fonctions/afficherEnTete.php';
 require_once __DIR__ . '/fonctions/afficherPiedDePage.php';
 require_once __DIR__ . '/fonctions/afficherCarteAccueil.php';
+require_once __DIR__ . '/fonctions/urlVersionnee.php';
 
 $idUtilisateur = isset($_SESSION['idUtilisateur']) ? (int) $_SESSION['idUtilisateur'] : null;
 $connecte = $idUtilisateur !== null;
@@ -31,9 +32,11 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
         <title>Cubarium – Tutoriels de construction Minecraft en 3D</title>
         <meta name="description" content="Explore en 3D les structures officielles et les créations de la communauté Minecraft, et apprends à les reproduire couche par couche.">
         <link rel="preload" href="fonts/PixelifySans-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="<?= e(urlVersionnee('css/style.css')) ?>">
     </head>
     <body class="page-accueil">
+        <!-- Cascade d'eau décorative le long du bord gauche (animation coupée par « Réduire les animations ») -->
+        <div class="accueil-cascade" aria-hidden="true"></div>
         <?php afficherEnTete($pdo, $idUtilisateur); ?>
 
 <main class="accueil-contenu" id="contenu">
@@ -41,11 +44,11 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
   <!-- ===== Présentation ===== -->
   <section class="accueil-presentation" aria-labelledby="titreAccueil">
     <div class="accueil-marque">
-      <img src="images/cube-accueil.webp" alt="" class="accueil-cube" width="160" height="176">
+      <img src="<?= e(urlVersionnee('images/cube-accueil.webp')) ?>" alt="" class="accueil-cube" width="160" height="176">
 
       <div class="accueil-titre-zone">
         <h1 class="accueil-titre" id="titreAccueil">
-          <img src="images/logo-cubarium.webp" alt="Cubarium" class="accueil-logo" width="2048" height="321">
+          <img src="<?= e(urlVersionnee('images/logo-cubarium.webp')) ?>" alt="Cubarium" class="accueil-logo" width="2048" height="321">
         </h1>
 
         <!-- Petite phrase penchée, comme sur l'écran titre de Minecraft (changée au hasard par js/accueil.js) -->
@@ -59,7 +62,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
         et les créations de la communauté, et apprends à les reproduire sur ton monde,
         sans avoir à lancer le jeu !
       </p>
-      <img src="images/coeur.webp" alt="" class="accueil-coeur" width="40" height="40">
+      <img src="<?= e(urlVersionnee('images/coeur.webp')) ?>" alt="" class="accueil-coeur" width="40" height="40">
     </div>
   </section>
 
@@ -93,6 +96,6 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
 
         <?php afficherPiedDePage(); ?>
 
-        <script src="js/accueil.js"></script>
+        <script src="<?= e(urlVersionnee('js/accueil.js')) ?>"></script>
     </body>
 </html>

@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/afficherLienEspaceAdmin.php';
 require_once __DIR__ . '/afficherNotifications.php';
+require_once __DIR__ . '/urlVersionnee.php';
+require_once __DIR__ . '/e.php';
 
 /**
  * En-tête commun à toutes les pages : logo, badge admin, accès au compte et notifications.
@@ -13,7 +15,7 @@ function afficherEnTete(PDO $pdo, ?int $idUtilisateur, string $racine = ''): voi
     <a href="#contenu" class="site-lien-evitement">Aller au contenu</a>
     <header class="site-entete">
       <a href="<?= $racine ?>index.php" class="site-entete__logo">
-        <img src="<?= $racine ?>images/cube-accueil.webp" alt="" class="site-entete__cube" width="32" height="32">
+        <img src="<?= e(urlVersionnee('images/cube-accueil.webp', $racine)) ?>" alt="" class="site-entete__cube" width="32" height="32">
         <span class="site-entete__nom">Cubarium</span>
       </a>
 
@@ -24,11 +26,10 @@ function afficherEnTete(PDO $pdo, ?int $idUtilisateur, string $racine = ''): voi
           <?php afficherNotifications($pdo, $idUtilisateur, $racine); ?>
         <?php else: ?>
           <a href="<?= $racine ?>connexion.php" class="site-bouton site-bouton--contour">Se connecter / S'inscrire</a>
+          <?php afficherNotifications($pdo, null, $racine); ?>
         <?php endif; ?>
       </nav>
     </header>
-    <?php if ($idUtilisateur !== null): ?>
-      <script src="<?= $racine ?>js/notifications.js" defer></script>
-    <?php endif; ?>
+    <script src="<?= e(urlVersionnee('js/notifications.js', $racine)) ?>" defer></script>
     <?php
 }

@@ -94,7 +94,8 @@ body {
   line-height: 1.5;
   color: var(--texte);
   /* Fond de sable : l'image est à la taille réelle des pixels, agrandie sans flou */
-  background: #dcc796 url("../images/fond-sable.webp") center top / cover;
+  /* Répété à l'échelle ×4 (blocs de 64 px) pour que les blocs gardent tous la même taille */
+  background: #dcc796 url("../images/fond-sable.webp") center top / 832px 512px repeat;
   image-rendering: pixelated;
 }
 
@@ -551,18 +552,24 @@ html[data-animations="reduites"] *::after {
    8. Pied de page
    ========================================================= */
 .site-pied {
+  /* Au-dessus de la cascade d'eau de l'accueil, qui passe derrière */
+  position: relative;
+  z-index: 1;
   margin-top: 4rem;
   color: #ffffff;
   /* Pierre noire du Nether, agrandie sans flou */
-  background: #1c1820 url("../images/fond-pied.webp") center / cover;
+  background: #1c1820 url("../images/fond-pied.webp") center top / 832px 192px repeat;
   image-rendering: pixelated;
 }
 
 .site-pied__colonnes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-  width: min(900px, calc(100% - 2rem));
+  /* Colonnes à la largeur de leur texte, bloc centré : même marge à gauche et à droite,
+     texte aligné à gauche dans chaque colonne */
+  grid-template-columns: repeat(3, auto);
+  gap: 2rem clamp(2rem, 10vw, 9rem);
+  width: fit-content;
+  max-width: calc(100% - 2rem);
   margin: 0 auto;
   padding: 2.5rem 0 2rem;
 }
@@ -598,7 +605,8 @@ html[data-animations="reduites"] *::after {
 
 .site-pied__bas {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   flex-wrap: wrap;
   gap: 0.5rem 2rem;
   padding: 0.75rem 1.5rem;
@@ -635,12 +643,10 @@ html[data-animations="reduites"] *::after {
   .site-pied__colonnes {
     grid-template-columns: 1fr;
     gap: 1.5rem;
-    text-align: center;
   }
 
   .site-pied__bas {
     flex-direction: column;
-    text-align: center;
   }
 }
 
@@ -648,7 +654,37 @@ html[data-animations="reduites"] *::after {
 /* =========================================================
    9. Page d'accueil (index.php) – classes « accueil- »
    ========================================================= */
+/* ----- Cascade d'eau (bord gauche) ----- */
+.page-accueil {
+  position: relative;
+}
+
+.accueil-cascade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* Centrée dans la marge gauche quand il y a la place, sinon collée au bord (derrière le contenu) */
+  left: max(0px, calc((100% - var(--largeur-max)) / 4 - 64px));
+  z-index: 0;
+  width: 128px; /* 2 blocs de large */
+  /* Texture 16×16 px agrandie ×4 (blocs de 64 px, comme le fond), répétée sur la largeur et la hauteur */
+  background: url("../images/eau.webp") 0 0 / 64px 64px repeat;
+  image-rendering: pixelated;
+  opacity: 0.9;
+  pointer-events: none;
+  /* steps() : l'eau avance pixel par pixel (4 px), comme dans le jeu */
+  animation: cascade-ecoulement 1.2s steps(16) infinite;
+}
+
+@keyframes cascade-ecoulement {
+  from { background-position: 0 0; }
+  to   { background-position: 0 64px; }
+}
+
 .accueil-contenu {
+  /* Le contenu passe devant la cascade */
+  position: relative;
+  z-index: 1;
   width: min(var(--largeur-max), calc(100% - 2rem));
   margin: 0 auto;
   padding-top: 2rem;
@@ -690,10 +726,11 @@ html[data-animations="reduites"] *::after {
 }
 
 /* Phrase jaune penchée façon écran titre Minecraft */
+/* Centrée sous le « M » du logo (centre du M ≈ 93 % de la largeur du logo) */
 .accueil-phrase {
   position: absolute;
-  right: -1.5rem;
-  bottom: -1.6rem;
+  left: 93%;
+  top: calc(100% + 0.2rem);
   margin: 0;
   font-family: var(--police-pixel);
   font-size: clamp(0.9rem, 1.6vw, 1.2rem);
@@ -703,13 +740,13 @@ html[data-animations="reduites"] *::after {
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
-  transform: rotate(-16deg);
+  transform: translateX(-50%) rotate(-16deg);
   animation: phrase-pulse 0.9s ease-in-out infinite alternate;
 }
 
 @keyframes phrase-pulse {
-  from { transform: rotate(-16deg) scale(1); }
-  to   { transform: rotate(-16deg) scale(1.08); }
+  from { transform: translateX(-50%) rotate(-16deg) scale(1); }
+  to   { transform: translateX(-50%) rotate(-16deg) scale(1.08); }
 }
 
 /* Encadré sombre comme une infobulle du jeu */
@@ -738,15 +775,37 @@ html[data-animations="reduites"] *::after {
   width: 40px;
   transform: rotate(19deg);
   image-rendering: pixelated;
+  /* Battement doux (coupé par « Réduire les animations ») */
+  animation: coeur-battement 1.6s ease-in-out infinite;
+}
+
+/* Double battement « boum-boum », puis une pause */
+@keyframes coeur-battement {
+  0%, 40%, 100% { transform: rotate(19deg) scale(1); }
+  10%           { transform: rotate(19deg) scale(1.12); }
+  20%           { transform: rotate(19deg) scale(1.02); }
+  30%           { transform: rotate(19deg) scale(1.1); }
 }
 
 /* ----- Cartes d'accès rapide ----- */
 .accueil-cartes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: end;
+  /* La colonne du milieu est un peu plus large */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: stretch; /* Cartes de même hauteur */
   gap: 2.5rem;
-  margin-top: 5rem;
+  margin-top: 6.5rem; /* Laisse de la place au bloc de la carte surélevée */
+}
+
+/* Carte du milieu : plus grande et surélevée (mêmes couleurs que les autres).
+   La marge négative la fait dépasser en haut seulement : le bas reste aligné. */
+.accueil-carte--principale {
+  margin-top: -1.5rem;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.accueil-carte--principale .accueil-carte__image {
+  width: 108px;
 }
 
 .accueil-carte {
@@ -783,10 +842,17 @@ html[data-animations="reduites"] *::after {
   margin: 0.75rem 0 0.4rem;
   font-size: 1.2rem;
   font-weight: 700;
+  transition: transform 0.2s;
 }
 
 .accueil-carte--principale .accueil-carte__titre {
   font-size: 1.3rem;
+}
+
+/* Au survol, le titre grossit comme sur la carte mise en avant (scale : pas de décalage de mise en page) */
+.accueil-carte:hover .accueil-carte__titre,
+.accueil-carte:focus-within .accueil-carte__titre {
+  transform: scale(1.08);
 }
 
 .accueil-carte__texte {
@@ -822,23 +888,21 @@ html[data-animations="reduites"] *::after {
   transition: transform 0.15s;
 }
 
-.accueil-carte__bouton:hover {
-  background: var(--vert);
-  border-color: var(--vert);
-  color: #ffffff;
-}
-
-.accueil-carte__bouton:hover::after {
+.accueil-carte:hover .accueil-carte__bouton::after,
+.accueil-carte:focus-within .accueil-carte__bouton::after {
   transform: translateX(3px);
 }
 
-.accueil-carte__bouton--principal {
+/* Bouton plein uniquement sur la carte survolée */
+.accueil-carte:hover .accueil-carte__bouton,
+.accueil-carte:focus-within .accueil-carte__bouton {
   background: var(--vert);
   border-color: var(--vert);
   color: #ffffff;
 }
 
-.accueil-carte__bouton--principal:hover {
+.accueil-carte .accueil-carte__bouton:hover,
+.accueil-carte .accueil-carte__bouton:focus-visible {
   background: var(--vert-survol);
   border-color: var(--vert-survol);
 }
@@ -855,6 +919,7 @@ html[data-animations="reduites"] *::after {
   /* La carte principale passe en premier */
   .accueil-carte--principale {
     order: -1;
+    margin: 0; /* Pas de surélévation quand les cartes sont empilées */
   }
 }
 
@@ -868,10 +933,6 @@ html[data-animations="reduites"] *::after {
     gap: 2.75rem;
   }
 
-  .accueil-phrase {
-    right: -0.5rem;
-    bottom: -1.9rem;
-  }
 
   .accueil-coeur {
     right: -0.6rem;

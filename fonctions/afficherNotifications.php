@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/e.php';
+require_once __DIR__ . '/urlVersionnee.php';
 require_once __DIR__ . '/jetonCsrf.php';
 require_once __DIR__ . '/chargerPreferences.php';
 require_once __DIR__ . '/chargerNotifications.php';
@@ -10,18 +11,20 @@ require_once __DIR__ . '/titreNotification.php';
  * Cloche des notifications de l'en-tête et sa fenêtre (ouverte par js/notifications.js).
  * La pastille rouge n'apparaît que s'il y a des notifications non lues
  * et que l'utilisateur n'a pas désactivé les notifications dans ses préférences.
+ * Visiteur ($idUtilisateur null) : la fenêtre invite à se connecter.
  */
-function afficherNotifications(PDO $pdo, int $idUtilisateur, string $racine = ''): void
+function afficherNotifications(PDO $pdo, ?int $idUtilisateur, string $racine = ''): void
 {
-    $notifications = chargerNotifications($pdo, $idUtilisateur);
+    $connecte      = $idUtilisateur !== null;
+    $notifications = $connecte ? chargerNotifications($pdo, $idUtilisateur) : [];
     $preferences   = chargerPreferences($pdo, $idUtilisateur);
-    $nbNonLues     = $preferences['notificationsActives'] ? compterNotificationsNonLues($pdo, $idUtilisateur) : 0;
+    $nbNonLues     = $connecte && $preferences['notificationsActives'] ? compterNotificationsNonLues($pdo, $idUtilisateur) : 0;
     $texteNombre   = $nbNonLues > 99 ? '99+' : (string) $nbNonLues;
     ?>
     <div class="site-notifications">
       <button type="button" class="site-notifications__cloche" id="btnNotifications"
               aria-expanded="false" aria-controls="fenetreNotifications">
-        <img src="<?= $racine ?>images/cloche.webp" alt="" width="32" height="32">
+        <img src="<?= e(urlVersionnee('images/cloche.webp', $racine)) ?>" alt="" width="32" height="32">
         <span class="sr-only">Notifications</span>
         <span class="site-notifications__pastille" id="pastilleNotifications"<?= $nbNonLues === 0 ? ' hidden' : '' ?>>
           <?= $texteNombre ?><span class="sr-only"> non lue<?= $nbNonLues > 1 ? 's' : '' ?></span>
@@ -40,7 +43,11 @@ function afficherNotifications(PDO $pdo, int $idUtilisateur, string $racine = ''
           </button>
         </div>
 
-        <?php if (!$notifications): ?>
+        <?php if (!$connecte): ?>
+          <p class="site-notifications__vide">
+            <a href="<?= $racine ?>connexion.php">Connecte-toi</a> pour être prévenu quand ta communauté aime tes créations !
+          </p>
+        <?php elseif (!$notifications): ?>
           <p class="site-notifications__vide">Aucune notification pour le moment.</p>
         <?php else: ?>
           <ul class="site-notifications__liste" id="listeNotifications">
