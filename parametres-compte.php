@@ -33,11 +33,13 @@ require_once __DIR__ . '/fonctions/mettreAJourPhotoProfil.php';
 require_once __DIR__ . '/fonctions/supprimerFichiers.php';
 require_once __DIR__ . '/fonctions/supprimerCompte.php';
 
+//ENLEVER LE COMMENTAIRE DU IF EN DESSOUS AVANT DE TERMINER HAHA
+
 // Il faut être connecté
-if (!isset($_SESSION['idUtilisateur'])) {
-    header('Location: connexion.php?retour=parametres-compte.php');
-    exit;
-}
+//if (!isset($_SESSION['idUtilisateur'])) {
+    //header('Location: connexion.php?retour=parametres-compte.php');
+    //exit;
+//}
 $idUtilisateur = (int) $_SESSION['idUtilisateur'];
 $listes = listesChoix();
 $listes['categories'] = chargerNomsCategories($pdo); // gérées dans l'espace admin
@@ -47,8 +49,8 @@ $ouvert  = null; // formulaire à laisser ouvert (celui qui a des erreurs)
 $saisie  = [];  // valeurs à réafficher
 
 /**
- * Vérifie le mot de passe actuel, avec la même limite d'essais que la connexion.
- * Renvoie un message d'erreur, ou null si c'est bon.
+- Vérifie le mot de passe actuel, avec la même limite d'essais que la connexion.
+- Renvoie un message d'erreur, ou null si c'est bon.
  */
 $controlerMotDePasse = function (string $motDePasse) use ($pdo, $idUtilisateur): ?string {
     $limites = limitesConnexion('id:' . $idUtilisateur);
@@ -175,8 +177,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     supprimerCompte($pdo, $idUtilisateur);
                     $_SESSION = [];
                     session_destroy();
-                    header('Location: tutos.php');
-                    exit;
+                    //header('Location: tutos.php');
+                    //exit;
                 }
                 break;
         }
@@ -194,11 +196,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
    Données de la page
    ========================================================= */
 $utilisateur = chargerUtilisateur($pdo, $idUtilisateur);
-if (!$utilisateur) {
-    session_destroy();
-    header('Location: connexion.php');
-    exit;
-}
+//if (!$utilisateur) {
+    //session_destroy();
+    //header('Location: connexion.php');
+    //exit;
+//}
 $preferences = chargerPreferences($pdo, $idUtilisateur);
 $themes = chargerThemesFavoris($pdo, $idUtilisateur);
 $jeton = jetonCsrf();
