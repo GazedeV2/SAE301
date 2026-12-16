@@ -1,21 +1,24 @@
-* {
-  box-sizing: border-box;
-}
+/* ===== Réglages communs ===== */
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   color: #171717;
   font-family: Arial, sans-serif;
+  background: #f7f3c9;
 }
 
+/* ===== En-tête ===== */
 header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
   min-height: 74px;
   margin: 13px 20px;
   padding: 8px 16px 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   border: 2px solid #55a630;
   border-radius: 16px;
   background: #fff;
@@ -27,13 +30,10 @@ header {
   align-items: center;
 }
 
-.identite_header {
-  gap: 16px;
-  min-width: 0;
-}
+.identite_header { gap: 16px; }
+.actions_header { gap: 18px; }
 
 .logo_header {
-  display: block;
   width: 40px;
   height: 40px;
   object-fit: contain;
@@ -46,83 +46,225 @@ header {
   letter-spacing: 3px;
 }
 
-.actions_header {
-  gap: 18px;
-}
-
 .bouton_connexion {
-  display: inline-flex;
   min-height: 50px;
-  align-items: center;
-  justify-content: center;
   padding: 0 18px;
+  display: flex;
+  align-items: center;
   border: 1px solid #777;
   border-radius: 10px;
   color: inherit;
   background: #fff;
-  font-size: 16px;
   text-decoration: none;
-  white-space: nowrap;
-}
-
-.bouton_connexion:hover {
-  background: #f5f5f5;
-}
-
-.bouton_connexion:focus-visible {
-  outline: 3px solid #55a630;
-  outline-offset: 3px;
 }
 
 .notification {
-  display: inline-flex;
   width: 48px;
   height: 48px;
+  display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.notification img {
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+.notification img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ===== Zone principale avec l'image fond_sable ===== */
+main.rejoindre {
+  flex: 1;
+  min-height: 460px;
+  padding: 34px 20px 40px;
+  position: relative;
+  background: #f7f3c9 url("../fond_sable.webp") center / cover no-repeat;
 }
 
+.rejoindre__titre {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 22px;
+}
+
+.rejoindre__colonnes {
+  width: min(585px, 100%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 38px;
+}
+
+/* ===== Cartes ===== */
+.carte-formulaire {
+  min-height: 250px;
+  padding: 18px 20px 16px;
+  border: 1.5px solid #8f8f73;
+  border-radius: 7px;
+  background: rgba(255, 255, 250, .96);
+  box-shadow: 0 2px 5px #0002;
+}
+
+.carte-formulaire__titre {
+  margin: 0 0 17px;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+/* ===== Champs des formulaires ===== */
+.champ { margin-bottom: 10px; }
+
+.champ label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.champ input[type="email"],
+.champ input[type="password"],
+.champ input[type="text"] {
+  width: 100%;
+  height: 29px;
+  padding: 5px 10px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  background: #fff;
+  font-size: 12px;
+}
+
+.champ input:focus {
+  border-color: #55a630;
+  outline: 2px solid #a8d4ff;
+}
+
+.champ input[aria-invalid="true"] {
+  border-color: #d32f2f;
+  background: #fff7f7;
+}
+
+.champ__lien {
+  display: block;
+  margin-top: 5px;
+  color: #3e8e24;
+  font-size: 10px;
+  text-align: right;
+  text-decoration: none;
+}
+
+.champ__aide,
+.champ__erreur {
+  margin: 4px 0 0;
+  font-size: 9.5px;
+}
+
+.champ__aide { color: #b32626; }
+.champ__aide--valide { color: #3d8f24; }
+.champ__erreur { color: #c62828; font-weight: 700; }
+
+/* ===== Checkbox, boutons et messages ===== */
+.champ--case {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 5px;
+  margin: 11px 0 10px;
+}
+
+.champ--case input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #55a630;
+}
+
+.champ--case label {
+  margin: 0;
+  font-size: 9.5px;
+  font-weight: 400;
+}
+
+.champ--case a,
+.carte-formulaire__bas a { color: #377fc8; }
+
+.btn {
+  width: 68%;
+  min-height: 34px;
+  margin: 14px auto 0;
+  display: block;
+  border: 1px solid #55a630;
+  border-radius: 5px;
+  color: #fff;
+  background: #55a630;
+  cursor: pointer;
+}
+
+.btn--secondaire {
+  width: 100%;
+  color: #171717;
+  background: #fff;
+}
+
+.btn:hover { filter: brightness(.94); }
+
+.carte-formulaire__bas {
+  margin: 18px 0 0;
+  font-size: 9.5px;
+  text-align: center;
+}
+
+.alerte {
+  margin: 0 0 10px;
+  padding: 7px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+.alerte--erreur { border: 1px solid #d28d8d; color: #8a1c1c; background: #fff0f0; }
+.alerte--info { border: 1px solid #91b7dc; color: #245d8a; background: #edf6ff; }
+
+/* ===== Pied de page ===== */
+footer {
+  min-height: 145px;
+  padding: 32px 55px 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 45px;
+  color: #fff;
+  background: #171326;
+  font-size: 11px;
+}
+
+.pied-page__colonne strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.pied-page__colonne a {
+  display: block;
+  color: #72c0ff;
+  text-decoration: none;
+}
+
+.pied-page__bas {
+  grid-column: 1 / -1;
+  text-align: right;
+  font-size: 8.5px;
+  text-transform: uppercase;
+}
+
+/* ===== Mobile ===== */
 @media (max-width: 520px) {
-  header {
-    gap: 10px;
-    margin: 10px;
-    padding: 8px 10px;
+  header { margin: 10px; padding: 8px 10px; }
+  .identite_header { gap: 8px; }
+  .logo_header { width: 32px; height: 32px; }
+  .titre_header { font-size: 17px; letter-spacing: 1px; }
+  .bouton_connexion { min-height: 42px; padding: 0 10px; font-size: 13px; }
+  .notification { width: 38px; height: 38px; }
+
+  main.rejoindre { padding: 24px 14px 30px; }
+  .rejoindre__colonnes { grid-template-columns: 1fr; max-width: 360px; gap: 18px; }
+
+  footer {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 28px 24px 20px;
   }
 
-  .identite_header {
-    gap: 8px;
-  }
-
-  .logo_header {
-    width: 32px;
-    height: 32px;
-  }
-
-  .titre_header {
-    font-size: 17px;
-    letter-spacing: 1px;
-  }
-
-  .actions_header {
-    gap: 8px;
-  }
-
-  .bouton_connexion {
-    min-height: 42px;
-    padding: 0 10px;
-    font-size: 13px;
-    white-space: normal;
-  }
-
-  .notification {
-    width: 38px;
-    height: 38px;
-  }
+  .pied-page__bas { text-align: left; }
 }

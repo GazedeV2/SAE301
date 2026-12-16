@@ -117,7 +117,7 @@ $enErreur = fn(string $champ, string $idErreur, string $autres = '') =>
         <title>Connexion / Inscription – Cubarium</title>
         <link rel="stylesheet" href="css/style.css">
     </head>
-    <body>
+    <body class="page-connexion">
         <header>
             <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, ''); ?>
             <div class="identite_header">
@@ -229,7 +229,24 @@ $enErreur = fn(string $champ, string $idErreur, string $autres = '') =>
   </div>
 </main>
         <footer>
-
+            <div class="footer">
+                <strong>Règles de la communauté</strong>
+                <a href="tutos.php">Tutoriel</a>
+            </div>
+            <div class="footer">
+                <strong>Informations légales</strong>
+                <a href="mentions.php">Mentions légales</a>
+                <a href="cgu.php">Conditions générales d'utilisation</a>
+                <a href="confidentialite.php">Politique de confidentialité</a>
+            </div>
+            <div class="footer">
+                <strong>À propos</strong>
+                <a href="tutos.php">Le forum Vidéy</a>
+                <a href="contact.php">Contact</a>
+            </div>
+            <p class="footer_bas">
+                Cubarium - projet étudiant non commercial
+            </p>
         </footer>
 
         <script src="js/connexion.js"></script>
