@@ -21,3 +21,10 @@ const DOSSIER_AVATARS    = 'uploads/avatars';
 const ROLE_ADMIN = 'admin';            // valeur de `utilisateur.role`
 const ETAT_SIGNALEMENT_ATTENTE = 'en_attente'; // valeur de `signalement.etat`
 const SEUIL_MASQUAGE = 3;            // signalements avant masquage automatique
+
+// Sécurité des connexions
+const ESSAIS_MAX_COMPTE      = 5;    // échecs sur un même compte avant blocage
+const ESSAIS_MAX_IP          = 20;   // échecs depuis une même adresse IP (plus large : réseau du lycée, de l'IUT…)
+const ATTENTE_APRES_ECHECS   = 60;   // secondes de blocage après le dernier échec
+const FENETRE_ECHECS         = 900;  // les échecs de plus de 15 minutes ne comptent plus
+const DUREE_INACTIVITE_ADMIN = 1800; // espace admin : déconnexion après 30 minutes sans activité
