@@ -123,7 +123,7 @@ html[data-animations="reduites"] *::after {
 body {
   margin: 0;
   /* Fond en blocs de sable : couleur de secours + texture répétée */
-  background: var(--fond) url("../images/fond-sable.png") repeat;
+  background: var(--fond) url("../images/fond-sable.webp") repeat;
   background-size: 1440px auto;   /* même taille de pixel que la maquette */
   image-rendering: pixelated;     /* pixels nets, style Minecraft */
   color: var(--texte);
