@@ -74,7 +74,7 @@ main.rejoindre {
   min-height: 460px;
   padding: 34px 20px 40px;
   position: relative;
-  background: #f7f3c9 url("../fond_sable.webp") center / cover no-repeat;
+  background:url("../fond_sable.webp") center / cover no-repeat;
 }
 
 .rejoindre__titre {
