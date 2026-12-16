@@ -2819,3 +2819,119 @@ html[data-mode="nuit"] .tuto3d-visionneuse:fullscreen {
     display: none;
   }
 }
+/* =========================================================
+   PAGE « PERSONNALISER MON EXPÉRIENCE » (parametres.php)
+
+   Toutes les règles commencent par .parametres (la classe du <main>).
+   La page « Paramètres du compte » (parametres-compte.php) a aussi
+   cette classe et les mêmes composants : c'est voulu, les deux pages
+   ont le même style sur la maquette.
+   ========================================================= */
+
+/* ----- Mise en page ----- */
+.parametres {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--espace-6) var(--marge-page);
+}
+
+.parametres__entete {
+  margin-bottom: var(--espace-4);
+}
+
+.parametres__titre {
+  font-size: 3rem;             /* 48px = H1 de la charte */
+  line-height: 1.1;
+}
+
+/* Phrase sous le titre, en gris */
+.parametres__intro {
+  margin: var(--espace-1) 0 0;
+  color: var(--gris-texte);
+}
+
+/* ----- Messages (réglages enregistrés, session expirée) ----- */
+.parametres .alerte {
+  margin: 0 0 var(--espace-3);
+  padding: var(--espace-2);
+  background-color: var(--blanc);
+  border-left: 8px solid var(--gris-pierre);
+  border-radius: var(--arrondi-bouton);
+  font-weight: 600;
+}
+
+.parametres .alerte--succes {
+  border-left-color: var(--vert-emeraude);
+}
+
+.parametres .alerte--erreur {
+  border-left-color: var(--rouge);
+  color: var(--rouge);
+}
+
+/* ----- Réglages à gauche, illustration à droite ----- */
+.parametres__contenu {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) 1fr;   /* réglages : 720px maximum */
+  gap: var(--espace-6);
+  align-items: start;
+}
+
+/* Les groupes de réglages les uns sous les autres */
+.parametres__formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
+
+/* ----- Groupe de réglages (« Accessibilité », « Affichage »…) ----- */
+/* Carte blanche à bordure marron. C'est un <fieldset> : on enlève ses
+   marges et sa bordure par défaut */
+.parametres .groupe-reglages {
+  min-width: 0;                /* un fieldset refuse de rétrécir sans ça */
+  margin: 0;
+  padding: 0;
+  overflow: hidden;            /* la barre verte suit les coins arrondis */
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+}
+
+/* Titre du groupe : barre vert herbe, texte blanc.
+   C'est une <legend> : « float » la fait passer dans la carte
+   au lieu de rester posée sur la bordure */
+.parametres .groupe-reglages__titre {
+  float: left;
+  width: 100%;
+  padding: var(--espace-1) var(--espace-2);
+  background-color: var(--vert-herbe);
+  color: var(--blanc);
+  font-size: 1.1875rem;        /* 19px gras : contraste suffisant sur le vert */
+  font-weight: 700;
+}
+
+/* ----- Une ligne de réglage : libellé à gauche, état et action à droite ----- */
+.parametres .reglage {
+  clear: both;                 /* commence sous la barre verte (à cause du float) */
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  min-height: 56px;
+  padding: var(--espace-1) var(--espace-2);
+}
+
+/* Fine ligne grise entre deux réglages */
+.parametres .reglage + .reglage {
+  border-top: 1px solid var(--gris-clair);
+}
+
+/* Le libellé prend toute la place restante */
+.parametres .reglage__libelle {
+  flex: 1;
+}
+
+/* « Activé / Désactivé », « Jour ☀️ » : en gris, plus petit */
+.parametres .reglage__etat {
+  color: var(--gris-texte);
+  font-size: 0.875rem;         /* 14px */
+}
