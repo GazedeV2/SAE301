@@ -2819,3 +2819,319 @@ html[data-mode="nuit"] .tuto3d-visionneuse:fullscreen {
     display: none;
   }
 }
+/* =========================================================
+   PAGE « PERSONNALISER MON EXPÉRIENCE » (parametres.php)
+
+   Toutes les règles commencent par .parametres (la classe du <main>).
+   La page « Paramètres du compte » (parametres-compte.php) a aussi
+   cette classe et les mêmes composants : c'est voulu, les deux pages
+   ont le même style sur la maquette.
+   ========================================================= */
+
+/* ----- Mise en page ----- */
+.parametres {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--espace-6) var(--marge-page);
+}
+
+.parametres__entete {
+  margin-bottom: var(--espace-4);
+}
+
+.parametres__titre {
+  font-size: 3rem;             /* 48px = H1 de la charte */
+  line-height: 1.1;
+}
+
+/* Phrase sous le titre, en gris */
+.parametres__intro {
+  margin: var(--espace-1) 0 0;
+  color: var(--gris-texte);
+}
+
+/* ----- Messages (réglages enregistrés, session expirée) ----- */
+.parametres .alerte {
+  margin: 0 0 var(--espace-3);
+  padding: var(--espace-2);
+  background-color: var(--blanc);
+  border-left: 8px solid var(--gris-pierre);
+  border-radius: var(--arrondi-bouton);
+  font-weight: 600;
+}
+
+.parametres .alerte--succes {
+  border-left-color: var(--vert-emeraude);
+}
+
+.parametres .alerte--erreur {
+  border-left-color: var(--rouge);
+  color: var(--rouge);
+}
+
+/* ----- Réglages à gauche, illustration à droite ----- */
+.parametres__contenu {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) 1fr;   /* réglages : 720px maximum */
+  gap: var(--espace-6);
+  align-items: start;
+}
+
+/* Les groupes de réglages les uns sous les autres */
+.parametres__formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
+
+/* ----- Groupe de réglages (« Accessibilité », « Affichage »…) ----- */
+/* Carte blanche à bordure marron. C'est un <fieldset> : on enlève ses
+   marges et sa bordure par défaut */
+.parametres .groupe-reglages {
+  min-width: 0;                /* un fieldset refuse de rétrécir sans ça */
+  margin: 0;
+  padding: 0;
+  overflow: hidden;            /* la barre verte suit les coins arrondis */
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+}
+
+/* Titre du groupe : barre vert herbe, texte blanc.
+   C'est une <legend> : « float » la fait passer dans la carte
+   au lieu de rester posée sur la bordure */
+.parametres .groupe-reglages__titre {
+  float: left;
+  width: 100%;
+  padding: var(--espace-1) var(--espace-2);
+  background-color: var(--vert-herbe);
+  color: var(--blanc);
+  font-size: 1.1875rem;        /* 19px gras : contraste suffisant sur le vert */
+  font-weight: 700;
+}
+
+/* ----- Une ligne de réglage : libellé à gauche, état et action à droite ----- */
+.parametres .reglage {
+  clear: both;                 /* commence sous la barre verte (à cause du float) */
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  min-height: 56px;
+  padding: var(--espace-1) var(--espace-2);
+}
+
+/* Fine ligne grise entre deux réglages */
+.parametres .reglage + .reglage {
+  border-top: 1px solid var(--gris-clair);
+}
+
+/* Le libellé prend toute la place restante */
+.parametres .reglage__libelle {
+  flex: 1;
+}
+
+/* « Activé / Désactivé », « Jour ☀️ » : en gris, plus petit */
+.parametres .reglage__etat {
+  color: var(--gris-texte);
+  font-size: 0.875rem;         /* 14px */
+}
+/* ----- Interrupteurs (Activé / Désactivé) ----- */
+/* C'est une vraie case à cocher : on efface son apparence
+   et on dessine un interrupteur à la place */
+.parametres .interrupteur {
+  position: relative;          /* repère pour placer le rond blanc */
+  flex-shrink: 0;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  appearance: none;            /* enlève la case à cocher du navigateur */
+  background-color: var(--gris-pierre);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* Le rond blanc qui glisse */
+.parametres .interrupteur::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  background-color: var(--blanc);
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+/* Activé : fond vert, le rond passe à droite */
+.parametres .interrupteur:checked {
+  background-color: var(--vert-herbe);
+}
+
+.parametres .interrupteur:checked::before {
+  transform: translateX(20px);
+}
+
+/* Mode contraste forcé de Windows : les couleurs de fond disparaissent,
+   on ajoute une bordure pour que l'interrupteur reste visible */
+@media (forced-colors: active) {
+  .parametres .interrupteur {
+    border: 2px solid;
+  }
+}
+
+/* ----- Listes déroulantes (taille du texte, langue, cookies) ----- */
+.parametres .reglage__liste {
+  min-height: 40px;
+  max-width: 200px;
+  padding: 0 var(--espace-1);
+  background-color: var(--blanc);
+  border: 2px solid var(--gris-pierre);
+  border-radius: var(--arrondi-bouton);
+  color: var(--texte);
+  font: inherit;               /* une liste ne reprend pas la police toute seule */
+  font-size: 0.875rem;
+}
+
+/* ----- Boutons « Modifier » et « Passer en nuit » ----- */
+/* Ce sont des <button>, mais ils ont l'air de liens verts soulignés */
+.parametres .reglage__modifier {
+  min-height: 40px;            /* zone cliquable assez grande */
+  padding: 0 var(--espace-1);
+  background: none;
+  border: 0;
+  border-radius: var(--arrondi-bouton);
+  color: var(--vert-foret);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.parametres .reglage__modifier:hover {
+  background-color: var(--gris-clair);
+}
+/* ----- Boutons « Enregistrer » et « Réinitialiser les paramètres » ----- */
+.parametres__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2);
+}
+
+/* « Enregistrer » : bouton principal vert, texte blanc */
+.parametres .btn--principal {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 var(--espace-3);
+  background-color: var(--vert-herbe);
+  border: 2px solid var(--vert-herbe);
+  border-radius: var(--arrondi-bouton);
+  color: var(--blanc);
+  font: inherit;               /* un <button> ne reprend pas la police tout seul */
+  font-size: 1.1875rem;        /* 19px gras : contraste suffisant sur le vert */
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.parametres .btn--principal:hover {
+  background-color: var(--vert-foret);
+  border-color: var(--vert-foret);
+}
+
+/* « Réinitialiser » : fond blanc, bordure et texte rouges,
+   car l'action efface tous les réglages (le JS demande confirmation) */
+.parametres__reinitialiser {
+  min-height: 52px;
+  padding: 0 var(--espace-3);
+  background-color: var(--blanc);
+  border: 2px solid var(--rouge);
+  border-radius: var(--arrondi-bouton);
+  color: var(--rouge);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.parametres__reinitialiser:hover {
+  background-color: var(--rouge);
+  color: var(--blanc);
+}
+
+/* ----- Responsive de la page ----- */
+/* Tablette (1024px et moins) : une seule colonne, sans l'illustration */
+@media (max-width: 1024px) {
+  .parametres__contenu {
+    grid-template-columns: 1fr;
+  }
+
+  .parametres__illustration {
+    display: none;             /* décorative : inutile de la charger sur petit écran */
+  }
+}
+
+/* Mobile (640px et moins) */
+@media (max-width: 640px) {
+  .parametres {
+    padding-top: var(--espace-3);
+  }
+
+  .parametres__titre {
+    font-size: 2rem;           /* 32px au lieu de 48px */
+  }
+
+  /* Libellé sur sa propre ligne, état et action en dessous */
+  .parametres .reglage {
+    flex-wrap: wrap;
+  }
+
+  .parametres .reglage__libelle {
+    flex-basis: 100%;
+  }
+
+  /* Boutons empilés, sur toute la largeur : plus faciles au doigt */
+  .parametres__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+/* =========================================================
+   MODE NUIT ET CONTRASTE ÉLEVÉ
+   (pages compte, publier et personnaliser)
+   ========================================================= */
+
+/* Nuit : le gris des textes secondaires devient clair, sur le fond sombre */
+html[data-mode="nuit"] {
+  --gris-texte: #c9c9c9;
+}
+
+/* Contraste élevé : les textes secondaires prennent la couleur du texte */
+html[data-contraste="eleve"] {
+  --gris-texte: var(--texte);
+}
+
+/* Les cartes, champs et messages restent clairs dans tous les modes
+   (comme du papier) : à l'intérieur, on remet un texte foncé.
+   :where() met la priorité de ce sélecteur à zéro : les couleurs déjà
+   prévues (texte rouge des erreurs…) restent prioritaires */
+:where(
+  .compte .alerte,
+  .compte .carte,
+  .compte .profil__parametres,
+  .publier .alerte,
+  .publier .depot,
+  .publier .analyse-nbt,
+  .publier input,
+  .publier textarea,
+  .publier select,
+  .parametres .alerte,
+  .parametres .groupe-reglages
+) {
+  --texte: var(--noir-obsidienne);
+  --gris-texte: #383838;
+  color: var(--texte);
+}

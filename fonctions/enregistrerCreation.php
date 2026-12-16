@@ -5,7 +5,7 @@ require_once __DIR__ . '/enregistrerCaptures.php';
 /**
  * Enregistre une nouvelle création, ses blocs et ses captures en une seule transaction.
  *
- * $creation : colonnes de la table `creation`
+ * $creation : colonnes de la table `creation` (estPreset facultatif, 0 par défaut)
  * $blocs    : [nom du bloc => quantité]
  * $captures : liste de ['url' => ..., 'texteAlt' => ..., 'vue' => ...], miniature en premier
  *
@@ -19,8 +19,8 @@ function enregistrerCreation(PDO $pdo, array $creation, array $blocs, array $cap
         $req = $pdo->prepare('
             INSERT INTO creation
                 (titre, description, fichierNbt, categorie, dimension, difficulte,
-                 taille, tempsEstime, lienVideo, statut, idUtilisateur)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 taille, tempsEstime, lienVideo, estPreset, statut, idUtilisateur)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ');
         $req->execute([
             $creation['titre'],
@@ -32,6 +32,7 @@ function enregistrerCreation(PDO $pdo, array $creation, array $blocs, array $cap
             $creation['taille'],
             $creation['tempsEstime'],
             $creation['lienVideo'],
+            (int) ($creation['estPreset'] ?? 0),
             $creation['statut'],
             $creation['idUtilisateur'],
         ]);
