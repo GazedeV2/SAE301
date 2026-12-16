@@ -3013,3 +3013,89 @@ html[data-mode="nuit"] .tuto3d-visionneuse:fullscreen {
 .parametres .reglage__modifier:hover {
   background-color: var(--gris-clair);
 }
+/* ----- Boutons « Enregistrer » et « Réinitialiser les paramètres » ----- */
+.parametres__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2);
+}
+
+/* « Enregistrer » : bouton principal vert, texte blanc */
+.parametres .btn--principal {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 var(--espace-3);
+  background-color: var(--vert-herbe);
+  border: 2px solid var(--vert-herbe);
+  border-radius: var(--arrondi-bouton);
+  color: var(--blanc);
+  font: inherit;               /* un <button> ne reprend pas la police tout seul */
+  font-size: 1.1875rem;        /* 19px gras : contraste suffisant sur le vert */
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.parametres .btn--principal:hover {
+  background-color: var(--vert-foret);
+  border-color: var(--vert-foret);
+}
+
+/* « Réinitialiser » : fond blanc, bordure et texte rouges,
+   car l'action efface tous les réglages (le JS demande confirmation) */
+.parametres__reinitialiser {
+  min-height: 52px;
+  padding: 0 var(--espace-3);
+  background-color: var(--blanc);
+  border: 2px solid var(--rouge);
+  border-radius: var(--arrondi-bouton);
+  color: var(--rouge);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.parametres__reinitialiser:hover {
+  background-color: var(--rouge);
+  color: var(--blanc);
+}
+
+/* ----- Responsive de la page ----- */
+/* Tablette (1024px et moins) : une seule colonne, sans l'illustration */
+@media (max-width: 1024px) {
+  .parametres__contenu {
+    grid-template-columns: 1fr;
+  }
+
+  .parametres__illustration {
+    display: none;             /* décorative : inutile de la charger sur petit écran */
+  }
+}
+
+/* Mobile (640px et moins) */
+@media (max-width: 640px) {
+  .parametres {
+    padding-top: var(--espace-3);
+  }
+
+  .parametres__titre {
+    font-size: 2rem;           /* 32px au lieu de 48px */
+  }
+
+  /* Libellé sur sa propre ligne, état et action en dessous */
+  .parametres .reglage {
+    flex-wrap: wrap;
+  }
+
+  .parametres .reglage__libelle {
+    flex-basis: 100%;
+  }
+
+  /* Boutons empilés, sur toute la largeur : plus faciles au doigt */
+  .parametres__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
