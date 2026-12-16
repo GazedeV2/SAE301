@@ -29,6 +29,8 @@ require_once __DIR__ . '/fonctions/chargerCreationModifiable.php';
 require_once __DIR__ . '/fonctions/mettreAJourCreation.php';
 require_once __DIR__ . '/fonctions/supprimerFichiers.php';
 require_once __DIR__ . '/fonctions/estAdmin.php';
+require_once __DIR__ . '/fonctions/afficherEnTete.php';
+require_once __DIR__ . '/fonctions/afficherPiedDePage.php';
 
 /* =========================================================
    Mode : création ou modification
@@ -305,10 +307,8 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
         <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
-        <header>
-            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, ''); ?>
-        </header>
-<main class="publier">
+        <?php afficherEnTete($pdo, $idUtilisateur); ?>
+<main class="publier" id="contenu">
 
   <div class="publier__entete">
     <h1 class="publier__titre"><?= $titrePage ?></h1>
@@ -476,9 +476,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
     </div>
   </form>
 </main>
-        <footer>
-
-        </footer>
+        <?php afficherPiedDePage(); ?>
 
         <script type="module" src="js/publier.js"></script>
     </body>

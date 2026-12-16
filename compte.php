@@ -16,6 +16,8 @@ require_once __DIR__ . '/fonctions/chargerCreationsAuteur.php';
 require_once __DIR__ . '/fonctions/supprimerCreation.php';
 require_once __DIR__ . '/fonctions/formaterMoisAnnee.php';
 require_once __DIR__ . '/fonctions/afficherCarteCompte.php';
+require_once __DIR__ . '/fonctions/afficherEnTete.php';
+require_once __DIR__ . '/fonctions/afficherPiedDePage.php';
 
 // Il faut être connecté pour voir son compte
 if (!isset($_SESSION['idUtilisateur'])) {
@@ -89,10 +91,8 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
         <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
-        <header>
-            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, ''); ?>
-        </header>
-<main class="compte">
+        <?php afficherEnTete($pdo, $idUtilisateur); ?>
+<main class="compte" id="contenu">
 
   <?php if ($message): ?>
     <p class="alerte alerte--<?= $message[0] ?>" role="status"><?= e($message[1]) ?></p>
@@ -155,9 +155,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
     <?php endif; ?>
   </section>
 </main>
-        <footer>
-
-        </footer>
+        <?php afficherPiedDePage(); ?>
 
         <script src="js/compte.js"></script>
     </body>
