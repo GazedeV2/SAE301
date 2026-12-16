@@ -1,0 +1,587 @@
+import { NbtFile, Structure, StructureRenderer } from './bibliotheques3d.js';
+import { chargerRessources } from './chargerRessources.js';
+import { creerMatriceVue } from './creerMatriceVue.js';
+import { structureJusquA } from './structureJusquA.js';
+import { compterBlocsCouche } from './compterBlocsCouche.js';
+import { formaterStacks } from './formaterStacks.js';
+import { creerMatriceVuePremierePersonne } from './creerMatriceVuePremierePersonne.js';
+import { creerGrilleCollision } from './creerGrilleCollision.js';
+import { deplacerJoueur, degagerJoueur } from './deplacerJoueur.js';
+
+/* =========================================================
+   Réglages
+   ========================================================= */
+const VITESSE_SOURIS   = 0.01;               // radians par pixel glissé
+const PAS_CLAVIER      = 0.1;                // radians par appui sur une flèche
+const FACTEUR_ZOOM     = 1.2;                // zoom des boutons, du clavier et du double-clic
+const INCLINAISON_MAX  = Math.PI / 2 - 0.05; // évite de passer sous la structure
+const SENSIBILITE_SOURIS = 0.0025;           // vue Minecraft : radians par pixel
+const DELAI_DOUBLE_ESPACE = 300;             // ms entre deux appuis pour basculer le vol
+const TOUCHES_JEU = new Set([
+  'KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'ShiftRight',
+  'ControlLeft', 'ControlRight', 'KeyF',
+]);
+
+/* =========================================================
+   Données partagées entre les gestionnaires
+   ========================================================= */
+let gl = null;
+let rendu = null;               // StructureRenderer de Deepslate
+let structureComplete = null;
+let taille = [1, 1, 1];         // [x, y, z] de la structure
+let camera = { inclinaison: 0.6, rotation: 0.8, distance: 10 };
+let distanceMin = 1;
+let distanceMax = 100;
+
+let coucheActuelle = null;      // null = hors du mode tutoriel
+let compteursAffiches = null;   // null = matériaux de toute la structure
+let materiauxDeplies = false;
+let glissement = null;          // dernière position du pointeur pendant un glisser
+let dessinPrevu = false;
+
+// Vue « Minecraft » (première personne)
+let estSolide = () => false;    // collisions de la structure affichée
+let modeMinecraft = false;
+let joueur = null;
+const touches = new Set();      // touches enfoncées (e.code)
+let idBoucle = null;
+let dernierTemps = 0;
+let dernierEspace = 0;
+
+/* =========================================================
+   Affichage 3D
+   ========================================================= */
+function afficherEtat(message) {
+  const etat = document.getElementById('etat3d');
+  etat.textContent = message;
+  etat.hidden = message === '';
+}
+
+function ajusterTailleCanvas() {
+  if (!rendu) return;
+  const canvas = document.getElementById('canvas3d');
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(canvas.clientWidth * ratio);
+  canvas.height = Math.round(canvas.clientHeight * ratio);
+  rendu.setViewport(0, 0, canvas.width, canvas.height);
+}
+
+function dessiner() {
+  dessinPrevu = false;
+  gl.clearColor(0, 0, 0, 0); // fond transparent : on voit le fond de la page
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  const vue = modeMinecraft ? creerMatriceVuePremierePersonne(joueur) : creerMatriceVue(camera, taille);
+  rendu.drawStructure(vue);
+}
+
+// Change la structure dessinée (et ses collisions)
+function changerStructure(structure) {
+  estSolide = creerGrilleCollision(structure);
+  rendu.setStructure(structure);
+  if (modeMinecraft) degagerJoueur(joueur, estSolide);
+}
+
+// On ne redessine qu'une fois par image, et seulement quand quelque chose change
+function demanderDessin() {
+  if (!rendu || dessinPrevu) return;
+  dessinPrevu = true;
+  requestAnimationFrame(dessiner);
+}
+
+function recentrerCamera() {
+  const rayon = Math.hypot(...taille) / 2;
+  distanceMin = 1;
+  distanceMax = Math.min(rayon * 6 + 10, 450); // la caméra Deepslate voit jusqu'à 500 blocs
+  camera = { inclinaison: 0.6, rotation: 0.8, distance: rayon * 1.8 + 2 };
+  demanderDessin();
+}
+
+function tourner(rotation, inclinaison) {
+  camera.rotation += rotation;
+  camera.inclinaison = Math.min(INCLINAISON_MAX, Math.max(-INCLINAISON_MAX, camera.inclinaison + inclinaison));
+  demanderDessin();
+}
+
+function zoomer(facteur) {
+  camera.distance = Math.min(distanceMax, Math.max(distanceMin, camera.distance * facteur));
+  demanderDessin();
+}
+
+/* =========================================================
+   Tableau des matériaux
+   ========================================================= */
+function majMateriaux() {
+  let totalBlocs = 0;
+  let totalStacks = 0;
+
+  document.querySelectorAll('#listeMateriaux tr').forEach((ligne) => {
+    const bloc = ligne.dataset.bloc;
+    const tailleStack = Number(ligne.dataset.stack);
+    const quantite = compteursAffiches
+      ? (compteursAffiches[bloc] ?? 0)
+      : Number(ligne.dataset.qteTotale);
+
+    ligne.querySelector('.tuto3d-materiaux__qte').textContent = quantite;
+    ligne.querySelector('.tuto3d-materiaux__stacks').textContent = formaterStacks(quantite, tailleStack);
+
+    const repliee = ligne.hasAttribute('data-supplementaire') && !materiauxDeplies;
+    ligne.hidden = quantite === 0 || repliee;
+
+    totalBlocs += quantite;
+    totalStacks += Math.ceil(quantite / Math.max(1, tailleStack));
+  });
+
+  const totalBlocsEl = document.getElementById('totalBlocs');
+  if (totalBlocsEl) {
+    totalBlocsEl.textContent = totalBlocs.toLocaleString('fr-FR');
+    document.getElementById('totalStacks').textContent = totalStacks;
+  }
+  document.getElementById('titreCouche').textContent =
+    coucheActuelle ? ` · couche ${coucheActuelle}` : '';
+}
+
+/* =========================================================
+   Mode tutoriel (couche par couche)
+   ========================================================= */
+function afficherCouche(couche) {
+  const nbCouches = taille[1];
+  coucheActuelle = Math.min(nbCouches, Math.max(1, couche));
+
+  changerStructure(structureJusquA(structureComplete, coucheActuelle));
+
+  const curseur = document.getElementById('curseurCouche');
+  curseur.value = coucheActuelle;
+  // Part remplie de la barre (utilisée par le CSS pour colorer le curseur)
+  curseur.style.setProperty('--progression', nbCouches > 1 ? (coucheActuelle - 1) / (nbCouches - 1) : 1);
+  document.getElementById('libelleCouche').textContent = `Couche ${coucheActuelle} sur ${nbCouches}`;
+  document.getElementById('btnCouchePrecedente').disabled = coucheActuelle === 1;
+  document.getElementById('btnCoucheSuivante').disabled = coucheActuelle === nbCouches;
+
+  compteursAffiches = compterBlocsCouche(structureComplete, coucheActuelle);
+  majMateriaux();
+  demanderDessin();
+}
+
+function quitterTutoriel() {
+  coucheActuelle = null;
+  compteursAffiches = null;
+  changerStructure(structureComplete);
+
+  document.getElementById('barreTuto').hidden = true;
+  document.getElementById('btnLancerTuto').hidden = false;
+  document.getElementById('btnLancerTuto').focus();
+
+  majMateriaux();
+  demanderDessin();
+}
+
+/* =========================================================
+   Vue « Minecraft » : déplacement à la première personne
+   ========================================================= */
+function creerJoueur() {
+  // Départ devant la structure, les pieds sur le sol invisible, regard vers elle
+  const nouveau = {
+    x: taille[0] / 2, y: 0, z: taille[2] + 3,
+    lacet: 0, tangage: 0.15,
+    vitesseY: 0, auSol: true, vole: false,
+  };
+  degagerJoueur(nouveau, estSolide);
+  return nouveau;
+}
+
+function afficherModeDeplacement() {
+  document.getElementById('modeDeplacement').textContent = joueur.vole ? 'Mode : vol' : 'Mode : marche';
+}
+
+function basculerVol() {
+  joueur.vole = !joueur.vole;
+  joueur.vitesseY = 0;
+  afficherModeDeplacement();
+}
+
+function boucleMinecraft(temps) {
+  const duree = Math.min((temps - dernierTemps) / 1000, 0.05); // au plus 50 ms par image
+  dernierTemps = temps;
+
+  deplacerJoueur(joueur, touches, duree, estSolide);
+  dessiner();
+
+  if (modeMinecraft) idBoucle = requestAnimationFrame(boucleMinecraft);
+}
+
+function entrerModeMinecraft() {
+  modeMinecraft = true;
+  if (!joueur) joueur = creerJoueur(); // on reprend où l'on s'était arrêté
+  afficherModeDeplacement();
+  document.getElementById('visionneuse').classList.add('tuto3d-visionneuse--minecraft');
+  document.getElementById('hudMinecraft').hidden = false;
+
+  dernierTemps = performance.now();
+  idBoucle = requestAnimationFrame(boucleMinecraft);
+}
+
+function sortirModeMinecraft() {
+  modeMinecraft = false;
+  touches.clear();
+  cancelAnimationFrame(idBoucle);
+  document.getElementById('visionneuse').classList.remove('tuto3d-visionneuse--minecraft');
+  document.getElementById('hudMinecraft').hidden = true;
+  demanderDessin(); // retour à la vue orbitale
+}
+
+/* =========================================================
+   Onglets et panneaux
+   ========================================================= */
+function ouvrirPanneau(ongletChoisi) {
+  document.querySelectorAll('[role="tab"]').forEach((onglet) => {
+    const actif = onglet === ongletChoisi;
+    onglet.setAttribute('aria-selected', String(actif));
+    onglet.tabIndex = actif ? 0 : -1;
+    onglet.classList.toggle('tuto3d-onglet--actif', actif);
+    document.getElementById(onglet.getAttribute('aria-controls')).hidden = !actif;
+  });
+}
+
+function fermerPanneaux() {
+  document.querySelectorAll('[role="tab"]').forEach((onglet) => {
+    onglet.setAttribute('aria-selected', 'false');
+    onglet.classList.remove('tuto3d-onglet--actif');
+    document.getElementById(onglet.getAttribute('aria-controls')).hidden = true;
+  });
+}
+
+/* =========================================================
+   Gestionnaires d'événements
+   ========================================================= */
+
+// --- Onglets ---
+function surClicOnglet(e) {
+  ouvrirPanneau(e.currentTarget);
+}
+
+function surToucheOnglets(e) {
+  const onglets = [...document.querySelectorAll('[role="tab"]')];
+  const index = onglets.indexOf(document.activeElement);
+  if (index === -1) return;
+
+  const cibles = {
+    ArrowRight: (index + 1) % onglets.length,
+    ArrowLeft: (index - 1 + onglets.length) % onglets.length,
+    Home: 0,
+    End: onglets.length - 1,
+  };
+  if (!(e.key in cibles)) return;
+
+  e.preventDefault();
+  const cible = onglets[cibles[e.key]];
+  cible.focus();
+  ouvrirPanneau(cible);
+}
+
+function surClicFermerPanneau(e) {
+  const panneau = e.currentTarget.closest('[role="tabpanel"]');
+  fermerPanneaux();
+  document.querySelector(`[aria-controls="${panneau.id}"]`).focus();
+}
+
+// --- Matériaux ---
+function surClicVoirPlus(e) {
+  const bouton = e.currentTarget;
+  materiauxDeplies = !materiauxDeplies;
+  bouton.setAttribute('aria-expanded', String(materiauxDeplies));
+  bouton.textContent = materiauxDeplies ? bouton.dataset.texteDeplie : bouton.dataset.texteReplie;
+  majMateriaux();
+}
+
+async function surClicCopier(e) {
+  const bouton = e.currentTarget;
+  const texteInitial = bouton.textContent;
+
+  const lignes = [...document.querySelectorAll('#listeMateriaux tr')]
+    .map((ligne) => ({
+      nom: ligne.querySelector('.tuto3d-materiaux__nom').textContent,
+      quantite: Number(ligne.querySelector('.tuto3d-materiaux__qte').textContent),
+      stacks: ligne.querySelector('.tuto3d-materiaux__stacks').textContent,
+    }))
+    .filter((l) => l.quantite > 0)
+    .map((l) => `${l.nom} : ${l.quantite} (${l.stacks} stacks)`);
+
+  const titre = document.querySelector('.tuto3d-titre').textContent
+    + (coucheActuelle ? ` – couche ${coucheActuelle}` : '');
+
+  try {
+    await navigator.clipboard.writeText([titre, ...lignes].join('\n'));
+    bouton.textContent = 'Copié !';
+  } catch {
+    bouton.textContent = 'Copie impossible';
+  }
+  setTimeout(() => { bouton.textContent = texteInitial; }, 2000);
+}
+
+// --- Souris et clavier sur la vue 3D ---
+function surPointeurBas(e) {
+  if (e.button !== 0 || modeMinecraft) return;
+  glissement = { x: e.clientX, y: e.clientY };
+  e.currentTarget.setPointerCapture(e.pointerId);
+}
+
+function surPointeurDeplace(e) {
+  if (!glissement) return;
+  tourner((e.clientX - glissement.x) * VITESSE_SOURIS, (e.clientY - glissement.y) * VITESSE_SOURIS);
+  glissement = { x: e.clientX, y: e.clientY };
+}
+
+function surPointeurHaut(e) {
+  glissement = null;
+  if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+    e.currentTarget.releasePointerCapture(e.pointerId);
+  }
+}
+
+function surMolette(e) {
+  e.preventDefault(); // empêche la page de défiler
+  if (modeMinecraft) return;
+  zoomer(Math.exp(e.deltaY * 0.001));
+}
+
+function surDoubleClic() {
+  if (modeMinecraft) return;
+  zoomer(1 / FACTEUR_ZOOM); // « avancer » vers la structure
+}
+
+function surToucheVisionneuse(e) {
+  if (modeMinecraft) return; // le clavier sert alors à se déplacer
+  const actions = {
+    ArrowLeft:  () => tourner(-PAS_CLAVIER, 0),
+    ArrowRight: () => tourner(PAS_CLAVIER, 0),
+    ArrowUp:    () => tourner(0, -PAS_CLAVIER),
+    ArrowDown:  () => tourner(0, PAS_CLAVIER),
+    '+':        () => zoomer(1 / FACTEUR_ZOOM),
+    '=':        () => zoomer(1 / FACTEUR_ZOOM),
+    '-':        () => zoomer(FACTEUR_ZOOM),
+  };
+  if (actions[e.key]) {
+    e.preventDefault(); // empêche la page de défiler avec les flèches
+    actions[e.key]();
+  }
+}
+
+// --- Boutons de la vue 3D ---
+function surClicPleinEcran() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else {
+    document.getElementById('visionneuse').requestFullscreen();
+  }
+}
+
+function surChangementPleinEcran() {
+  document.getElementById('btnPleinEcran').textContent =
+    document.fullscreenElement ? 'Quitter le plein écran' : 'Plein écran';
+  ajusterTailleCanvas();
+  demanderDessin();
+}
+
+function surRedimensionnement() {
+  ajusterTailleCanvas();
+  demanderDessin();
+}
+
+function surClicRecentrer() {
+  recentrerCamera();
+}
+
+function surClicZoomPlus() {
+  zoomer(1 / FACTEUR_ZOOM);
+}
+
+function surClicZoomMoins() {
+  zoomer(FACTEUR_ZOOM);
+}
+
+// --- Vue Minecraft ---
+function surClicVueMinecraft() {
+  // Cache le curseur : la souris oriente alors le regard (Échap pour sortir)
+  document.getElementById('canvas3d').requestPointerLock();
+}
+
+function surChangementVerrouillage() {
+  const verrouille = document.pointerLockElement === document.getElementById('canvas3d');
+  if (verrouille && !modeMinecraft) entrerModeMinecraft();
+  if (!verrouille && modeMinecraft) sortirModeMinecraft();
+}
+
+function surMouvementSouris(e) {
+  if (!modeMinecraft) return;
+  joueur.lacet += e.movementX * SENSIBILITE_SOURIS;
+  joueur.tangage = Math.min(INCLINAISON_MAX, Math.max(-INCLINAISON_MAX,
+    joueur.tangage + e.movementY * SENSIBILITE_SOURIS));
+}
+
+function surToucheEnfoncee(e) {
+  if (!modeMinecraft || !TOUCHES_JEU.has(e.code)) return;
+  e.preventDefault(); // évite le défilement de la page (Espace) et les raccourcis
+
+  if (!e.repeat && e.code === 'KeyF') basculerVol();
+  if (!e.repeat && e.code === 'Space') {
+    // Double appui sur Espace : bascule marche / vol, comme en créatif
+    if (e.timeStamp - dernierEspace < DELAI_DOUBLE_ESPACE) {
+      basculerVol();
+      dernierEspace = 0;
+    } else {
+      dernierEspace = e.timeStamp;
+    }
+  }
+  touches.add(e.code);
+}
+
+function surToucheRelachee(e) {
+  touches.delete(e.code);
+}
+
+function surPerteFocus() {
+  touches.clear(); // évite qu'une touche reste « enfoncée » en changeant de fenêtre
+}
+
+// --- Mode économie de données ---
+function surClicCharger3d(e) {
+  e.currentTarget.hidden = true;
+  afficherEtat('Chargement de l\'aperçu 3D…');
+  initialiserVisionneuse();
+}
+
+// --- Mode tutoriel ---
+function surClicLancerTuto(e) {
+  e.currentTarget.hidden = true;
+  document.getElementById('barreTuto').hidden = false;
+  ouvrirPanneau(document.getElementById('onglet-materiaux'));
+  afficherCouche(1);
+  document.getElementById('btnCoucheSuivante').focus();
+}
+
+function surClicQuitterTuto() {
+  quitterTutoriel();
+}
+
+function surClicCouchePrecedente() {
+  afficherCouche(coucheActuelle - 1);
+}
+
+function surClicCoucheSuivante() {
+  afficherCouche(coucheActuelle + 1);
+}
+
+function surChangementCurseur(e) {
+  afficherCouche(Number(e.currentTarget.value));
+}
+
+/* =========================================================
+   Mise en place des écouteurs
+   ========================================================= */
+function setupListeners() {
+  // Onglets et panneaux
+  document.querySelectorAll('[role="tab"]').forEach((onglet) => {
+    onglet.addEventListener('click', surClicOnglet);
+    onglet.addEventListener('keydown', surToucheOnglets);
+  });
+  document.querySelectorAll('[data-fermer-panneau]').forEach((bouton) => {
+    bouton.addEventListener('click', surClicFermerPanneau);
+  });
+
+  // Matériaux (absents si la liste est vide)
+  document.getElementById('btnVoirPlus')?.addEventListener('click', surClicVoirPlus);
+  document.getElementById('btnCopier').addEventListener('click', surClicCopier);
+
+  // Vue 3D
+  const canvas = document.getElementById('canvas3d');
+  canvas.addEventListener('pointerdown', surPointeurBas);
+  canvas.addEventListener('pointermove', surPointeurDeplace);
+  canvas.addEventListener('pointerup', surPointeurHaut);
+  canvas.addEventListener('pointercancel', surPointeurHaut);
+  canvas.addEventListener('wheel', surMolette, { passive: false });
+  canvas.addEventListener('dblclick', surDoubleClic);
+  canvas.addEventListener('keydown', surToucheVisionneuse);
+
+  document.getElementById('btnPleinEcran').addEventListener('click', surClicPleinEcran);
+  document.getElementById('btnRecentrer').addEventListener('click', surClicRecentrer);
+  document.getElementById('btnZoomPlus').addEventListener('click', surClicZoomPlus);
+  document.getElementById('btnZoomMoins').addEventListener('click', surClicZoomMoins);
+  document.addEventListener('fullscreenchange', surChangementPleinEcran);
+
+  // Vue Minecraft
+  document.getElementById('btnVueMinecraft').addEventListener('click', surClicVueMinecraft);
+  document.addEventListener('pointerlockchange', surChangementVerrouillage);
+  document.addEventListener('mousemove', surMouvementSouris);
+  document.addEventListener('keydown', surToucheEnfoncee);
+  document.addEventListener('keyup', surToucheRelachee);
+  window.addEventListener('blur', surPerteFocus);
+  window.addEventListener('resize', surRedimensionnement);
+
+  // Mode économie de données
+  document.getElementById('btnCharger3d').addEventListener('click', surClicCharger3d);
+
+  // Mode tutoriel
+  document.getElementById('btnLancerTuto').addEventListener('click', surClicLancerTuto);
+  document.getElementById('btnQuitterTuto').addEventListener('click', surClicQuitterTuto);
+  document.getElementById('btnCouchePrecedente').addEventListener('click', surClicCouchePrecedente);
+  document.getElementById('btnCoucheSuivante').addEventListener('click', surClicCoucheSuivante);
+  document.getElementById('curseurCouche').addEventListener('input', surChangementCurseur);
+}
+
+/* =========================================================
+   Chargement de la structure 3D
+   ========================================================= */
+async function initialiserVisionneuse() {
+  const canvas = document.getElementById('canvas3d');
+  gl = canvas.getContext('webgl');
+  if (!gl) {
+    afficherEtat('Ton navigateur ne permet pas d\'afficher la 3D (WebGL indisponible).');
+    return;
+  }
+
+  try {
+    const adresseFichier = document.getElementById('visionneuse').dataset.fichier;
+
+    const [ressources, donnees] = await Promise.all([
+      chargerRessources(),
+      fetch(adresseFichier).then((reponse) => {
+        if (!reponse.ok) throw new Error(`Fichier .nbt introuvable : ${adresseFichier}`);
+        return reponse.arrayBuffer();
+      }),
+    ]);
+
+    // Deepslate lit le .nbt lui-même (compressé ou non)
+    const nbt = NbtFile.read(new Uint8Array(donnees));
+    structureComplete = Structure.fromNbt(nbt.root);
+    taille = [...structureComplete.getSize()];
+
+    rendu = new StructureRenderer(gl, structureComplete, ressources);
+    estSolide = creerGrilleCollision(structureComplete);
+    ajusterTailleCanvas();
+    recentrerCamera();
+
+    document.getElementById('curseurCouche').max = taille[1];
+    document.getElementById('btnLancerTuto').disabled = false;
+    // La vue Minecraft demande une souris et un clavier (pas de tactile seul)
+    const btnVueMinecraft = document.getElementById('btnVueMinecraft');
+    btnVueMinecraft.disabled = false;
+    btnVueMinecraft.hidden = !('requestPointerLock' in canvas) || !matchMedia('(any-pointer: fine)').matches;
+    afficherEtat('');
+  } catch (erreur) {
+    console.error(erreur);
+    afficherEtat('Impossible d\'afficher l\'aperçu 3D de cette construction.');
+  }
+}
+
+// Mode économie de données : on attend un clic avant de télécharger la 3D
+function demarrerVisionneuse() {
+  if (document.getElementById('visionneuse').dataset.chargement === 'clic') {
+    document.getElementById('btnCharger3d').hidden = false;
+    afficherEtat('Mode économie de données : la vue 3D (quelques Mo) se charge à la demande.');
+  } else {
+    initialiserVisionneuse();
+  }
+}
+
+window.addEventListener('load', setupListeners);
+window.addEventListener('load', demarrerVisionneuse);
