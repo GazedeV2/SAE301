@@ -3,7 +3,7 @@
  * Espace admin : signalements à traiter (et historique des décisions avec ?vue=historique).
  */
 session_start();
-require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../constantes.php';
 require_once __DIR__ . '/../fonctions/chargerPreferences.php';
 require_once __DIR__ . '/../fonctions/attributsPreferences.php';
