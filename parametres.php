@@ -2,7 +2,7 @@
 require_once __DIR__ . '/fonctions/demarrerSession.php';
 require_once __DIR__ . '/fonctions/afficherLienEspaceAdmin.php';
 demarrerSession();
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/constantes.php';
 
 require_once __DIR__ . '/fonctions/e.php';
