@@ -18,8 +18,27 @@ html[data-mode="nuit"] { --fond: #1e1e24; --texte: #f2ede0; }
 /* Contraste élevé */
 html[data-contraste="eleve"] { --texte: #000; --fond: #fff; }
 
-/* Police dyslexie (ex. OpenDyslexic, à héberger dans ton dossier) */
-html[data-police="dyslexie"] body { font-family: "OpenDyslexic", sans-serif; }
+/* Police dyslexie : OpenDyslexic (licence libre SIL OFL, voir font/OpenDyslexic-OFL.txt) */
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("../font/OpenDyslexic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("../font/OpenDyslexic-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Préférence activée : on change les variables de police,
+   donc tout le site suit (texte, titres, boutons, champs) */
+html[data-police="dyslexie"] {
+  --police-texte: "OpenDyslexic", Arial, sans-serif;
+  --police-titre: "OpenDyslexic", Arial, sans-serif;
+}
 
 /* Réduire les animations */
 html[data-animations="reduites"] *,
@@ -28,18 +47,6 @@ html[data-animations="reduites"] *::after {
   animation: none !important;
   transition: none !important;
   scroll-behavior: auto !important;
-}
-@title {
-  font-family: "OpenDyslexic";
-  src: url("../fonts/OpenDyslexic-Regular.otf");
-  font-weight: normal;
-  font-style: normal;
-}
-@texte {
-  font-family:poppins;
-  src: url("../fonts/poppins.ttf");
-  font-weight: normal;
-  font-style: normal;
 }
 
 /* ----- Polices (hébergées dans le dossier font/, pas d'appel à Google) ----- */
