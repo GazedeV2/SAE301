@@ -61,7 +61,7 @@ function afficherNotifications(PDO $pdo, ?int $idUtilisateur, string $racine = '
                 </div>
                 <p class="site-notification__message">
                   <?php if ($notification['idCreation'] !== null): ?>
-                    <a href="<?= $racine ?>tuto.php?id=<?= (int) $notification['idCreation'] ?>"><?= e($notification['message']) ?></a>
+                    <a href="<?= $racine ?>tuto3D.php?id=<?= (int) $notification['idCreation'] ?>"><?= e($notification['message']) ?></a>
                   <?php else: ?>
                     <?= e($notification['message']) ?>
                   <?php endif; ?>

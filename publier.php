@@ -271,7 +271,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($modePreset) {
                     header('Location: admin/presets.php?message=' . ($publier ? 'publie' : 'brouillon'));
                 } else {
-                    header('Location: tuto.php?id=' . $idCreation . ($publier ? '&publie=1' : '&brouillon=1'));
+                    header('Location: tuto3D.php?id=' . $idCreation . ($publier ? '&publie=1' : '&brouillon=1'));
                 }
                 exit;
 

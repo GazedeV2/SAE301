@@ -13,7 +13,7 @@ function compterCreationsParStatut(PDO $pdo, int $idUtilisateur): array
     ');
     $req->execute([$idUtilisateur]);
 
-    $compteurs = [STATUT_PUBLIE => 0, STATUT_BROUILLON => 0];
+    $compteurs = [STATUT_PUBLIE => 0, STATUT_BROUILLON => 0, STATUT_MASQUE => 0];
     foreach ($req->fetchAll() as $ligne) {
         $compteurs[$ligne['statut']] = (int) $ligne['nb'];
     }

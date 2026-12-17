@@ -23,5 +23,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifierJetonCsrf($_POST['csrf'] ??
     session_destroy();
 }
 
-header('Location: tutos.php');
+header('Location: index.php');
 exit;

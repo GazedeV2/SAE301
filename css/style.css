@@ -502,6 +502,12 @@ html[data-animations="reduites"] *::after {
   color: var(--noir-obsidienne);
 }
 
+/* Masqué après des signalements : fond rouge, texte blanc */
+.compte .badge--masque {
+  background-color: #b02a2a;
+  color: #ffffff;
+}
+
 /* ----- Boutons modifier / supprimer (en haut à droite de l'image) ----- */
 .compte .carte__actions {
   position: absolute;          /* placé par rapport à la carte */
@@ -1275,8 +1281,24 @@ html[data-police="dyslexie"] .page-tuto3d {
 
 .site-entete__actions {
   display: flex;
+  flex-wrap: wrap;          /* très petits écrans : les boutons passent à la ligne */
+  justify-content: center;
   align-items: center;
   gap: 0.75rem;
+}
+
+/* Formulaire du bouton « Se déconnecter » : ne prend pas de place en plus */
+.site-entete__deconnexion {
+  display: contents;
+}
+
+.site-entete__deconnexion .site-bouton {
+  cursor: pointer;
+}
+
+/* Les boutons de l'en-tête gardent leur texte sur une ligne (même sur mobile) */
+.site-entete__actions .site-bouton {
+  white-space: nowrap;
 }
 
 

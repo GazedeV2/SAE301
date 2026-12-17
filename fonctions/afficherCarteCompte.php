@@ -8,6 +8,7 @@ require_once __DIR__ . '/e.php';
 function afficherCarteCompte(array $c, string $jetonCsrf, string $ongletActuel): void
 {
     $estPublie = $c['statut'] === STATUT_PUBLIE;
+    $estMasque = $c['statut'] === STATUT_MASQUE;
     $id = (int) $c['idCreation'];
     ?>
     <article class="carte carte--compte">
@@ -32,14 +33,14 @@ function afficherCarteCompte(array $c, string $jetonCsrf, string $ongletActuel):
       </div>
 
       <div class="carte__corps">
-        <span class="badge <?= $estPublie ? 'badge--publie' : 'badge--brouillon' ?>">
-          <?= $estPublie ? 'Publié' : 'Brouillon' ?>
+        <span class="badge <?= $estMasque ? 'badge--masque' : ($estPublie ? 'badge--publie' : 'badge--brouillon') ?>">
+          <?= $estMasque ? 'Masqué (signalé)' : ($estPublie ? 'Publié' : 'Brouillon') ?>
         </span>
         <h3 class="carte__titre">
-          <a href="tuto.php?id=<?= $id ?>"><?= e($c['titre']) ?></a>
+          <a href="tuto3D.php?id=<?= $id ?>"><?= e($c['titre']) ?></a>
         </h3>
         <p class="carte__meta">
-          <?php if ($estPublie): ?>
+          <?php if ($estPublie || $estMasque): ?>
             <span aria-label="<?= (int) $c['nbAimes'] ?> j'aime">♥ <?= (int) $c['nbAimes'] ?></span>
             · <?= (int) $c['nbVisites'] ?> vues
           <?php else: ?>
