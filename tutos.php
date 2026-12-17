@@ -32,9 +32,9 @@ $options = [
 // Tailles : toujours les 3, dans l'ordre, avec leurs limites
 // (calculées à partir du plus grand côté du .nbt, voir js/analyserStructure.js)
 $libellesTailles = [
-    'Petite'  => 'Petite (jusqu\'à 16 blocs)',
-    'Moyenne' => 'Moyenne (17 à 32 blocs)',
-    'Grande'  => 'Grande (plus de 32 blocs)',
+    'Petite'  => 'Petite (jusqu\'à 32 blocs)',
+    'Moyenne' => 'Moyenne (33 à 64 blocs)',
+    'Grande'  => 'Grande (plus de 64 blocs)',
 ];
 
 // Tranches de temps (tempsEstime est supposé en minutes)

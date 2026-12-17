@@ -40,9 +40,9 @@ export function analyserStructure(racine) {
   }
 
   // Doit correspondre à listesChoix()['tailles'] côté PHP.
-  // Cahier des charges : petite jusqu'à 16 blocs, moyenne jusqu'à 32, grande au-delà (pas de maximum)
+  // Paliers choisis par le groupe : petite jusqu'à 32 blocs, moyenne jusqu'à 64, grande au-delà (pas de maximum)
   const plusGrandCote = Math.max(...dimensions);
-  const taille = plusGrandCote <= 16 ? 'Petite' : plusGrandCote <= 32 ? 'Moyenne' : 'Grande';
+  const taille = plusGrandCote <= 32 ? 'Petite' : plusGrandCote <= 64 ? 'Moyenne' : 'Grande';
 
   return { dimensions, taille, blocs, total };
 }
