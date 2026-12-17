@@ -5982,3 +5982,252 @@ html[data-police="dyslexie"] .page-parametres-compte {
     margin-left: auto;
   }
 }
+
+/* =========================================================
+   EASTER EGGS : petits clins d'œil à Minecraft cachés dans le site
+   Tout est décoratif (aria-hidden), ne gêne jamais l'utilisation du site,
+   et les mouvements sont coupés si les animations sont réduites.
+   ========================================================= */
+
+/* ----- Accueil : miner le cube en cliquant dessus (js/accueil.js) ----- */
+.accueil-cube-zone {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  user-select: none;               /* les clics rapides ne sélectionnent rien */
+}
+
+.accueil-cube-zone .accueil-cube {
+  display: block;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Fissures du jeu (textures 16 px répétées), découpées à la forme du cube */
+.accueil-cube-zone__fissures {
+  position: absolute;
+  inset: 0;
+  background-size: 25% auto;
+  image-rendering: pixelated;
+  mix-blend-mode: multiply;        /* comme dans le jeu : les fissures assombrissent le bloc */
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  pointer-events: none;
+}
+
+.accueil-cube-zone__fissures[hidden] {
+  display: none;
+}
+
+/* Cube cassé : il disparaît sans changer la mise en page, puis revient */
+.accueil-cube--casse {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+/* Le cube miné tombe dans la cascade : on garde ses proportions */
+.accueil-cascade__objet {
+  object-fit: contain;
+}
+
+/* ----- Accueil : neige en décembre (classe ajoutée par index.php) ----- */
+/* Flocons carrés, comme dans le jeu : deux couches qui tombent à des vitesses différentes */
+.accueil--neige::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;                     /* derrière le contenu : les textes restent lisibles */
+  pointer-events: none;            /* on clique « à travers » la neige */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cg fill='%23fff' stroke='%23000' stroke-opacity='.25'%3E%3Crect x='20' y='30' width='5' height='5'/%3E%3Crect x='120' y='10' width='4' height='4'/%3E%3Crect x='170' y='90' width='5' height='5'/%3E%3Crect x='70' y='120' width='4' height='4'/%3E%3Crect x='140' y='160' width='5' height='5'/%3E%3Crect x='30' y='180' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cg fill='%23fff' stroke='%23000' stroke-opacity='.25'%3E%3Crect x='60' y='50' width='3' height='3'/%3E%3Crect x='150' y='60' width='3' height='3'/%3E%3Crect x='100' y='170' width='3' height='3'/%3E%3Crect x='10' y='110' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 200px 200px, 140px 140px;
+  animation: neige-chute 14s linear infinite;
+}
+
+@keyframes neige-chute {
+  from { background-position: 0 0, 30px 0; }
+  to   { background-position: 40px 400px, 30px 280px; }
+}
+
+/* Animations réduites ou contraste forcé : pas de neige */
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .accueil--neige::before {
+    display: none;
+  }
+}
+
+html[data-animations="reduites"] .accueil--neige::before {
+  display: none;
+}
+
+/* ----- Tutoriels : « Dinnerbone » et « jeb_ » tapés dans la recherche (tutos.php) ----- */
+/* Dans le jeu, un animal nommé Dinnerbone se retourne et un mouton nommé jeb_ devient arc-en-ciel */
+.tutos--dinnerbone .carte {
+  transform: rotate(180deg);
+}
+
+.tutos--jeb .carte {
+  animation: jeb-arc-en-ciel 6s linear infinite;
+}
+
+@keyframes jeb-arc-en-ciel {
+  0%, 100% { border-color: #c62828; }
+  17%      { border-color: #f2b632; }
+  33%      { border-color: #5d9c3a; }
+  50%      { border-color: #3ecfc2; }
+  67%      { border-color: #3b5bdb; }
+  83%      { border-color: #8e44ad; }
+}
+
+/* ----- Vue Minecraft : écran F3 (js/tuto.js) ----- */
+/* En haut à droite : à gauche, le panneau des matériaux le cacherait */
+.tuto3d-f3 {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  margin: 0;
+  padding: 0.4rem 0.7rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  font-family: var(--police-titre);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  white-space: pre;
+}
+
+/* ----- Bulle « Progrès réalisé ! » (js/easterEggs.js) ----- */
+.easter-progres {
+  position: fixed;
+  top: 5.5rem;
+  right: 1rem;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: 32px auto;
+  column-gap: 0.75rem;
+  align-items: center;
+  min-width: 260px;
+  padding: 0.6rem 1rem;
+  border: 3px solid #555555;
+  border-radius: 4px;
+  background: #212121;
+  box-shadow: inset 0 0 0 2px #000000;
+  font-family: var(--police-titre);
+  pointer-events: none;
+  animation: progres-glisse 5s ease forwards;
+}
+
+.easter-progres__icone {
+  grid-row: span 2;
+  image-rendering: pixelated;
+}
+
+.easter-progres__titre {
+  color: #ffff55;                  /* jaune du jeu, contraste > 15:1 sur le fond */
+}
+
+.easter-progres__texte {
+  color: #ffffff;
+}
+
+@keyframes progres-glisse {
+  0%   { transform: translateX(120%); }
+  8%   { transform: translateX(0); }
+  90%  { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+
+/* ----- Petites bulles de texte : villageois (cloche), Herobrine (compte) ----- */
+.easter-bulle {
+  position: absolute;
+  z-index: 1000;
+  padding: 0.3rem 0.7rem;
+  border: 2px solid var(--noir-obsidienne);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--noir-obsidienne);
+  font-family: var(--police-titre);
+  font-size: 1rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, 8px);   /* juste sous l'élément */
+  animation: bulle-apparait 2.5s ease forwards;
+}
+
+.easter-bulle--herobrine {
+  border-color: #ffffff;
+  background: var(--noir-obsidienne);
+  color: #ffffff;
+}
+
+@keyframes bulle-apparait {
+  0%   { opacity: 0; transform: translate(-50%, 0); }
+  15%  { opacity: 1; transform: translate(-50%, 8px); }
+  80%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, 8px); }
+}
+
+/* ----- Phantom qui traverse l'écran en mode nuit (js/easterEggs.js) ----- */
+.easter-phantom {
+  position: fixed;
+  top: 18vh;
+  left: 0;
+  z-index: 1000;
+  pointer-events: none;
+  animation: phantom-vol 10s linear forwards;
+}
+
+.easter-phantom svg {
+  display: block;
+  animation: phantom-ailes 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes phantom-vol {
+  0%   { transform: translate(-120px, 0); }
+  25%  { transform: translate(25vw, 8vh); }
+  50%  { transform: translate(50vw, -3vh); }
+  75%  { transform: translate(75vw, 10vh); }
+  100% { transform: translate(calc(100vw + 20px), 2vh); }
+}
+
+@keyframes phantom-ailes {
+  to { transform: scaleY(0.55); }
+}
+
+/* ----- Admin : survoler un bouton rouge 3 secondes réveille un creeper ----- */
+.admin .btn-action--danger {
+  position: relative;
+}
+
+/* Le bouton clignote en blanc, comme un creeper sur le point d'exploser */
+.admin .btn-action--danger:hover {
+  animation: creeper-clignote 0.25s steps(1, end) 3s 8;
+}
+
+/* « / "" » : le texte n'est pas lu par les lecteurs d'écran.
+   À gauche du bouton : au-dessus, le cadre défilant du tableau le couperait */
+.admin .btn-action--danger:hover::after {
+  content: "Ssssss…" / "";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 6px);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #3b6b22;
+  color: #ffffff;
+  font-family: var(--police-titre);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-50%);
+  animation: creeper-texte 0.01s 3s forwards;
+}
+
+@keyframes creeper-clignote {
+  50% { background: #ffffff; color: var(--rouge); }
+}
+
+@keyframes creeper-texte {
+  to { opacity: 1; }
+}
