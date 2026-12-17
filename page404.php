@@ -12,7 +12,6 @@
 </head>
 <body>
 
-
 <header class="pc-entete">
   <a href="index.php" class="pc-entete__logo">
     <img
@@ -63,38 +62,38 @@
     <code class="error__url" id="url">cubarium.fr/creations/tour-de-mag</code>
   </main>
 
-<footer class="pc-pied">
-  <div class="pc-pied__colonnes">
-    <div>
-      <h2 class="pc-pied__titre">Règles de la communauté</h2>
-      <ul class="pc-pied__liens">
-        <li><a href="reglement.php">Règlement</a></li>
-      </ul>
+  <footer class="pc-pied">
+    <div class="pc-pied__colonnes">
+      <div>
+        <h2 class="pc-pied__titre">Règles de la communauté</h2>
+        <ul class="pc-pied__liens">
+          <li><a href="reglement.php">Règlement</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="pc-pied__titre">Informations légales</h2>
+        <ul class="pc-pied__liens">
+          <li><a href="mentions-legales.php">Mentions légales</a></li>
+          <li><a href="cgu.php">Conditions générales d'utilisation</a></li>
+          <li><a href="confidentialite.php">Politique de confidentialité</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="pc-pied__titre">À propos</h2>
+        <ul class="pc-pied__liens">
+          <li><a href="a-propos.php">Le Puy en Velay</a></li>
+          <li><a href="contact.php">Contact</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h2 class="pc-pied__titre">Informations légales</h2>
-      <ul class="pc-pied__liens">
-        <li><a href="mentions-legales.php">Mentions légales</a></li>
-        <li><a href="cgu.php">Conditions générales d'utilisation</a></li>
-        <li><a href="confidentialite.php">Politique de confidentialité</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2 class="pc-pied__titre">À propos</h2>
-      <ul class="pc-pied__liens">
-        <li><a href="a-propos.php">Le Puy en Velay</a></li>
-        <li><a href="contact.php">Contact</a></li>
-      </ul>
-    </div>
-  </div>
 
-  <div class="pc-pied__bas">
-    <div class="pc-pied__bas-contenu">
-      <p>Cubarium · projet étudiant non commercial</p>
-      <p>Non affilié à Mojang ni Microsoft</p>
+    <div class="pc-pied__bas">
+      <div class="pc-pied__bas-contenu">
+        <p>Cubarium · projet étudiant non commercial</p>
+        <p>Non affilié à Mojang ni Microsoft</p>
+      </div>
     </div>
-  </div>
-</footer>
+  </footer>
 
 </body>
 </html>

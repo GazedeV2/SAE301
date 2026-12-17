@@ -99,70 +99,7 @@
     justify-content: center;
   }
 }
-/* =========================================================
-   PIED DE PAGE
-   ========================================================= */
-.footer {
-  position: relative;
-  padding: 2rem 2rem 0;
-  color: #fff;
-  background-color: var(--obsidian);
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.35) 3px, transparent 3px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.35) 3px, transparent 3px),
-    linear-gradient(135deg, #3a3444 0%, #241f2b 50%, #38303f 100%);
-  background-size: 120px 40px, 120px 40px, 100% 100%;
-}
 
-.footer__cols {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2.5rem 4rem;
-  padding: 0 0 1.6rem 10%;
-}
-
-.footer h2 { margin: 0 0 0.5rem; font-size: 0.78rem; font-weight: 700; }
-
-.footer__cols a {
-  display: block;
-  margin-bottom: 0.3rem;
-  font-size: 0.68rem;
-  font-weight: 500;
-  color: var(--turquoise);
-}
-
-.footer__cols a:hover { color: #fff; }
-
-.footer__legal {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding: 0.9rem 0 1rem;
-  font-size: 0.58rem;
-  font-weight: 500;
-}
-
-.footer__glint {
-  position: absolute;
-  top: 0.6rem;
-  width: 58px;
-  height: 58px;
-  border: 5px dotted #f0a020;
-  border-radius: 50%;
-  opacity: 0.8;
-}
-.footer__glint--left { left: 5%; }
-.footer__glint--right { right: 2%; }
-
-@media (max-width: 640px) {
-  .footer__cols { padding-left: 0; }
-  .footer__glint { display: none; }
-}
 /* =========================================================
    Cubarium – page « Mon compte »
    ========================================================= */
@@ -189,13 +126,13 @@ html[data-animations="reduites"] *::after {
   transition: none !important;
   scroll-behavior: auto !important;
 }
-@title {
+title {
   font-family: "OpenDyslexic";
   src: url("../fonts/OpenDyslexic-Regular.otf");
   font-weight: normal;
   font-style: normal;
 }
-@texte {
+texte {
   font-family:poppins;
   src: url("../fonts/poppins.ttf");
   font-weight: normal;
@@ -822,4 +759,79 @@ html[data-animations="reduites"] *::after {
   font-size: .72rem;
   font-weight: 700;
   overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   FOOTER — classes communes
+   ========================================================= */
+.pc-pied {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  color: #ffffff;
+  font-family: var(--font);
+  background: #1c1820 url("../images/fond-pied.webp") center top / 832px 192px repeat;
+  image-rendering: pixelated;
+}
+
+.pc-pied__colonnes {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 2rem clamp(2rem, 10vw, 9rem);
+  width: fit-content;
+  max-width: calc(100% - (clamp(1.25rem, 3.2vw, 3rem) * 2));
+  margin: 0 auto;
+  padding: 2.5rem 0 2rem;
+}
+
+.pc-pied__titre {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+.pc-pied__liens {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pc-pied__liens li + li { margin-top: 0.25rem; }
+
+.pc-pied__liens a {
+  color: #5ee0cf;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-underline-offset: 3px;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.8);
+}
+
+.pc-pied__liens a:hover { color: #ffffff; }
+
+.pc-pied__bas {
+  background: rgba(0, 0, 0, 0.55);
+  padding: 0.75rem 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.pc-pied__bas-contenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  width: min(1420px, calc(100% - (clamp(1.25rem, 3.2vw, 3rem) * 2)));
+  margin: 0 auto;
+}
+
+.pc-pied__bas p { margin: 0; }
+.pc-pied__bas p:last-child { text-align: right; }
+
+@media (max-width: 640px) {
+  .pc-pied__colonnes { grid-template-columns: 1fr; gap: 1.5rem; }
+  .pc-pied__bas-contenu { flex-direction: column; text-align: center; }
+  .pc-pied__bas p:last-child { text-align: center; }
 }
