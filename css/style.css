@@ -4606,6 +4606,11 @@ html[data-mode="nuit"] .page-texte .texte__contenu a {
     padding: var(--espace-2) var(--espace-3) var(--espace-4);
   }
 
+  /* Le contenu ne s'élargit pas avec les tableaux : seul le tableau défile */
+  body.admin .admin__contenu {
+    min-width: 0;
+  }
+
   body.admin .site-entete {
     width: calc(100% - 2 * var(--espace-3));
   }
@@ -4905,4 +4910,114 @@ html[data-mode="nuit"] .page-texte .texte__contenu a {
 .admin .barres__valeur {
   font-size: 0.8125rem;
   font-weight: 700;
+}
+
+/* =========================================================
+   ADMIN : SIGNALEMENTS (admin/signalements.php)
+   D'après le travail de Lilou (ancien css/stylesignalement)
+   ========================================================= */
+
+/* Ligne cliquable : elle ouvre le contenu signalé (js/admin-signalements.js) */
+.admin .signalements tr[data-href] {
+  cursor: pointer;
+}
+
+.admin .signalements tr[data-href]:hover {
+  background: #FBF6E9;
+}
+
+/* Contenu masqué : trait rouge à gauche (la pastille « Masqué » le dit aussi en texte) */
+.admin .signalements .signalement--masque > td:first-child {
+  box-shadow: inset 4px 0 0 var(--rouge);
+}
+
+/* Les boutons d'une ligne restent côte à côte */
+.admin .signalements .signalement__actions {
+  min-width: 260px;
+  white-space: nowrap;
+}
+
+/* Nombre de signalements : bouton qui ressemble à un lien (ouvre le détail) */
+.admin .signalements .lien-bouton {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--vert-foret);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.admin .signalements .lien-bouton:hover {
+  color: var(--noir-obsidienne);
+}
+
+/* Lignes dépliées (détail et modification) : fond crème.
+   Pas de display ici : ces lignes sont cachées avec l'attribut hidden */
+.admin .signalements tr.signalement__details > td,
+.admin .signalements tr.signalement__modifier > td {
+  padding: var(--espace-2) 20px;
+  background: #F8EED6;
+  font-weight: 400;
+}
+
+.admin .signalements .signalement__details ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.admin .signalements .signalement__details li + li {
+  margin-top: 4px;
+}
+
+/* Formulaire de modification du titre et de la description */
+.admin .signalements .formulaire-admin {
+  display: grid;
+  gap: var(--espace-2);
+  max-width: 640px;
+}
+
+.admin .signalements .formulaire-admin .alerte {
+  margin: 0;
+}
+
+.admin .signalements .champ {
+  display: grid;
+  gap: 6px;
+}
+
+.admin .signalements .champ label {
+  font-weight: 700;
+}
+
+.admin .signalements .champ input,
+.admin .signalements .champ textarea {
+  width: 100%;
+}
+
+.admin .signalements .champ textarea {
+  resize: vertical;
+}
+
+.admin .signalements .reglage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-1);
+}
+
+/* Lien « Retour aux signalements » de l'historique */
+.admin .signalements .admin__sous-titre a {
+  color: var(--vert-foret);
+  font-weight: 700;
+}
+
+/* Tablette et mobile : le tableau garde sa largeur et défile à l'horizontale */
+@media (max-width: 1024px) {
+  body.admin .signalements .tableau-admin table {
+    min-width: 760px;
+  }
 }
