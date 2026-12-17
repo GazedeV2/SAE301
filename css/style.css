@@ -18,17 +18,17 @@ html[data-mode="nuit"] { --fond: #1e1e24; --texte: #f2ede0; }
 /* Contraste élevé */
 html[data-contraste="eleve"] { --texte: #000; --fond: #fff; }
 
-/* Police dyslexie : OpenDyslexic (licence libre SIL OFL, voir font/OpenDyslexic-OFL.txt) */
+/* Police dyslexie : OpenDyslexic (licence libre SIL OFL, voir fonts/LICENCE-OpenDyslexic.txt) */
 @font-face {
   font-family: "OpenDyslexic";
-  src: url("../font/OpenDyslexic-Regular.woff2") format("woff2");
+  src: url("../fonts/OpenDyslexic-Regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "OpenDyslexic";
-  src: url("../font/OpenDyslexic-Bold.woff2") format("woff2");
+  src: url("../fonts/OpenDyslexic-Bold.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
@@ -49,33 +49,40 @@ html[data-animations="reduites"] *::after {
   scroll-behavior: auto !important;
 }
 
-/* ----- Polices (hébergées dans le dossier font/, pas d'appel à Google) ----- */
+/* ----- Polices (hébergées dans le dossier fonts/ en woff2, pas d'appel à Google) ----- */
 /* Titres : police pixel (une seule police « variable » pour toutes les graisses) */
 @font-face {
   font-family: "Pixelify Sans";
-  src: url("../font/PixelifySans-VariableFont_wght.ttf") format("truetype");
+  src: url("../fonts/PixelifySans-VariableFont_wght.woff2") format("woff2");
   font-weight: 400 700;
   font-display: swap;          /* le texte s'affiche tout de suite, la police arrive après */
 }
 
-/* Texte : Poppins, seulement les 3 graisses utilisées (éco-conception) */
+/* Texte : Poppins, seulement les 4 graisses utilisées (éco-conception) */
 @font-face {
   font-family: "Poppins";
-  src: url("../font/Poppins-Regular.ttf") format("truetype");
+  src: url("../fonts/Poppins-Regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Poppins";
-  src: url("../font/Poppins-SemiBold.ttf") format("truetype");
+  src: url("../fonts/Poppins-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Poppins";
-  src: url("../font/Poppins-Bold.ttf") format("truetype");
+  src: url("../fonts/Poppins-Bold.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
@@ -1041,13 +1048,6 @@ html[data-animations="reduites"] *::after {
      les autres pages ; la PARTIE 1 reste la base commune
    ========================================================= */
 
-/* ----- Police : graisse Medium utilisée par l'accueil ----- */
-@font-face {
-  font-family: "Poppins";
-  src: url("../fonts/Poppins-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-display: swap;
-}
 
 /* ----- Variables propres à l'en-tête, au pied et à l'accueil ----- */
 /* (--texte et --police-texte viennent de la PARTIE 1) */
