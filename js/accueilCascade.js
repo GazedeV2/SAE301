@@ -17,7 +17,7 @@ const OBJETS = [
 ];
 
 const BLOC = 64;              // 1 bloc = 64 px (la texture d'eau 16 px est agrandie × 4)
-const TAILLE_OBJET = 32;      // 16 px agrandis × 2, comme un objet au sol
+const TAILLE_OBJET = 48;      // 16 px agrandis × 3 : bien visibles dans la cascade (2 blocs = 128 px de large)
 const TICKS_PAR_SECONDE = 20;
 
 // Physique du jeu (en blocs par tick)
@@ -119,8 +119,8 @@ function dessiner(temps) {
     const age = objet.age + objet.reste;
     const rotation = age / 20 + objet.decalage;
     const flottement = (Math.sin(age / 10 + objet.decalage) * 0.1) * BLOC;
-    // Rotation autour de l'axe vertical simulée en 2D : l'image s'affine puis s'élargit
-    const largeurApparente = Math.max(Math.abs(Math.cos(rotation)), 0.15);
+    // Rotation autour de l'axe vertical simulée en 2D : l'image s'affine (40 % au moins, pour rester lisible) puis s'élargit
+    const largeurApparente = Math.max(Math.abs(Math.cos(rotation)), 0.4);
     objet.image.style.transform =
       `translate(${objet.x * BLOC}px, ${pxY + flottement}px) scaleX(${largeurApparente.toFixed(3)})`;
     // Apparition et disparition en douceur (les objets « sortent » de l'eau puis s'y fondent)
