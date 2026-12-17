@@ -1,14 +1,9 @@
 <?php
+require_once __DIR__ . '/traiterSignalements.php';
 require_once __DIR__ . '/enregistrerDecision.php';
-require_once __DIR__ . '/supprimerFichiers.php';
 
 /**
- * Applique la décision d'un admin sur un tutoriel signalé :
- * - 'retablir'  : le tutoriel masqué est de nouveau publié ;
- * - 'ignorer'   : les signalements sont écartés, rien ne change ;
- * - 'modifier'  : nouveau titre / description, puis le tutoriel est publié ;
- * - 'supprimer' : le tutoriel et ses fichiers sont effacés.
- * Renvoie false si le tutoriel n'existe plus.
+ * Compatibilité avec l'ancien formulaire admin, qui permet aussi de modifier une création.
  */
 function deciderSignalementCreation(
     PDO $pdo,
@@ -18,51 +13,82 @@ function deciderSignalementCreation(
     string $titre = '',
     string $description = ''
 ): bool {
-    $req = $pdo->prepare('
-        SELECT c.titre, c.statut, c.fichierNbt, u.pseudo
-        FROM creation c JOIN utilisateur u ON u.idUtilisateur = c.idUtilisateur
-        WHERE c.idCreation = ?
-    ');
-    $req->execute([$idCreation]);
-    $creation = $req->fetch();
-    if (!$creation) {
+    if ($action !== 'modifier') {
+        return traiterSignalements($pdo, $idAdmin, $action, 'creation', $idCreation);
+    }
+
+    $titre = trim($titre);
+    if ($titre === '' || mb_strlen($titre) > 150) {
         return false;
     }
 
-    $fichiers = [];
     $pdo->beginTransaction();
     try {
-        enregistrerDecision($pdo, $idAdmin, $action, 'creation',
-            $creation['titre'] . ' · par ' . $creation['pseudo'], 'idCreation', $idCreation);
-
-        switch ($action) {
-            case 'retablir':
-                $pdo->prepare('UPDATE creation SET statut = ? WHERE idCreation = ? AND statut = ?')
-                    ->execute([STATUT_PUBLIE, $idCreation, STATUT_MASQUE]);
-                break;
-
-            case 'modifier':
-                $pdo->prepare('UPDATE creation SET titre = ?, description = ?, statut = ? WHERE idCreation = ?')
-                    ->execute([$titre, $description ?: null,
-                               $creation['statut'] === STATUT_MASQUE ? STATUT_PUBLIE : $creation['statut'],
-                               $idCreation]);
-                break;
-
-            case 'supprimer':
-                $req = $pdo->prepare('SELECT url FROM capture WHERE idCreation = ?');
-                $req->execute([$idCreation]);
-                $fichiers = array_merge([$creation['fichierNbt']], $req->fetchAll(PDO::FETCH_COLUMN));
-                $pdo->prepare('DELETE FROM creation WHERE idCreation = ?')->execute([$idCreation]);
-                break;
-
-            // 'ignorer' : rien d'autre à faire
+        $requete = $pdo->prepare('
+            SELECT c.titre, c.statut, c.idUtilisateur, u.pseudo
+            FROM creation c
+            JOIN utilisateur u ON u.idUtilisateur = c.idUtilisateur
+            WHERE c.idCreation = ?
+            FOR UPDATE
+        ');
+        $requete->execute([$idCreation]);
+        $creation = $requete->fetch();
+        if (!$creation) {
+            $pdo->rollBack();
+            return false;
         }
-        $pdo->commit();
-    } catch (Throwable $e) {
-        $pdo->rollBack();
-        throw $e;
-    }
 
-    supprimerFichiers($fichiers); // après la validation, pour ne rien perdre en cas d'erreur
-    return true;
+        $requete = $pdo->prepare('
+            SELECT motif
+            FROM signalement
+            WHERE idCreation = ? AND etat = ?
+            FOR UPDATE
+        ');
+        $requete->execute([$idCreation, ETAT_SIGNALEMENT_ATTENTE]);
+        $motifs = $requete->fetchAll(PDO::FETCH_COLUMN);
+        if (!$motifs) {
+            $pdo->rollBack();
+            return false;
+        }
+
+        $miseAJour = $pdo->prepare('
+            UPDATE creation
+            SET titre = ?, description = ?, statut = ?
+            WHERE idCreation = ?
+        ');
+        $miseAJour->execute([
+            $titre,
+            $description !== '' ? $description : null,
+            $creation['statut'] === STATUT_MASQUE ? STATUT_PUBLIE : $creation['statut'],
+            $idCreation,
+        ]);
+
+        $miseAJour = $pdo->prepare('
+            UPDATE signalement
+            SET etat = ?
+            WHERE idCreation = ? AND etat = ?
+        ');
+        $miseAJour->execute([ETAT_SIGNALEMENT_TRAITE, $idCreation, ETAT_SIGNALEMENT_ATTENTE]);
+        if ($miseAJour->rowCount() !== count($motifs)) {
+            $pdo->rollBack();
+            return false;
+        }
+
+        enregistrerDecision(
+            $pdo,
+            $idAdmin,
+            'modifier',
+            'creation',
+            $creation['titre'] . ' · par ' . $creation['pseudo'],
+            count($motifs),
+            $motifs
+        );
+        $pdo->commit();
+        return true;
+    } catch (Throwable $erreur) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $erreur;
+    }
 }
