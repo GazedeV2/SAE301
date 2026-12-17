@@ -32,6 +32,9 @@ require_once __DIR__ . '/fonctions/enregistrerImage.php';
 require_once __DIR__ . '/fonctions/mettreAJourPhotoProfil.php';
 require_once __DIR__ . '/fonctions/supprimerFichiers.php';
 require_once __DIR__ . '/fonctions/supprimerCompte.php';
+require_once __DIR__ . '/fonctions/afficherEnTete.php';
+require_once __DIR__ . '/fonctions/afficherPiedDePage.php';
+require_once __DIR__ . '/fonctions/urlVersionnee.php';
 
 
 if (!isset($_SESSION['idUtilisateur'])) {
@@ -209,33 +212,14 @@ $aria = fn(string $champ, string $idErreur) =>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Paramètres du compte – Cubarium</title>
-    <link rel="stylesheet" href="css/style.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="<?= e(urlVersionnee('css/style.css')) ?>">
     <noscript>
         <style>.page-parametres-compte .pc-formulaire[hidden] { display: block; }</style>
     </noscript>
 </head>
 <body class="page-parametres-compte">
 
-    <header class="pc-entete">
-        <a href="index.php" class="pc-entete__logo">
-            <img src="images/logo_simple.webp" alt="" class="pc-entete__cube" width="32" height="32">
-            <span class="pc-entete__nom">Cubarium</span>
-        </a>
-
-        <div class="pc-entete__actions">
-            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, ''); ?>
-
-            <?php if (!empty($utilisateur)): ?>
-                <a href="deconnexion.php" class="pc-entete__bouton">Déconnexion</a>
-            <?php else: ?>
-                <a href="connexion.php" class="pc-entete__bouton">Se connecter/S'inscrire</a>
-            <?php endif; ?>
-
-            <a href="notifications.php" class="pc-entete__cloche" aria-label="Notifications">
-                <img src="images/icone_cloche.webp" alt="" width="32" height="32">
-            </a>
-        </div>
-    </header>
+    <?php afficherEnTete($pdo, $idUtilisateur); ?>
 
     <main class="pc-contenu" id="contenu">
         <div class="pc-grille">
@@ -480,39 +464,8 @@ $aria = fn(string $champ, string $idErreur) =>
         </div>
     </main>
 
-    <footer class="pc-pied">
-        <div class="pc-pied__colonnes">
-            <div>
-                <h2 class="pc-pied__titre">Règles de la communauté</h2>
-                <ul class="pc-pied__liens">
-                    <li><a href="reglement.php">Règlement</a></li>
-                </ul>
-            </div>
-            <div>
-                <h2 class="pc-pied__titre">Informations légales</h2>
-                <ul class="pc-pied__liens">
-                    <li><a href="mentions-legales.php">Mentions légales</a></li>
-                    <li><a href="cgu.php">Conditions générales d'utilisation</a></li>
-                    <li><a href="confidentialite.php">Politique de confidentialité</a></li>
-                </ul>
-            </div>
-            <div>
-                <h2 class="pc-pied__titre">À propos</h2>
-                <ul class="pc-pied__liens">
-                    <li><a href="a-propos.php">Le Puy en Velay</a></li>
-                    <li><a href="contact.php">Contact</a></li>
-                </ul>
-            </div>
-        </div>
+    <?php afficherPiedDePage(); ?>
 
-        <div class="pc-pied__bas">
-            <div class="pc-pied__bas-contenu">
-                <p>Cubarium · projet étudiant non commercial</p>
-                <p>Non affilié à Mojang ni Microsoft</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="js/parametres-compte.js"></script>
+    <script src="<?= e(urlVersionnee('js/parametres-compte.js')) ?>"></script>
 </body>
 </html>
