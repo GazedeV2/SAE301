@@ -478,6 +478,33 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
 </main>
         <?php afficherPiedDePage(); ?>
 
+        <?php if (!$modification): ?>
+          <!-- Tutoriel de la première publication (6 étapes), géré par js/tutoPublier.js.
+               data-cle : retenu par compte dans le navigateur une fois vu -->
+          <div class="tuto-guide" id="tutoGuide" data-cle="tutoPublierVu-<?= $idUtilisateur ?>" hidden>
+            <div class="tuto-guide__trou" aria-hidden="true"></div>
+            <section class="tuto-guide__carte" role="dialog" aria-modal="true"
+                     aria-labelledby="tutoTitre" aria-describedby="tutoTexte">
+              <p class="tuto-guide__etape" id="tutoEtape"></p>
+              <h2 class="tuto-guide__titre" id="tutoTitre" tabindex="-1"></h2>
+              <p class="tuto-guide__texte" id="tutoTexte"></p>
+              <div class="tuto-guide__bas">
+                <div>
+                  <ol class="tuto-guide__points" aria-hidden="true">
+                    <?php for ($i = 0; $i < 6; $i++): ?><li class="tuto-guide__point"></li><?php endfor; ?>
+                  </ol>
+                  <button type="button" class="tuto-guide__passer" data-tuto="passer">Passer le tuto</button>
+                </div>
+                <div class="tuto-guide__boutons">
+                  <button type="button" class="tuto-guide__bouton" data-tuto="precedent">Précédent</button>
+                  <button type="button" class="tuto-guide__bouton" data-tuto="suivant">Suivant</button>
+                </div>
+              </div>
+            </section>
+          </div>
+          <script src="js/tutoPublier.js" defer></script>
+        <?php endif; ?>
+
         <script type="module" src="js/publier.js"></script>
     </body>
 </html>
