@@ -8,7 +8,7 @@ require_once __DIR__ . '/afficherPiedDePage.php';
  * affiche le grand build à droite (image à fond transparent, décorative), puis le pied de page.
  * $imageBuild : chemin de l'image depuis la racine du site.
  */
-function afficherFinPageTexte(string $imageBuild = 'images/cube-accueil.webp'): void
+function afficherFinPageTexte(string $imageBuild = 'images/tour-cubarium.webp'): void
 {
     ?>
   </article>
