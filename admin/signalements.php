@@ -15,6 +15,7 @@ require_once __DIR__ . '/../fonctions/jetonCsrf.php';
 require_once __DIR__ . '/../fonctions/verifierJetonCsrf.php';
 require_once __DIR__ . '/../fonctions/exigerAdmin.php';
 require_once __DIR__ . '/../fonctions/afficherMenuAdmin.php';
+require_once __DIR__ . '/../fonctions/afficherEnTete.php';
 require_once __DIR__ . '/../fonctions/compterSignalementsEnAttente.php';
 require_once __DIR__ . '/../fonctions/chargerSignalementsATraiter.php';
 require_once __DIR__ . '/../fonctions/deciderSignalementCreation.php';
@@ -101,14 +102,12 @@ $date = fn(string $d) => date('d/m/Y à H:i', strtotime($d));
         <link rel="stylesheet" href="../css/style.css">
     </head>
     <body class="admin">
-        <header>
-            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, '../'); ?>
-        </header>
+        <?php afficherEnTete($pdo, $idUtilisateur, '../'); ?>
 
 <div class="admin__disposition">
   <?php afficherMenuAdmin('signalements.php', $nbEnAttente); ?>
 
-  <main class="admin__contenu signalements">
+  <main id="contenu" class="admin__contenu signalements">
 
 <?php if ($vueHistorique): ?>
     <!-- ===================== Historique ===================== -->
@@ -276,9 +275,6 @@ $date = fn(string $d) => date('d/m/Y à H:i', strtotime($d));
   </main>
 </div>
 
-        <footer>
-
-        </footer>
 
         <script src="../js/admin-signalements.js"></script>
     </body>

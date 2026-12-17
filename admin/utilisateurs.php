@@ -15,6 +15,7 @@ require_once __DIR__ . '/../fonctions/jetonCsrf.php';
 require_once __DIR__ . '/../fonctions/verifierJetonCsrf.php';
 require_once __DIR__ . '/../fonctions/exigerAdmin.php';
 require_once __DIR__ . '/../fonctions/afficherMenuAdmin.php';
+require_once __DIR__ . '/../fonctions/afficherEnTete.php';
 require_once __DIR__ . '/../fonctions/compterSignalementsEnAttente.php';
 require_once __DIR__ . '/../fonctions/compterMembres.php';
 require_once __DIR__ . '/../fonctions/compterSuspendus.php';
@@ -92,14 +93,12 @@ $nombre = fn(int $n) => number_format($n, 0, ',', ' ');
         <link rel="stylesheet" href="../css/style.css">
     </head>
     <body class="admin">
-        <header>
-            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, '../'); ?>
-        </header>
+        <?php afficherEnTete($pdo, $idUtilisateur, '../'); ?>
 
 <div class="admin__disposition">
   <?php afficherMenuAdmin('utilisateurs.php', compterSignalementsEnAttente($pdo)); ?>
 
-  <main class="admin__contenu utilisateurs">
+  <main id="contenu" class="admin__contenu utilisateurs">
     <h1 class="admin__titre">Utilisateurs</h1>
     <p class="admin__sous-titre"><?= $nombre($nbComptes) ?> compte<?= $nbComptes > 1 ? 's' : '' ?></p>
 
@@ -211,9 +210,6 @@ $nombre = fn(int $n) => number_format($n, 0, ',', ' ');
   </main>
 </div>
 
-        <footer>
-
-        </footer>
 
         <script src="../js/admin-utilisateurs.js"></script>
     </body>

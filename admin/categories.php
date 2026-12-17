@@ -18,6 +18,7 @@ require_once __DIR__ . '/../fonctions/verifierJetonCsrf.php';
 require_once __DIR__ . '/../fonctions/afficherErreurChamp.php';
 require_once __DIR__ . '/../fonctions/exigerAdmin.php';
 require_once __DIR__ . '/../fonctions/afficherMenuAdmin.php';
+require_once __DIR__ . '/../fonctions/afficherEnTete.php';
 require_once __DIR__ . '/../fonctions/compterSignalementsEnAttente.php';
 require_once __DIR__ . '/../fonctions/chargerCategories.php';
 require_once __DIR__ . '/../fonctions/validerNomCategorie.php';
@@ -105,14 +106,12 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
         <noscript><style>.categorie__formulaire[hidden] { display: block; }</style></noscript>
     </head>
     <body class="admin">
-        <header>
-            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, '../'); ?>
-        </header>
+        <?php afficherEnTete($pdo, $idUtilisateur, '../'); ?>
 
 <div class="admin__disposition">
   <?php afficherMenuAdmin('categories.php', compterSignalementsEnAttente($pdo)); ?>
 
-  <main class="admin__contenu categories">
+  <main id="contenu" class="admin__contenu categories">
     <h1 class="admin__titre">Catégories</h1>
     <p class="admin__sous-titre">Listes utilisées dans le formulaire de publication, les thèmes favoris et les recommandations</p>
 
@@ -201,9 +200,6 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
   </main>
 </div>
 
-        <footer>
-
-        </footer>
 
         <script src="../js/admin-categories.js"></script>
     </body>

@@ -13,6 +13,7 @@ require_once __DIR__ . '/../fonctions/attributsPreferences.php';
 require_once __DIR__ . '/../fonctions/e.php';
 require_once __DIR__ . '/../fonctions/exigerAdmin.php';
 require_once __DIR__ . '/../fonctions/afficherMenuAdmin.php';
+require_once __DIR__ . '/../fonctions/afficherEnTete.php';
 require_once __DIR__ . '/../fonctions/compterVisites.php';
 require_once __DIR__ . '/../fonctions/compterContributions.php';
 require_once __DIR__ . '/../fonctions/compterSignalementsEnAttente.php';
@@ -68,14 +69,12 @@ $nombre = fn(int $n) => number_format($n, 0, ',', ' ');
         <link rel="stylesheet" href="../css/style.css">
     </head>
     <body class="admin">
-        <header>
-            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, '../'); ?>
-        </header>
+        <?php afficherEnTete($pdo, $idUtilisateur, '../'); ?>
 
 <div class="admin__disposition">
   <?php afficherMenuAdmin('index.php', $signalements); ?>
 
-  <main class="admin__contenu tableau-de-bord">
+  <main id="contenu" class="admin__contenu tableau-de-bord">
     <h1 class="admin__titre">Tableau de bord</h1>
     <p class="admin__sous-titre">
       Vue d'ensemble du site · 7 derniers jours (depuis le <?= $maintenant->modify('-7 days')->format('d/m/Y') ?>)
@@ -198,8 +197,5 @@ $nombre = fn(int $n) => number_format($n, 0, ',', ' ');
   </main>
 </div>
 
-        <footer>
-
-        </footer>
     </body>
 </html>

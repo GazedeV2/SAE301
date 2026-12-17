@@ -16,6 +16,7 @@ require_once __DIR__ . '/../fonctions/jetonCsrf.php';
 require_once __DIR__ . '/../fonctions/verifierJetonCsrf.php';
 require_once __DIR__ . '/../fonctions/exigerAdmin.php';
 require_once __DIR__ . '/../fonctions/afficherMenuAdmin.php';
+require_once __DIR__ . '/../fonctions/afficherEnTete.php';
 require_once __DIR__ . '/../fonctions/compterSignalementsEnAttente.php';
 require_once __DIR__ . '/../fonctions/chargerPresets.php';
 require_once __DIR__ . '/../fonctions/supprimerPreset.php';
@@ -68,14 +69,12 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
         <link rel="stylesheet" href="../css/style.css">
     </head>
     <body class="admin">
-        <header>
-            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, '../'); ?>
-        </header>
+        <?php afficherEnTete($pdo, $idUtilisateur, '../'); ?>
 
 <div class="admin__disposition">
   <?php afficherMenuAdmin('presets.php', compterSignalementsEnAttente($pdo)); ?>
 
-  <main class="admin__contenu presets">
+  <main id="contenu" class="admin__contenu presets">
     <div class="admin__entete">
       <div>
         <h1 class="admin__titre">Presets officiels</h1>
@@ -165,9 +164,6 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
   </main>
 </div>
 
-        <footer>
-
-        </footer>
 
         <script src="../js/admin-presets.js"></script>
     </body>
