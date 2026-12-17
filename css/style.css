@@ -3490,10 +3490,11 @@ body:has(> main.compte, > main.publier, > main.parametres) .site-entete {
   background: #2e2e34;
 }
 
-/* Page en cours : fond vert et texte en gras (pas seulement la couleur) */
+/* Page en cours : fond vert et texte en gras (pas seulement la couleur).
+   Vert forêt plutôt que vert herbe : texte blanc bien lisible (6,6:1) */
 .admin .menu-admin__lien--actif,
 .admin .menu-admin__lien--actif:hover {
-  background: var(--vert-herbe);
+  background: var(--vert-foret);
   font-weight: 700;
 }
 
@@ -3562,4 +3563,269 @@ body:has(> main.compte, > main.publier, > main.parametres) .site-entete {
   justify-content: space-between;
   align-items: flex-start;
   gap: var(--espace-2);
+}
+
+/* ----- Blocs blancs (cartes de la maquette) ----- */
+.admin .bloc-admin {
+  padding: var(--espace-3);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+  background: var(--blanc);
+}
+
+.admin .bloc-admin__titre {
+  margin: 0 0 var(--espace-3);
+  font-family: var(--police-texte);
+  font-size: 1.125rem;     /* 18px */
+  font-weight: 700;
+}
+
+/* Message quand une liste est vide */
+.admin .bloc-admin__vide {
+  margin: var(--espace-2) 0;
+  color: var(--gris-texte);
+}
+
+/* ----- Tableaux (signalements, presets, utilisateurs) ----- */
+/* Le cadre défile à l'horizontale si l'écran est trop étroit */
+.admin .tableau-admin {
+  overflow-x: auto;
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+  background: var(--blanc);
+}
+
+.admin .tableau-admin table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin .tableau-admin th,
+.admin .tableau-admin td {
+  padding: var(--espace-2) 20px;
+  border-bottom: 1px solid var(--gris-clair);
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* En-tête du tableau : bandeau crème */
+.admin .tableau-admin thead th {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  background: #F8EED6;
+  font-size: 0.8125rem;    /* 13px */
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin .tableau-admin tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* Première colonne (nom, pseudo) en gras */
+.admin .tableau-admin tbody th,
+.admin .tableau-admin tbody td:first-child {
+  font-weight: 700;
+}
+
+.admin .tableau-admin a {
+  color: inherit;
+}
+
+/* ----- Pastilles d'état : le mot est toujours écrit (pas seulement la couleur) ----- */
+.admin .etat,
+.admin .badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin .etat--visible   { background: var(--vert-emeraude); color: var(--noir-obsidienne); }  /* noir : contraste suffisant */
+.admin .etat--masque    { background: var(--rouge);         color: var(--blanc); }
+.admin .etat--brouillon { background: var(--or);            color: var(--noir-obsidienne); }
+
+.admin .badge--membre     { background: var(--gris-clair);    color: var(--noir-obsidienne); }
+.admin .badge--admin      { background: var(--vert-foret);    color: var(--blanc); }
+.admin .badge--preset     { background: var(--bleu-diamant);  color: var(--noir-obsidienne); }
+.admin .badge--communaute { background: var(--marron-terre);  color: var(--blanc); }
+
+/* ----- Petits boutons d'action dans les tableaux ----- */
+/* Chaque bouton est dans son propre <form class="decision"> : on les aligne */
+.admin .decision {
+  display: inline-block;
+  margin: 0;
+}
+
+.admin .btn-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin: 2px 2px 2px 0;
+  padding: 4px 10px;
+  border: 1.5px solid var(--gris-pierre);
+  border-radius: 6px;
+  background: var(--blanc);
+  color: var(--noir-obsidienne);
+  font-family: var(--police-texte);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin .btn-action--neutre {
+  border-color: var(--vert-foret);
+  color: var(--vert-foret);
+}
+
+.admin .btn-action--danger {
+  border-color: var(--rouge);
+  color: var(--rouge);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.admin .btn-action--neutre:hover { background: var(--vert-foret); color: var(--blanc); }
+.admin .btn-action--danger:hover { background: var(--rouge);      color: var(--blanc); }
+
+/* ----- Grands boutons ----- */
+.admin .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--espace-4);
+  border: 2px solid var(--vert-foret);
+  border-radius: var(--arrondi-bouton);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Bouton vert plein (charte : 19px en gras) */
+.admin .btn--principal {
+  border-color: var(--vert-herbe);
+  background: var(--vert-herbe);
+  color: var(--blanc);
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.admin .btn--principal:hover {
+  border-color: var(--vert-foret);
+  background: var(--vert-foret);
+}
+
+/* Bouton à contour vert */
+.admin .btn--secondaire {
+  background: var(--blanc);
+  color: var(--vert-foret);
+  font-weight: 600;
+}
+
+.admin .btn--secondaire:hover,
+.admin .btn--actif {
+  background: var(--vert-foret);
+  color: var(--blanc);
+}
+
+/* ----- Champs de recherche, listes et textes ----- */
+.admin input[type="search"],
+.admin input[type="text"],
+.admin select,
+.admin textarea {
+  min-height: 48px;
+  padding: 10px var(--espace-2);
+  border: 1.5px solid var(--gris-pierre);
+  border-radius: var(--arrondi-bouton);
+  background: var(--blanc);
+  color: var(--noir-obsidienne);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+}
+
+/* Loupe devant les champs de recherche */
+.admin input[type="search"] {
+  padding-left: 48px;
+  background: var(--blanc) url("../images/icone_loupe.webp") 14px center / 22px no-repeat;
+}
+
+/* Champ refusé : bordure rouge + message écrit (champ__erreur) */
+.admin [aria-invalid="true"] {
+  border-color: var(--rouge);
+}
+
+.admin .champ__erreur {
+  margin: 4px 0 0;
+  color: var(--rouge);
+  font-size: 0.875rem;
+}
+
+/* ----- Messages après une action ----- */
+.admin .alerte {
+  margin: 0 0 var(--espace-3);
+  padding: 12px var(--espace-2);
+  border: 2px solid var(--vert-emeraude);
+  border-radius: var(--arrondi-bouton);
+  background: var(--blanc);
+}
+
+.admin .alerte--erreur {
+  border-color: var(--rouge);
+  color: #8a1c1c;
+}
+
+/* ----- Textes d'aide sous les tableaux ----- */
+.admin .admin__aide {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: var(--espace-3) 0 var(--espace-2);
+  color: var(--gris-texte);
+  font-size: 0.875rem;
+}
+
+/* Pastille « ? » bleue (dessinée en CSS, pas d'image à charger) */
+.admin .admin__aide::before {
+  content: "?";
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2f6fd6;
+  color: var(--blanc);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Variante « attention » : triangle jaune */
+.admin .admin__aide--attention::before {
+  content: "";
+  border-radius: 0;
+  background: url("../images/icone_attention.webp") center / contain no-repeat;
+}
+
+/* Lien souligné en vert foncé (« Voir l'historique des décisions ») */
+.admin .lien-aide {
+  color: var(--vert-foret);
+  font-weight: 700;
+}
+
+/* ----- Pagination (page utilisateurs) ----- */
+.admin .pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espace-3);
+  margin-top: var(--espace-3);
+}
+
+.admin .pagination a {
+  color: var(--vert-foret);
+  font-weight: 700;
 }
