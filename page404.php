@@ -1,3 +1,17 @@
+<?php
+// Page d'erreur 404 : le serveur renvoie bien le code 404 (pas 200)
+http_response_code(404);
+
+require_once __DIR__ . '/fonctions/demarrerSession.php';
+demarrerSession();
+require_once __DIR__ . '/config/config.php';
+require_once __DIR__ . '/constantes.php';
+require_once __DIR__ . '/fonctions/afficherLienEspaceAdmin.php';
+
+// Utilisateur connecté (null si visiteur)
+$idUtilisateur = isset($_SESSION['idUtilisateur']) ? (int) $_SESSION['idUtilisateur'] : null;
+$utilisateur   = $idUtilisateur;
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
