@@ -2562,13 +2562,34 @@ span.tuto3d-materiaux__icone {
   inset: 0;
 }
 
-/* En plein écran, la visionneuse garde le ciel en fond */
-.tuto3d-visionneuse:fullscreen {
+/* En plein écran, toute la scène (panneaux + vue 3D) passe en plein écran, avec le ciel en fond.
+   Les panneaux restent posés au-dessus de la 3D, même sur petit écran. */
+.tuto3d-scene:fullscreen {
+  height: 100%;
   background: linear-gradient(#bfe3f7 0, #bfe3f7 58%, #d6eefb 58%);
 }
 
-html[data-mode="nuit"] .tuto3d-visionneuse:fullscreen {
+html[data-mode="nuit"] .tuto3d-scene:fullscreen {
   background: linear-gradient(#0f1d2e 0, #0f1d2e 58%, #172a3f 58%);
+}
+
+.tuto3d-scene:fullscreen .tuto3d-panneau {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: min(18.5rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: 0;
+}
+
+.tuto3d-scene:fullscreen .tuto3d-panneau--large {
+  width: min(26rem, calc(100% - 2rem));
+}
+
+.tuto3d-scene:fullscreen .tuto3d-visionneuse {
+  position: absolute;
+  inset: 0;
+  height: auto;
 }
 
 .tuto3d-visionneuse__canvas {
@@ -2752,6 +2773,20 @@ html[data-mode="nuit"] .tuto3d-visionneuse:fullscreen {
   font-family: var(--police-pixel);
   font-size: 0.8rem;
   font-weight: 600;
+}
+
+/* No clip : vert quand il est activé */
+.tuto3d-outil--noclip {
+  font-family: var(--police-pixel);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tuto3d-outil--noclip[aria-pressed="true"],
+.tuto3d-outil--noclip[aria-pressed="true"]:hover:not(:disabled) {
+  border-color: #2f6b1a;
+  background: #3f8a24;
+  color: #ffffff;
 }
 
 .tuto3d-outil--recentrer {
@@ -2943,11 +2978,7 @@ html[data-mode="nuit"] .tuto3d-visionneuse:fullscreen {
   transform: translateX(-50%);
 }
 
-/* Pendant la vue Minecraft, on ne garde que le HUD */
-.tuto3d-visionneuse--minecraft {
-  z-index: 4; /* passe devant les panneaux */
-}
-
+/* Pendant la vue Minecraft, on cache les outils mais les panneaux (matériaux…) restent devant la 3D */
 .tuto3d-visionneuse--minecraft .tuto3d-visionneuse__canvas {
   cursor: none;
 }

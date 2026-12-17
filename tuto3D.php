@@ -166,7 +166,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
     <button type="button" role="tab" id="onglet-captures"    aria-controls="panneau-captures"    aria-selected="false" class="tuto3d-onglet" tabindex="-1">Captures</button>
   </div>
 
-  <div class="tuto3d-scene">
+  <div class="tuto3d-scene" id="scene3d">
 
     <!-- ===== Panneau Matériaux ===== -->
     <section class="tuto3d-panneau" id="panneau-materiaux" role="tabpanel" aria-labelledby="onglet-materiaux">
@@ -287,12 +287,14 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
         <p class="tuto3d-hud__mode" id="modeDeplacement" aria-live="polite">Mode : marche</p>
         <p class="tuto3d-hud__aide">
           ZQSD : se déplacer · Souris : regarder · Espace : sauter / monter · Maj : descendre ·
-          F ou double Espace : voler / marcher · Ctrl : courir · Échap : quitter
+          F ou double Espace : voler / marcher · N : no clip (traverser les blocs) · Ctrl : courir · Échap : quitter
         </p>
       </div>
 
       <div class="tuto3d-outils">
         <button type="button" class="tuto3d-outil tuto3d-outil--texte tuto3d-outil--minecraft" id="btnVueMinecraft" disabled>Vue Minecraft</button>
+        <!-- No clip : en vue Minecraft, on traverse les blocs (aussi avec la touche N) -->
+        <button type="button" class="tuto3d-outil tuto3d-outil--texte tuto3d-outil--noclip" id="btnNoClip" aria-pressed="false">No clip : désactivé</button>
         <button type="button" class="tuto3d-outil tuto3d-outil--texte tuto3d-outil--plein-ecran" id="btnPleinEcran">Plein écran</button>
         <button type="button" class="tuto3d-outil tuto3d-outil--recentrer" id="btnRecentrer" aria-label="Recentrer la vue"></button>
         <button type="button" class="tuto3d-outil" id="btnZoomPlus" aria-label="Zoomer">+</button>

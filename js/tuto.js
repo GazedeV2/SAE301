@@ -19,7 +19,7 @@ const SENSIBILITE_SOURIS = 0.0025;           // vue Minecraft : radians par pixe
 const DELAI_DOUBLE_ESPACE = 300;             // ms entre deux appuis pour basculer le vol
 const TOUCHES_JEU = new Set([
   'KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'ShiftRight',
-  'ControlLeft', 'ControlRight', 'KeyF',
+  'ControlLeft', 'ControlRight', 'KeyF', 'KeyN',
 ]);
 
 /* =========================================================
@@ -42,6 +42,7 @@ let dessinPrevu = false;
 // Vue « Minecraft » (première personne)
 let estSolide = () => false;    // collisions de la structure affichée
 let modeMinecraft = false;
+let noClip = false;             // traverser les blocs
 let joueur = null;
 const touches = new Set();      // touches enfoncées (e.code)
 let idBoucle = null;
@@ -78,7 +79,7 @@ function dessiner() {
 function changerStructure(structure) {
   estSolide = creerGrilleCollision(structure);
   rendu.setStructure(structure);
-  if (modeMinecraft) degagerJoueur(joueur, estSolide);
+  if (modeMinecraft && !noClip) degagerJoueur(joueur, estSolide);
 }
 
 // On ne redessine qu'une fois par image, et seulement quand quelque chose change
@@ -190,12 +191,31 @@ function creerJoueur() {
 }
 
 function afficherModeDeplacement() {
-  document.getElementById('modeDeplacement').textContent = joueur.vole ? 'Mode : vol' : 'Mode : marche';
+  let mode = 'marche';
+  if (noClip) mode = 'no clip';
+  else if (joueur?.vole) mode = 'vol';
+  document.getElementById('modeDeplacement').textContent = 'Mode : ' + mode;
 }
 
 function basculerVol() {
+  if (noClip) return; // en no clip, on vole toujours
   joueur.vole = !joueur.vole;
   joueur.vitesseY = 0;
+  afficherModeDeplacement();
+}
+
+// No clip : traverser les blocs (bouton « No clip » ou touche N en vue Minecraft)
+function basculerNoClip() {
+  noClip = !noClip;
+  const bouton = document.getElementById('btnNoClip');
+  bouton.setAttribute('aria-pressed', String(noClip));
+  bouton.textContent = noClip ? 'No clip : activé' : 'No clip : désactivé';
+
+  if (joueur) {
+    joueur.vitesseY = 0;
+    // En le désactivant, on ressort du bloc où l'on se trouve, et on reste en vol
+    if (!noClip) degagerJoueur(joueur, estSolide);
+  }
   afficherModeDeplacement();
 }
 
@@ -203,7 +223,7 @@ function boucleMinecraft(temps) {
   const duree = Math.min((temps - dernierTemps) / 1000, 0.05); // au plus 50 ms par image
   dernierTemps = temps;
 
-  deplacerJoueur(joueur, touches, duree, estSolide);
+  deplacerJoueur(joueur, touches, duree, estSolide, noClip);
   dessiner();
 
   if (modeMinecraft) idBoucle = requestAnimationFrame(boucleMinecraft);
@@ -387,7 +407,8 @@ function surClicPleinEcran() {
   if (document.fullscreenElement) {
     document.exitFullscreen();
   } else {
-    document.getElementById('visionneuse').requestFullscreen();
+    // Toute la scène passe en plein écran, pour garder les panneaux (matériaux…) devant la 3D
+    document.getElementById('scene3d').requestFullscreen();
   }
 }
 
@@ -439,6 +460,7 @@ function surToucheEnfoncee(e) {
   e.preventDefault(); // évite le défilement de la page (Espace) et les raccourcis
 
   if (!e.repeat && e.code === 'KeyF') basculerVol();
+  if (!e.repeat && e.code === 'KeyN') basculerNoClip();
   if (!e.repeat && e.code === 'Space') {
     // Double appui sur Espace : bascule marche / vol, comme en créatif
     if (e.timeStamp - dernierEspace < DELAI_DOUBLE_ESPACE) {
@@ -530,6 +552,7 @@ function setupListeners() {
 
   // Vue Minecraft
   document.getElementById('btnVueMinecraft').addEventListener('click', surClicVueMinecraft);
+  document.getElementById('btnNoClip').addEventListener('click', basculerNoClip);
   document.addEventListener('pointerlockchange', surChangementVerrouillage);
   document.addEventListener('mousemove', surMouvementSouris);
   document.addEventListener('keydown', surToucheEnfoncee);
@@ -586,6 +609,8 @@ async function initialiserVisionneuse() {
     const btnVueMinecraft = document.getElementById('btnVueMinecraft');
     btnVueMinecraft.disabled = false;
     btnVueMinecraft.hidden = !('requestPointerLock' in canvas) || !matchMedia('(any-pointer: fine)').matches;
+    // Le no clip ne sert qu'en vue Minecraft : même disponibilité
+    document.getElementById('btnNoClip').hidden = btnVueMinecraft.hidden;
     afficherEtat('');
   } catch (erreur) {
     console.error(erreur);

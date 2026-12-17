@@ -70,7 +70,19 @@ function deplacerVerticalement(joueur, distance, estSolide) {
   joueur.vitesseY = 0;
 }
 
-export function deplacerJoueur(joueur, touches, duree, estSolide) {
+// Aucun bloc n'est solide : sert au mode « no clip »
+const AUCUN_BLOC = () => false;
+
+/**
+ * noClip : le joueur vole et traverse tous les blocs (et le sol invisible),
+ * comme le mode spectateur de Minecraft.
+ */
+export function deplacerJoueur(joueur, touches, duree, estSolide, noClip = false) {
+  if (noClip) {
+    joueur.vole = true;
+    estSolide = AUCUN_BLOC;
+  }
+
   // Direction voulue, relative au regard (on ne tient compte que du lacet)
   let avant = 0;
   let cote = 0;
