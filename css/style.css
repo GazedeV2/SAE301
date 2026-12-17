@@ -136,9 +136,10 @@ html[data-animations="reduites"] *::after {
 
 body {
   margin: 0;
-  /* Fond terracotta claire : couleur de secours + texture répétée (blocs de 64 px, comme presets.html).
+  /* Fond terracotta claire : couleur de secours + un seul bloc de 16 × 16 pixels (898 octets),
+     affiché en 64 × 64 px et répété, comme presets.html.
      L'accueil (sable) et la page 3D (ciel) ont leur propre fond, plus bas. */
-  background: var(--fond) url("../images/terractotaclaire.webp") center top / 832px 512px repeat;
+  background: var(--fond) url("../images/terractotaclaire.webp") center top / 64px 64px repeat;
   image-rendering: pixelated;     /* pixels nets, style Minecraft */
   color: var(--texte);
   font-family: var(--police-texte);
@@ -6294,8 +6295,8 @@ html[data-animations="reduites"] .accueil--neige::before {
   line-height: 1.5;
   color: var(--pc-texte);
 
-  background: #f3e9cc url("../images/terractotaclaire.webp") center top / 832px
-    512px repeat;
+  background: #f3e9cc url("../images/terractotaclaire.webp") center top / 64px
+    64px repeat;
   image-rendering: pixelated;
 }
 
