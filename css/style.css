@@ -1359,8 +1359,9 @@ html[data-police="dyslexie"] .page-tuto3d {
   color: var(--surface-entete);
 }
 
-/* Badge « Espace admin » de l'en-tête */
-.site-badge-admin {
+/* Badge « Espace admin » de l'en-tête
+   « a. » : plus précis que « .page-accueil a { color: inherit } », pour garder le texte blanc */
+a.site-badge-admin {
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
   background: #b02a2a;
@@ -1370,8 +1371,9 @@ html[data-police="dyslexie"] .page-tuto3d {
   text-decoration: none;
 }
 
-.site-badge-admin:hover {
+a.site-badge-admin:hover {
   background: #8a1e1e;
+  color: #ffffff;
 }
 
 
@@ -1843,7 +1845,7 @@ html[data-police="dyslexie"] .page-tuto3d {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
+  gap: 3.125rem; /* 50 px : même écart que entre le texte et la table de craft */
 }
 
 .accueil-marque {
@@ -1900,18 +1902,19 @@ html[data-police="dyslexie"] .page-tuto3d {
 /* Encadré sombre comme une infobulle du jeu */
 .accueil-encadre {
   position: relative;
-  max-width: 560px;
+  max-width: 680px;
 }
 
 .accueil-description {
   margin: 0;
-  padding: 1rem 1.5rem;
+  padding: 1.25rem 2rem;
   background: var(--encadre-fond);
   color: var(--encadre-texte);
   border: 4px solid var(--encadre-bord);
   border-radius: 4px;
   box-shadow: var(--ombre);
-  font-size: 0.85rem;
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  line-height: 1.55;
   font-weight: 600;
   text-align: center;
 }
@@ -1942,7 +1945,7 @@ html[data-police="dyslexie"] .page-tuto3d {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
   align-items: stretch; /* Cartes de même hauteur */
   gap: 2.5rem;
-  margin-top: 6.5rem; /* Laisse de la place au bloc de la carte surélevée */
+  margin-top: 8rem; /* Laisse de la place au bloc de la carte surélevée */
 }
 
 /* Carte du milieu : plus grande et surélevée (mêmes couleurs que les autres).
