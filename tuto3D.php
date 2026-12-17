@@ -27,6 +27,7 @@ require_once __DIR__ . '/fonctions/formaterStacks.php';
 require_once __DIR__ . '/fonctions/nomBloc.php';
 require_once __DIR__ . '/fonctions/lienYoutubeIntegre.php';
 require_once __DIR__ . '/fonctions/urlVersionnee.php';
+require_once __DIR__ . '/fonctions/signalerTutoriel.php';
 
 // Nombre de lignes de matériaux visibles avant « + N autres »
 const NB_MATERIAUX_VISIBLES = 6;
@@ -38,8 +39,11 @@ $adresseTuto   = basename(__FILE__) . '?id=' . $idCreation;
 
 $tuto = $idCreation ? chargerTutoriel($pdo, $idCreation, $idUtilisateur, estAdmin($pdo, $idUtilisateur)) : null;
 
+// On peut signaler un tutoriel publié, sauf le sien
+$peutSignaler = $tuto && $tuto['statut'] === STATUT_PUBLIE && $idUtilisateur !== (int) $tuto['idUtilisateur'];
+
 /* =========================================================
-   Actions « J'aime » et « Favori » (formulaires POST)
+   Actions « J'aime », « Favori » et « Signaler » (formulaires POST)
    ========================================================= */
 if ($tuto && $_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($idUtilisateur === null) {
@@ -52,6 +56,13 @@ if ($tuto && $_SERVER['REQUEST_METHOD'] === 'POST') {
             basculerAime($pdo, $idUtilisateur, $idCreation);
         } elseif ($action === 'favori') {
             basculerFavori($pdo, $idUtilisateur, $idCreation);
+        } elseif ($action === 'signaler' && $peutSignaler) {
+            $resultat = signalerTutoriel($pdo, $idUtilisateur, $idCreation,
+                (string) ($_POST['motif'] ?? ''), (string) ($_POST['precision'] ?? ''));
+            // En cas d'erreur, la fenêtre se rouvre avec un message
+            header('Location: ' . $adresseTuto . '&signalement=' . $resultat
+                . ($resultat === 'erreur' ? '&signaler=1#signaler' : ''));
+            exit;
         }
     }
     // Redirection pour éviter un double envoi en cas d'actualisation
@@ -81,6 +92,11 @@ if ($tuto) {
         $totalStacks += (int) ceil($m['quantite'] / max(1, (int) $m['tailleStack']));
     }
     $nbAutres = max(0, count($materiaux) - NB_MATERIAUX_VISIBLES);
+
+    // Fenêtre « Signaler » : déjà signalé ? ouverte au chargement (après connexion ou erreur) ?
+    $dejaSignale     = $peutSignaler && $idUtilisateur !== null && aDejaSignale($pdo, $idUtilisateur, $idCreation);
+    $retourSignalement = $_GET['signalement'] ?? '';
+    $ouvrirSignalement = $peutSignaler && !$dejaSignale && $idUtilisateur !== null && isset($_GET['signaler']);
 
     $meta = array_filter([
         'par ' . $tuto['pseudo'],
@@ -129,6 +145,11 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
   <?php elseif ($tuto['statut'] !== STATUT_PUBLIE): ?>
     <p class="tuto3d-alerte tuto3d-alerte--info">Brouillon : ce tutoriel n'est visible que par toi.</p>
   <?php endif; ?>
+  <?php if ($retourSignalement === 'envoye'): ?>
+    <p class="tuto3d-alerte tuto3d-alerte--succes" role="status">Merci, ton signalement a été envoyé. Un administrateur va l'examiner.</p>
+  <?php elseif ($retourSignalement === 'deja'): ?>
+    <p class="tuto3d-alerte tuto3d-alerte--info" role="status">Tu as déjà signalé ce tutoriel : un administrateur va l'examiner.</p>
+  <?php endif; ?>
 
   <!-- ===== En-tête du tutoriel ===== -->
   <div class="tuto3d-entete">
@@ -154,9 +175,61 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
                 class="tuto3d-action tuto3d-action--favori<?= $tuto['estFavori'] ? ' tuto3d-action--actif' : '' ?>"
                 aria-pressed="<?= $tuto['estFavori'] ? 'true' : 'false' ?>">Favori</button>
       </form>
-      <a href="signaler.php?id=<?= $idCreation ?>" class="tuto3d-action tuto3d-action--signaler">Signaler</a>
+      <?php if ($peutSignaler && $idUtilisateur === null): ?>
+        <!-- Visiteur : connexion d'abord, puis la fenêtre s'ouvre au retour -->
+        <a href="connexion.php?retour=<?= urlencode($adresseTuto . '&signaler=1') ?>"
+           class="tuto3d-action tuto3d-action--signaler">Signaler</a>
+      <?php elseif ($dejaSignale): ?>
+        <button type="button" class="tuto3d-action tuto3d-action--signaler" disabled>Signalé</button>
+      <?php elseif ($peutSignaler): ?>
+        <!-- Sans JavaScript, le lien ouvre la fenêtre en rechargeant la page -->
+        <a href="<?= e($adresseTuto) ?>&amp;signaler=1#signaler" class="tuto3d-action tuto3d-action--signaler"
+           aria-haspopup="dialog" data-ouvrir-signalement>Signaler</a>
+      <?php endif; ?>
     </div>
   </div>
+
+  <?php if ($peutSignaler && $idUtilisateur !== null && !$dejaSignale): ?>
+    <!-- ===== Fenêtre « Signaler » ===== -->
+    <dialog class="tuto3d-signaler" id="signaler" aria-labelledby="titreSignaler" <?= $ouvrirSignalement ? 'open' : '' ?>>
+      <form method="post" action="<?= e($adresseTuto) ?>" class="tuto3d-signaler__contenu">
+        <input type="hidden" name="csrf" value="<?= e(jetonCsrf()) ?>">
+        <h2 class="tuto3d-signaler__titre" id="titreSignaler">Signaler ce tutoriel</h2>
+        <p class="tuto3d-signaler__intro">
+          Dis-nous ce qui ne va pas. Un administrateur examinera ton signalement ;
+          l'auteur ne saura pas qui l'a envoyé.
+        </p>
+
+        <?php if ($retourSignalement === 'erreur'): ?>
+          <p class="tuto3d-alerte tuto3d-alerte--erreur" role="alert">
+            Choisis un motif. Pour « Autre », précise le problème (500 caractères maximum).
+          </p>
+        <?php endif; ?>
+
+        <fieldset class="tuto3d-signaler__motifs">
+          <legend>Motif *</legend>
+          <?php foreach (MOTIFS_SIGNALEMENT as $motif): ?>
+            <label class="tuto3d-signaler__motif">
+              <input type="radio" name="motif" value="<?= e($motif) ?>" required>
+              <?= e($motif) ?>
+            </label>
+          <?php endforeach; ?>
+        </fieldset>
+
+        <label class="tuto3d-signaler__libelle" for="precisionSignalement">
+          Précision <span>(obligatoire pour « Autre »)</span>
+        </label>
+        <textarea class="tuto3d-signaler__precision" id="precisionSignalement" name="precision"
+                  rows="3" maxlength="500"></textarea>
+
+        <div class="tuto3d-signaler__actions">
+          <a href="<?= e($adresseTuto) ?>" class="tuto3d-signaler__bouton" data-fermer-signalement>Annuler</a>
+          <button type="submit" name="action" value="signaler"
+                  class="tuto3d-signaler__bouton tuto3d-signaler__bouton--envoyer">Envoyer le signalement</button>
+        </div>
+      </form>
+    </dialog>
+  <?php endif; ?>
 
   <!-- ===== Onglets ===== -->
   <div class="tuto3d-onglets" role="tablist" aria-label="Informations du tutoriel">

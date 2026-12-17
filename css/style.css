@@ -3082,6 +3082,144 @@ html[data-mode="nuit"] .tuto3d-scene:fullscreen {
     display: none;
   }
 }
+/* ----- Fenêtre « Signaler » (<dialog>) ----- */
+/* Bouton « Signalé » : déjà envoyé, on ne peut plus cliquer */
+.tuto3d-action--signaler:disabled {
+  border-style: dashed;
+  background: var(--surface);
+  color: var(--tuto3d-rouge);
+  cursor: not-allowed;
+}
+
+.tuto3d-signaler {
+  width: min(520px, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 2px solid var(--tuto3d-bord);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--texte);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Voile sombre derrière la fenêtre */
+.tuto3d-signaler::backdrop {
+  background: rgba(27, 27, 31, 0.6);
+}
+
+.tuto3d-signaler__contenu {
+  padding: 1.75rem;
+}
+
+.tuto3d-signaler__titre {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+}
+
+.tuto3d-signaler__intro {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+}
+
+.tuto3d-signaler__motifs {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.tuto3d-signaler__motifs legend,
+.tuto3d-signaler__libelle {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+/* Chaque motif : une ligne cliquable de 44px minimum */
+.tuto3d-signaler__motif {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.tuto3d-signaler__motif input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--tuto3d-rouge);
+}
+
+.tuto3d-signaler__libelle {
+  display: block;
+}
+
+.tuto3d-signaler__libelle span {
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+.tuto3d-signaler__precision {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  padding: 0.75rem;
+  border: 1.5px solid var(--gris-pierre);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1b1b1f;
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.tuto3d-signaler__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Boutons de la charte : 48px, coins 8px */
+.tuto3d-signaler__bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border: 2px solid var(--tuto3d-bord);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tuto3d-signaler__bouton--envoyer {
+  border-color: var(--tuto3d-rouge);
+  background: var(--tuto3d-rouge);
+  color: #ffffff;
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.tuto3d-signaler__bouton:hover {
+  filter: brightness(0.92);
+}
+
+@media (max-width: 520px) {
+  .tuto3d-signaler__contenu { padding: 1.25rem; }
+  .tuto3d-signaler__bouton { flex: 1 1 100%; }
+}
+
+/* Contraste forcé de Windows : la fenêtre garde un cadre visible */
+@media (forced-colors: active) {
+  .tuto3d-signaler { border-color: CanvasText; }
+}
+
 /* =========================================================
    PAGE « PERSONNALISER MON EXPÉRIENCE » (parametres.php)
 

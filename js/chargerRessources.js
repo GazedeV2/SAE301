@@ -82,5 +82,77 @@ export async function chargerRessources() {
     getBlockFlags: () => ({ opaque: false }),
     getBlockProperties: () => null,
     getDefaultBlockProperties: () => null,
+    // Icône d'un bloc pour la liste des matériaux (image en data URL, ou null)
+    getIconeBloc: (id) => iconeBloc(id, definitions, modeles, coordonnees, imageAtlas),
   };
+}
+
+/* =========================================================
+   Icônes des blocs (liste des matériaux)
+   ========================================================= */
+
+// Feuillages et herbes : gris dans l'atlas, le jeu les colore en vert
+const TEINTE_VEGETATION = '#5f9b3a';
+const TEXTURES_TEINTEES = /(?<!cherry_|azalea_)leaves|^block\/(short_grass|tall_grass|fern|large_fern|vine|lily_pad)/;
+
+// « minecraft:block/stone » → « block/stone »
+const sansEspaceDeNom = (id) => id.replace(/^minecraft:/, '');
+
+// Textures d'un modèle, en comptant celles des modèles dont il hérite
+function texturesModele(idModele, modeles) {
+  let textures = {};
+  let modele = modeles[sansEspaceDeNom(idModele)];
+  while (modele) {
+    textures = { ...modele.textures, ...textures }; // le modèle enfant l'emporte
+    modele = modele.parent ? modeles[sansEspaceDeNom(modele.parent)] : null;
+  }
+  return textures;
+}
+
+// Premier modèle du bloc (état par défaut ou premier morceau)
+function premierModele(definition) {
+  if (!definition) return null;
+  const variante = definition.variants
+    ? Object.values(definition.variants)[0]
+    : definition.multipart?.[0]?.apply;
+  return (Array.isArray(variante) ? variante[0] : variante)?.model ?? null;
+}
+
+function iconeBloc(idBloc, definitions, modeles, coordonnees, imageAtlas) {
+  const nom = idBloc.replace(/^[a-z0-9_.-]+:/, '');
+  const idModele = premierModele(definitions[nom]);
+  if (!idModele) return null;
+
+  // Texture la plus représentative : côté, sinon particules, sinon la première
+  const textures = texturesModele(idModele, modeles);
+  let texture = ['all', 'side', 'particle', 'texture', 'top', 'end']
+    .map((cle) => textures[cle]).find(Boolean) ?? Object.values(textures)[0];
+
+  // « #side » renvoie vers une autre clé du même modèle
+  for (let i = 0; texture?.startsWith('#') && i < 5; i++) {
+    texture = textures[texture.slice(1)];
+  }
+  if (!texture) return null;
+  texture = sansEspaceDeNom(texture);
+
+  const position = coordonnees[texture];
+  if (!position) return null;
+
+  // Découpe de la texture dans l'atlas (16 × 16 en général)
+  const [u, v, largeur] = position;
+  const canvas = document.createElement('canvas');
+  canvas.width = largeur;
+  canvas.height = largeur;
+  const contexte = canvas.getContext('2d');
+  contexte.drawImage(imageAtlas, u, v, largeur, largeur, 0, 0, largeur, largeur);
+
+  if (TEXTURES_TEINTEES.test(texture)) {
+    contexte.globalCompositeOperation = 'multiply';
+    contexte.fillStyle = TEINTE_VEGETATION;
+    contexte.fillRect(0, 0, largeur, largeur);
+    // On remet la transparence d'origine (feuilles ajourées)
+    contexte.globalCompositeOperation = 'destination-in';
+    contexte.drawImage(imageAtlas, u, v, largeur, largeur, 0, 0, largeur, largeur);
+  }
+  return canvas.toDataURL();
 }

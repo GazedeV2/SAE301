@@ -574,6 +574,24 @@ function setupListeners() {
 /* =========================================================
    Chargement de la structure 3D
    ========================================================= */
+// Remplace les cases grises de la liste des matériaux par la texture du bloc
+// (mêmes textures que la vue 3D, déjà téléchargées)
+function afficherIconesMateriaux(ressources) {
+  document.querySelectorAll('.tuto3d-materiaux tr[data-bloc]').forEach((ligne) => {
+    const caseGrise = ligne.querySelector('span.tuto3d-materiaux__icone');
+    const adresse = caseGrise && ressources.getIconeBloc(ligne.dataset.bloc);
+    if (!adresse) return; // bloc inconnu : la case grise reste
+
+    const icone = document.createElement('img');
+    icone.src = adresse;
+    icone.alt = '';
+    icone.width = 24;
+    icone.height = 24;
+    icone.className = 'tuto3d-materiaux__icone';
+    caseGrise.replaceWith(icone);
+  });
+}
+
 async function initialiserVisionneuse() {
   const canvas = document.getElementById('canvas3d');
   gl = canvas.getContext('webgl');
@@ -599,6 +617,7 @@ async function initialiserVisionneuse() {
     taille = [...structureComplete.getSize()];
 
     rendu = new StructureRenderer(gl, structureComplete, ressources);
+    afficherIconesMateriaux(ressources);
     estSolide = creerGrilleCollision(structureComplete);
     ajusterTailleCanvas();
     recentrerCamera();
@@ -628,5 +647,44 @@ function demarrerVisionneuse() {
   }
 }
 
+/* =========================================================
+   Fenêtre « Signaler » (<dialog> de tuto3D.php)
+   ========================================================= */
+function initialiserSignalement() {
+  const fenetre = document.getElementById('signaler');
+  // Pas de fenêtre (visiteur, auteur…) ou navigateur trop ancien : le lien recharge la page
+  if (!fenetre || typeof fenetre.showModal !== 'function') return;
+
+  const ouvrir = () => {
+    if (fenetre.open) fenetre.close(); // ouverte par PHP : on la rouvre en vraie fenêtre modale
+    fenetre.showModal();
+  };
+
+  document.querySelector('[data-ouvrir-signalement]')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    ouvrir();
+  });
+  fenetre.querySelector('[data-fermer-signalement]').addEventListener('click', (e) => {
+    e.preventDefault();
+    fenetre.close();
+  });
+  // Clic sur le voile autour de la fenêtre : on ferme
+  fenetre.addEventListener('click', (e) => {
+    if (e.target === fenetre) fenetre.close();
+  });
+
+  // La précision devient obligatoire avec le motif « Autre »
+  const precision = document.getElementById('precisionSignalement');
+  fenetre.querySelectorAll('input[name="motif"]').forEach((choix) => {
+    choix.addEventListener('change', () => {
+      precision.required = choix.value === 'Autre';
+    });
+  });
+
+  // Après une connexion ou une erreur, la page arrive avec la fenêtre ouverte
+  if (fenetre.hasAttribute('open')) ouvrir();
+}
+
 window.addEventListener('load', setupListeners);
+window.addEventListener('load', initialiserSignalement);
 window.addEventListener('load', demarrerVisionneuse);
