@@ -4013,6 +4013,138 @@ body:has(> main.compte, > main.publier, > main.parametres) .site-entete {
 }
 
 /* =========================================================
+   ADMIN : TABLETTE, MOBILE ET MODES D'AFFICHAGE
+   Ces règles commencent par body.admin (un peu plus prioritaire
+   que .admin) : elles gagnent même si elles sont écrites avant
+   les règles du tableau de bord ou des signalements.
+   ========================================================= */
+
+/* ----- Écran moyen : 2 chiffres clés par ligne ----- */
+@media (max-width: 1200px) {
+  body.admin .chiffres {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ----- Tablette : le menu passe au-dessus du contenu ----- */
+@media (max-width: 1024px) {
+  body.admin .admin__disposition {
+    grid-template-columns: 1fr;
+    gap: var(--espace-3);
+    padding: var(--espace-2) var(--espace-3) var(--espace-4);
+  }
+
+  body.admin .site-entete {
+    width: calc(100% - 2 * var(--espace-3));
+  }
+
+  /* Menu : une bande horizontale, les liens passent à la ligne si besoin */
+  body.admin .menu-admin {
+    position: static;
+    min-height: 0;
+    padding: 12px;
+  }
+
+  body.admin .menu-admin__liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-1);
+  }
+
+  body.admin .menu-admin__lien {
+    margin-bottom: 0;
+  }
+
+  body.admin .menu-admin__retour {
+    margin: 12px 12px 4px;
+  }
+
+  /* Blocs les uns sous les autres */
+  body.admin .tableau-de-bord__grille,
+  body.admin .categories__grille {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----- Mobile ----- */
+@media (max-width: 640px) {
+  body.admin .admin__disposition {
+    padding: var(--espace-2);
+  }
+
+  body.admin .site-entete {
+    width: calc(100% - 2 * var(--espace-2));
+  }
+
+  body.admin .admin__titre {
+    font-size: 2rem;       /* 32px */
+  }
+
+  body.admin .chiffres {
+    grid-template-columns: 1fr;
+  }
+
+  /* Le bouton « Ajouter un preset » passe sous le titre */
+  body.admin .admin__entete {
+    flex-direction: column;
+  }
+
+  /* Recherche et filtres sur toute la largeur */
+  body.admin .filtres-admin > *,
+  body.admin .recherche-admin {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  body.admin .classement__ligne {
+    gap: var(--espace-2);
+  }
+
+  body.admin .barres__ligne {
+    grid-template-columns: 80px 1fr 48px;
+  }
+
+  body.admin .histogramme {
+    gap: 6px;
+  }
+}
+
+/* ----- Mode nuit : les blocs restent blancs (comme du papier),
+   on remet donc un texte foncé à l'intérieur.
+   :where() met la priorité à zéro : les couleurs prévues restent ----- */
+:where(
+  .admin .bloc-admin,
+  .admin .tableau-admin,
+  .admin .chiffre,
+  .admin .alerte,
+  .admin .btn-action,
+  .admin input,
+  .admin select,
+  .admin textarea
+) {
+  --texte: var(--noir-obsidienne);
+  --gris-texte: #383838;
+  color: var(--texte);
+}
+
+/* ----- Mode contraste forcé de Windows : les fonds disparaissent ----- */
+@media (forced-colors: active) {
+  /* Pastilles et page en cours du menu : une bordure les garde visibles */
+  body.admin .etat,
+  body.admin .badge,
+  body.admin .menu-admin__pastille,
+  body.admin .menu-admin__lien--actif {
+    border: 2px solid;
+  }
+
+  /* Barres des graphiques : couleur du texte, pour ne pas disparaître */
+  body.admin .histogramme__barre,
+  body.admin .barres__barre {
+    background: CanvasText;
+  }
+}
+
+/* =========================================================
    ADMIN : TABLEAU DE BORD (admin/index.php)
    ========================================================= */
 
