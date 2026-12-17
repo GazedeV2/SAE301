@@ -6154,7 +6154,7 @@ html[data-animations="reduites"] .accueil--neige::before {
   animation: bulle-apparait 2.5s ease forwards;
 }
 
-.easter-bulle--herobrine {
+.easter-bulle--sombre {
   border-color: #ffffff;
   background: var(--noir-obsidienne);
   color: #ffffff;
@@ -6194,40 +6194,61 @@ html[data-animations="reduites"] .accueil--neige::before {
   to { transform: scaleY(0.55); }
 }
 
-/* ----- Admin : survoler un bouton rouge 3 secondes réveille un creeper ----- */
-.admin .btn-action--danger {
-  position: relative;
-}
-
-/* Le bouton clignote en blanc, comme un creeper sur le point d'exploser */
-.admin .btn-action--danger:hover {
-  animation: creeper-clignote 0.25s steps(1, end) 3s 8;
-}
-
-/* « / "" » : le texte n'est pas lu par les lecteurs d'écran.
-   À gauche du bouton : au-dessus, le cadre défilant du tableau le couperait */
-.admin .btn-action--danger:hover::after {
-  content: "Ssssss…" / "";
+/* ----- Compte : rester 3 secondes sur l'engrenage réveille un creeper (js/easterEggs.js) ----- */
+/* Il arrive à côté de la photo de profil, gonfle en clignotant, puis la fait exploser */
+.easter-creeper {
   position: absolute;
-  top: 50%;
-  right: calc(100% + 6px);
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: #3b6b22;
-  color: #ffffff;
-  font-family: var(--police-titre);
-  font-size: 0.875rem;
-  white-space: nowrap;
+  z-index: 1000;
   pointer-events: none;
+  animation: creeper-arrive 0.8s ease-out;
+}
+
+.easter-creeper svg {
+  display: block;
+}
+
+/* Juste avant l'explosion : il gonfle et clignote en blanc, comme dans le jeu */
+.easter-creeper--gonfle svg {
+  animation: creeper-gonfle 1.5s steps(6, end) forwards;
+}
+
+@keyframes creeper-arrive {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes creeper-gonfle {
+  0%   { transform: scale(1);    filter: none; }
+  20%  { filter: brightness(2.5); }
+  40%  { filter: none; }
+  60%  { filter: brightness(2.5); }
+  80%  { filter: none; }
+  100% { transform: scale(1.2);  filter: brightness(3); }
+}
+
+/* Fumée de l'explosion : petits carrés gris qui partent dans tous les sens */
+.easter-fumee {
+  position: absolute;
+  z-index: 1000;
+  width: 14px;
+  height: 14px;
+  background: #d9d9d9;
+  box-shadow: inset -3px -3px 0 #9e9e9e;
+  pointer-events: none;
+  animation: fumee-explosion 0.7s ease-out forwards;
+}
+
+@keyframes fumee-explosion {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1.4); }
+  to   { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.4); }
+}
+
+/* Photo de profil « explosée » : elle disparaît, sa place reste (la page ne bouge pas) */
+.compte .profil__avatar {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.compte .profil__avatar.profil__avatar--explose {
   opacity: 0;
-  transform: translateY(-50%);
-  animation: creeper-texte 0.01s 3s forwards;
-}
-
-@keyframes creeper-clignote {
-  50% { background: #ffffff; color: var(--rouge); }
-}
-
-@keyframes creeper-texte {
-  to { opacity: 1; }
+  transform: scale(0.3);
 }
