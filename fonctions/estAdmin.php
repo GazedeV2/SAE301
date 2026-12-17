@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../constantes.php';
 /**
  * L'utilisateur est-il administrateur (et non suspendu) ?
  * Le rôle est relu dans la base : un admin retiré perd l'accès immédiatement.
