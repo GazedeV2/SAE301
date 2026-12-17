@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : jeu. 17 déc. 2026 à 11:39
+-- Généré le : jeu. 17 déc. 2026 à 15:45
 -- Version du serveur : 10.4.32-MariaDB
--- Version de PHP : 8.2.12
+-- Version de PHP : 8.0.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -45,6 +45,31 @@ CREATE TABLE `bloc` (
   `tailleStack` int(11) NOT NULL DEFAULT 64
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Déchargement des données de la table `bloc`
+--
+
+INSERT INTO `bloc` (`idBloc`, `nom`, `texture`, `tailleStack`) VALUES
+(1, 'minecraft:polished_blackstone', NULL, 64),
+(2, 'minecraft:end_rod', NULL, 64),
+(3, 'minecraft:black_concrete', NULL, 64),
+(4, 'minecraft:polished_andesite', NULL, 64),
+(5, 'minecraft:polished_diorite', NULL, 64),
+(6, 'minecraft:smooth_stone', NULL, 64),
+(7, 'minecraft:azalea_leaves', NULL, 64),
+(8, 'minecraft:polished_blackstone_bricks', NULL, 64),
+(9, 'minecraft:cracked_polished_blackstone_bricks', NULL, 64),
+(10, 'minecraft:budding_amethyst', NULL, 64),
+(11, 'minecraft:pearlescent_froglight', NULL, 64),
+(12, 'minecraft:obsidian', NULL, 64),
+(13, 'minecraft:polished_deepslate', NULL, 64),
+(14, 'minecraft:dark_oak_leaves', NULL, 64),
+(15, 'minecraft:polished_blackstone_wall', NULL, 64),
+(16, 'minecraft:lantern', NULL, 64),
+(17, 'minecraft:stone_brick_stairs', NULL, 64),
+(18, 'minecraft:polished_andesite_stairs', NULL, 64),
+(19, 'minecraft:andesite_wall', NULL, 64);
+
 -- --------------------------------------------------------
 
 --
@@ -58,6 +83,13 @@ CREATE TABLE `capture` (
   `vue` varchar(50) DEFAULT NULL,
   `idCreation` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `capture`
+--
+
+INSERT INTO `capture` (`idCapture`, `url`, `texteAlt`, `vue`, `idCreation`) VALUES
+(1, 'uploads/captures/f9ced62f08de932df4578fea185f5f67.png', 'Crâne de squelette pirate – vue d\'ensemble', 'miniature', 1);
 
 -- --------------------------------------------------------
 
@@ -97,6 +129,31 @@ CREATE TABLE `contient` (
   `quantite` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Déchargement des données de la table `contient`
+--
+
+INSERT INTO `contient` (`idCreation`, `idBloc`, `quantite`) VALUES
+(1, 1, 1521),
+(1, 2, 51),
+(1, 3, 4314),
+(1, 4, 1659),
+(1, 5, 956),
+(1, 6, 2333),
+(1, 7, 94),
+(1, 8, 692),
+(1, 9, 180),
+(1, 10, 18),
+(1, 11, 74),
+(1, 12, 60),
+(1, 13, 32),
+(1, 14, 22),
+(1, 15, 10),
+(1, 16, 10),
+(1, 17, 16),
+(1, 18, 18),
+(1, 19, 4);
+
 -- --------------------------------------------------------
 
 --
@@ -119,6 +176,13 @@ CREATE TABLE `creation` (
   `dateCreation` datetime NOT NULL DEFAULT current_timestamp(),
   `idUtilisateur` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `creation`
+--
+
+INSERT INTO `creation` (`idCreation`, `titre`, `description`, `fichierNbt`, `categorie`, `dimension`, `difficulte`, `taille`, `tempsEstime`, `lienVideo`, `estPreset`, `statut`, `dateCreation`, `idUtilisateur`) VALUES
+(1, 'Crâne de squelette pirate', 'Build d\'un crâne dans l\'univers des pirates', 'uploads/nbt/d0e224ae2e53397372eb894f14e13e88.nbt', 'Autre', 'Overworld', 'Difficile', 'Grande', 60, NULL, 0, 'publie', '2026-12-17 14:29:39', 3);
 
 -- --------------------------------------------------------
 
@@ -148,6 +212,13 @@ CREATE TABLE `favori` (
   `idCreation` int(11) NOT NULL,
   `dateAjout` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `favori`
+--
+
+INSERT INTO `favori` (`idUtilisateur`, `idCreation`, `dateAjout`) VALUES
+(3, 1, '2026-12-17 14:46:54');
 
 -- --------------------------------------------------------
 
@@ -215,6 +286,14 @@ CREATE TABLE `tentative_connexion` (
   `dateTentative` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Déchargement des données de la table `tentative_connexion`
+--
+
+INSERT INTO `tentative_connexion` (`idTentative`, `cle`, `dateTentative`) VALUES
+(2, '227a139b2d0f158050b5542327a01af02caf27028d0e765c5c3b769a71257468', '2026-12-17 14:26:59'),
+(4, '227a139b2d0f158050b5542327a01af02caf27028d0e765c5c3b769a71257468', '2026-12-17 14:27:06');
+
 -- --------------------------------------------------------
 
 --
@@ -249,7 +328,8 @@ CREATE TABLE `utilisateur` (
 
 INSERT INTO `utilisateur` (`idUtilisateur`, `pseudo`, `email`, `mdp`, `photoProfil`, `role`, `estSuspendu`, `dateInscription`) VALUES
 (1, 'Gazede', 'matheo.lapierre07@gmail.com', '$2y$10$5ik778XwuQac5vFmc8yxbOdarGZ6un1sk3G1byzQOEeqWtQl.3362', NULL, 'membre', 0, '2026-12-17 09:57:56'),
-(2, 'admin', 'admin@cubarium.test', '$2y$10$PM4nj6c6jkoExguOLXqQ.OQhKSpJjq0mG3dBCD9YH7g2pIyYSERIe', NULL, 'admin', 0, '2026-12-17 11:26:19');
+(2, 'admin', 'admin@cubarium.test', '$2y$10$PM4nj6c6jkoExguOLXqQ.OQhKSpJjq0mG3dBCD9YH7g2pIyYSERIe', NULL, 'admin', 0, '2026-12-17 11:26:19'),
+(3, 'BriocheCompote', 'lennybaremond@gmail.com', '$2y$10$odYhF/m2AfVyXB9/AXPTyOHIVJcyw2nkdUcv9oVZx59B4J2tfAad2', NULL, 'membre', 0, '2026-12-17 14:27:35');
 
 -- --------------------------------------------------------
 
@@ -264,6 +344,16 @@ CREATE TABLE `visite` (
   `idUtilisateur` int(11) DEFAULT NULL,
   `idCreation` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `visite`
+--
+
+INSERT INTO `visite` (`idVisite`, `idSession`, `dateVisite`, `idUtilisateur`, `idCreation`) VALUES
+(1, 'fai8boham7qst66ts3osjh34ar', '2026-12-17 14:31:11', NULL, 1),
+(2, 'qv7mrj8d68846a8p16s6gij5di', '2026-12-17 14:31:30', NULL, 1),
+(3, '2kgt72duj9ldea1lvpe6mlujo5', '2026-12-17 14:33:33', NULL, 1),
+(4, '99tg3konpuoq9sjudvbckah867', '2026-12-17 14:33:51', NULL, 1);
 
 --
 -- Index pour les tables déchargées
@@ -388,13 +478,13 @@ ALTER TABLE `visite`
 -- AUTO_INCREMENT pour la table `bloc`
 --
 ALTER TABLE `bloc`
-  MODIFY `idBloc` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `idBloc` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT pour la table `capture`
 --
 ALTER TABLE `capture`
-  MODIFY `idCapture` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `idCapture` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT pour la table `categorie`
@@ -406,7 +496,7 @@ ALTER TABLE `categorie`
 -- AUTO_INCREMENT pour la table `creation`
 --
 ALTER TABLE `creation`
-  MODIFY `idCreation` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `idCreation` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT pour la table `decision`
@@ -424,25 +514,25 @@ ALTER TABLE `notification`
 -- AUTO_INCREMENT pour la table `signalement`
 --
 ALTER TABLE `signalement`
-  MODIFY `idSignalement` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `idSignalement` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT pour la table `tentative_connexion`
 --
 ALTER TABLE `tentative_connexion`
-  MODIFY `idTentative` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `idTentative` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT pour la table `utilisateur`
 --
 ALTER TABLE `utilisateur`
-  MODIFY `idUtilisateur` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `idUtilisateur` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT pour la table `visite`
 --
 ALTER TABLE `visite`
-  MODIFY `idVisite` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `idVisite` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Contraintes pour les tables déchargées
