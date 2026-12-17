@@ -26,7 +26,15 @@ $idUtilisateur = isset($_SESSION['idUtilisateur']) ? (int) $_SESSION['idUtilisat
 $options = [
     'dimension'  => valeursDistinctes($pdo, 'dimension'),
     'difficulte' => valeursDistinctes($pdo, 'difficulte'),
-    'taille'     => valeursDistinctes($pdo, 'taille'),
+    'taille'     => ['Petite', 'Moyenne', 'Grande'],
+];
+
+// Tailles : toujours les 3, dans l'ordre, avec leurs limites
+// (calculées à partir du plus grand côté du .nbt, voir js/analyserStructure.js)
+$libellesTailles = [
+    'Petite'  => 'Petite (jusqu\'à 16 blocs)',
+    'Moyenne' => 'Moyenne (17 à 32 blocs)',
+    'Grande'  => 'Grande (plus de 32 blocs)',
 ];
 
 // Tranches de temps (tempsEstime est supposé en minutes)
@@ -125,7 +133,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
     <?php
       afficherSelect('dimension',  'Dimension',  $listeSimple($options['dimension']),  $filtres['dimension']);
       afficherSelect('difficulte', 'Difficulté', $listeSimple($options['difficulte']), $filtres['difficulte']);
-      afficherSelect('taille',     'Taille',     $listeSimple($options['taille']),     $filtres['taille']);
+      afficherSelect('taille',     'Taille',     $libellesTailles,                     $filtres['taille']);
       afficherSelect('temps',      'Temps de construction', $listeTemps,              $filtres['temps']);
     ?>
     <noscript><button type="submit" class="filtre">Filtrer</button></noscript>
