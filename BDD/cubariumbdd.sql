@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : jeu. 17 déc. 2026 à 10:21
+-- Généré le : jeu. 17 déc. 2026 à 11:26
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -43,7 +43,7 @@ CREATE TABLE `bloc` (
   `nom` varchar(120) NOT NULL,
   `texture` varchar(500) DEFAULT NULL,
   `tailleStack` int(11) NOT NULL DEFAULT 64
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ;
 
 -- --------------------------------------------------------
 
@@ -95,7 +95,7 @@ CREATE TABLE `contient` (
   `idCreation` int(11) NOT NULL,
   `idBloc` int(11) NOT NULL,
   `quantite` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ;
 
 -- --------------------------------------------------------
 
@@ -118,7 +118,7 @@ CREATE TABLE `creation` (
   `statut` varchar(20) NOT NULL DEFAULT 'brouillon',
   `dateCreation` datetime NOT NULL DEFAULT current_timestamp(),
   `idUtilisateur` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ;
 
 -- --------------------------------------------------------
 
@@ -201,7 +201,7 @@ CREATE TABLE `signalement` (
   `idUtilisateur` int(11) NOT NULL,
   `idCreation` int(11) DEFAULT NULL,
   `idUtilisateurSignale` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ;
 
 -- --------------------------------------------------------
 
@@ -248,7 +248,8 @@ CREATE TABLE `utilisateur` (
 --
 
 INSERT INTO `utilisateur` (`idUtilisateur`, `pseudo`, `email`, `mdp`, `photoProfil`, `role`, `estSuspendu`, `dateInscription`) VALUES
-(1, 'Gazede', 'matheo.lapierre07@gmail.com', '$2y$10$5ik778XwuQac5vFmc8yxbOdarGZ6un1sk3G1byzQOEeqWtQl.3362', NULL, 'membre', 0, '2026-12-17 09:57:56');
+(1, 'Gazede', 'matheo.lapierre07@gmail.com', '$2y$10$5ik778XwuQac5vFmc8yxbOdarGZ6un1sk3G1byzQOEeqWtQl.3362', NULL, 'membre', 0, '2026-12-17 09:57:56'),
+(2, 'admin', 'admin@cubarium.test', '$2y$10$PM4nj6c6jkoExguOLXqQ.OQhKSpJjq0mG3dBCD9YH7g2pIyYSERIe', NULL, 'admin', 0, '2026-12-17 11:26:19');
 
 -- --------------------------------------------------------
 
@@ -435,7 +436,7 @@ ALTER TABLE `tentative_connexion`
 -- AUTO_INCREMENT pour la table `utilisateur`
 --
 ALTER TABLE `utilisateur`
-  MODIFY `idUtilisateur` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `idUtilisateur` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT pour la table `visite`
