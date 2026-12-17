@@ -219,8 +219,10 @@ texte {
 
 body {
   margin: 0;
-  /* Fond terracotta clair : couleur de secours + image répétée */
-  background: var(--fond) url("../images/terracotaclaire.webp") repeat;
+  /* Fond terracotta claire, comme les autres pages : couleur de secours + un bloc
+     de 16 × 16 pixels affiché en 64 × 64 px et répété */
+  background: var(--fond) url("../images/terractotaclaire.webp") center top / 64px 64px repeat;
+  image-rendering: pixelated;     /* pixels nets, style Minecraft */
   color: var(--texte);
   font-family: var(--police-texte);
   font-size: 1rem;
@@ -697,6 +699,18 @@ html[data-animations="reduites"] *::after {
     gap: var(--espace-3);
   }
 }
+
+/* Page 404 : le pied de page reste collé en bas, même si la page est courte */
+.page-404 {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-404 .error {
+  flex: 1;
+}
+
 /* page erreur 404 */
 
 .error {
@@ -768,7 +782,8 @@ html[data-animations="reduites"] *::after {
   margin-top: auto;
   color: #ffffff;
   font-family: var(--font);
-  background: url("../images/fond-pied.webp") center top / 832px 192px repeat;
+  /* Pierre noire du Nether, comme les autres pages (couleur de secours si l'image manque) */
+  background: #1c1820 url("../images/fond-pied.webp") center top / 832px 192px repeat;
   image-rendering: pixelated;
 }
 
