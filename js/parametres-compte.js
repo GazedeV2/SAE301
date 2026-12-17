@@ -86,6 +86,17 @@ function surChoixPhoto(e) {
   apercu.id = 'apercuAvatar';
   ancien.replaceWith(apercu);
 
+  // La nouvelle image apparaît aussi, grisée, dans le cadre « Changer l'image de profil »
+  let fond = document.getElementById('photoActuelle');
+  if (!fond) {
+    fond = document.createElement('img');
+    fond.alt = '';
+    fond.className = 'pc-photo__actuelle';
+    fond.id = 'photoActuelle';
+    document.querySelector('.pc-photo__boite').prepend(fond);
+  }
+  fond.src = apercu.src;
+
   document.getElementById('formPhoto').requestSubmit();
 }
 

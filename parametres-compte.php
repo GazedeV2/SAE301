@@ -401,6 +401,10 @@ $aria = fn(string $champ, string $idErreur) =>
                         <input type="hidden" name="action" value="photo">
 
                         <label for="photo" class="pc-photo__boite">
+                            <?php if (!empty($utilisateur['photoProfil'])): ?>
+                                <!-- Image actuelle en fond, grisée (décorative : l'avatar est déjà affiché plus haut) -->
+                                <img src="<?= e($utilisateur['photoProfil']) ?>" alt="" class="pc-photo__actuelle" id="photoActuelle">
+                            <?php endif; ?>
                             <span class="pc-photo__libelle">Changer l'image de profil</span>
                         </label>
                         <p class="pc-photo__aide" id="aide-photo">JPG, PNG ou WebP · 5 Mo max</p>
