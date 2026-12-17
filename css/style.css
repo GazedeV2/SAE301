@@ -1867,6 +1867,28 @@ a.site-badge-admin:hover {
   to   { background-position: 0 64px; }
 }
 
+/* Objets Minecraft emportés par l'eau (js/accueilCascade.js) */
+.accueil-cascade__objet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  image-rendering: pixelated;
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0;              /* apparition en douceur gérée par le JS */
+}
+
+/* Deuxième couche d'eau, devant les objets : ils ont l'air d'être dans l'eau */
+.accueil-cascade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: inherit;
+  opacity: 0.35;
+  animation: inherit;
+}
+
 .accueil-contenu {
   /* Le contenu passe devant la cascade */
   position: relative;
