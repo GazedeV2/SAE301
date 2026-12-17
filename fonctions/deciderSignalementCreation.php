@@ -3,7 +3,10 @@ require_once __DIR__ . '/traiterSignalements.php';
 require_once __DIR__ . '/enregistrerDecision.php';
 
 /**
- * Compatibilité avec l'ancien formulaire admin, qui permet aussi de modifier une création.
+ * Applique la décision d'un admin sur un tutoriel signalé.
+ * 'retablir', 'ignorer' et 'supprimer' passent par traiterSignalements() ;
+ * 'modifier' change le titre et la description, puis le tutoriel est de nouveau publié.
+ * Renvoie false si le tutoriel n'existe plus ou si le titre est invalide.
  */
 function deciderSignalementCreation(
     PDO $pdo,
@@ -25,7 +28,7 @@ function deciderSignalementCreation(
     $pdo->beginTransaction();
     try {
         $requete = $pdo->prepare('
-            SELECT c.titre, c.statut, c.idUtilisateur, u.pseudo
+            SELECT c.titre, c.statut, u.pseudo
             FROM creation c
             JOIN utilisateur u ON u.idUtilisateur = c.idUtilisateur
             WHERE c.idCreation = ?
@@ -38,57 +41,24 @@ function deciderSignalementCreation(
             return false;
         }
 
-        $requete = $pdo->prepare('
-            SELECT motif
-            FROM signalement
-            WHERE idCreation = ? AND etat = ?
-            FOR UPDATE
-        ');
-        $requete->execute([$idCreation, ETAT_SIGNALEMENT_ATTENTE]);
-        $motifs = $requete->fetchAll(PDO::FETCH_COLUMN);
-        if (!$motifs) {
-            $pdo->rollBack();
-            return false;
-        }
+        // Historique (avec l'ancien titre) et clôture des signalements
+        enregistrerDecision($pdo, $idAdmin, 'modifier', 'creation',
+            $creation['titre'] . ' · par ' . $creation['pseudo'], 'idCreation', $idCreation);
 
-        $miseAJour = $pdo->prepare('
-            UPDATE creation
-            SET titre = ?, description = ?, statut = ?
-            WHERE idCreation = ?
-        ');
-        $miseAJour->execute([
-            $titre,
-            $description !== '' ? $description : null,
-            $creation['statut'] === STATUT_MASQUE ? STATUT_PUBLIE : $creation['statut'],
-            $idCreation,
-        ]);
+        $pdo->prepare('UPDATE creation SET titre = ?, description = ?, statut = ? WHERE idCreation = ?')
+            ->execute([
+                $titre,
+                $description !== '' ? $description : null,
+                $creation['statut'] === STATUT_MASQUE ? STATUT_PUBLIE : $creation['statut'],
+                $idCreation,
+            ]);
 
-        $miseAJour = $pdo->prepare('
-            UPDATE signalement
-            SET etat = ?
-            WHERE idCreation = ? AND etat = ?
-        ');
-        $miseAJour->execute([ETAT_SIGNALEMENT_TRAITE, $idCreation, ETAT_SIGNALEMENT_ATTENTE]);
-        if ($miseAJour->rowCount() !== count($motifs)) {
-            $pdo->rollBack();
-            return false;
-        }
-
-        enregistrerDecision(
-            $pdo,
-            $idAdmin,
-            'modifier',
-            'creation',
-            $creation['titre'] . ' · par ' . $creation['pseudo'],
-            count($motifs),
-            $motifs
-        );
         $pdo->commit();
-        return true;
     } catch (Throwable $erreur) {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
         }
         throw $erreur;
     }
+    return true;
 }
