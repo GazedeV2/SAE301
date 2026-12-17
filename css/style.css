@@ -1,41 +1,1047 @@
 /* =========================================================
-   Cubarium – feuille de style
-   1. Polices
-   2. Variables
-   3. Base
-   4. Préférences d'affichage (attributs posés sur <html>)
-   5. Éléments communs (boutons, accessibilité)
-   6. En-tête
-   7. Notifications (fenêtre de l'en-tête)
-   8. Pied de page
-   9. Page d'accueil (index.php)
-   10. Page d'un tutoriel en 3D (tuto3D.php)
+   Cubarium – style.css
 
-   Règle de nommage pour éviter les conflits git :
-   - classes partagées par tout le site : préfixe « site- » (sections 5 à 8) ;
-   - classes d'une seule page : préfixe du nom de la page,
-     par ex. « accueil- » pour index.php, « tutos- », « compte- »…
-   Chaque page ajoute sa propre section à la fin, avec ses propres @media.
+   PARTIE 1 : COMMUN À TOUT LE SITE
+   (polices, couleurs, base, accessibilité)
+   → lors d'une fusion avec le CSS d'une autre page,
+     garder cette partie UNE SEULE FOIS
    ========================================================= */
 
+/* Taille du texte */
+html[data-taille-texte="petite"]      { font-size: 87.5%; }
+html[data-taille-texte="grande"]      { font-size: 112.5%; }
+html[data-taille-texte="tres-grande"] { font-size: 125%; }
 
-/* =========================================================
-   1. Polices (fichiers dans fonts/)
-   ========================================================= */
+/* Mode nuit : plus simple si tes couleurs sont des variables CSS */
+html[data-mode="nuit"] { --fond: #1e1e24; --texte: #f2ede0; }
+
+/* Contraste élevé */
+html[data-contraste="eleve"] { --texte: #000; --fond: #fff; }
+
+/* Police dyslexie : OpenDyslexic (licence libre SIL OFL, voir font/OpenDyslexic-OFL.txt) */
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("../font/OpenDyslexic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("../font/OpenDyslexic-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Préférence activée : on change les variables de police,
+   donc tout le site suit (texte, titres, boutons, champs) */
+html[data-police="dyslexie"] {
+  --police-texte: "OpenDyslexic", Arial, sans-serif;
+  --police-titre: "OpenDyslexic", Arial, sans-serif;
+}
+
+/* Réduire les animations */
+html[data-animations="reduites"] *,
+html[data-animations="reduites"] *::before,
+html[data-animations="reduites"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ----- Polices (hébergées dans le dossier font/, pas d'appel à Google) ----- */
+/* Titres : police pixel (une seule police « variable » pour toutes les graisses) */
 @font-face {
   font-family: "Pixelify Sans";
-  src: url("../fonts/PixelifySans-VariableFont_wght.woff2") format("woff2");
+  src: url("../font/PixelifySans-VariableFont_wght.ttf") format("truetype");
   font-weight: 400 700;
+  font-display: swap;          /* le texte s'affiche tout de suite, la police arrive après */
+}
+
+/* Texte : Poppins, seulement les 3 graisses utilisées (éco-conception) */
+@font-face {
+  font-family: "Poppins";
+  src: url("../font/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Poppins";
-  src: url("../fonts/Poppins-Regular.woff2") format("woff2");
-  font-weight: 400;
+  src: url("../font/Poppins-SemiBold.ttf") format("truetype");
+  font-weight: 600;
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Poppins";
+  src: url("../font/Poppins-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ----- Variables de la charte graphique ----- */
+:root {
+  /* Couleurs de la charte */
+  --vert-herbe: #5D9C3A;
+  --vert-foret: #3B6B22;
+  --marron-terre: #8B5A2B;
+  --parchemin: #F3E3B8;
+  --bleu-diamant: #3ECFC2;
+  --noir-obsidienne: #1B1B1F;
+  --gris-pierre: #7A7A7A;
+  --gris-clair: #E6E6E6;
+  --rouge: #C62828;
+  --vert-emeraude: #2E9E5B;
+  --or: #F2B632;
+  --blanc: #FFFFFF;
+  --bleu-ciel: #BFE6FA;          /* fond des aperçus de carte */
+  --gris-texte: #383838;         /* gris foncé : lisible sur la texture de sable */
+
+  /* Rôles : ces deux noms sont utilisés par les préférences (mode nuit, contraste) */
+  --fond: var(--parchemin);
+  --texte: var(--noir-obsidienne);
+
+  /* Polices */
+  --police-titre: "Pixelify Sans", "Courier New", monospace;
+  --police-texte: "Poppins", Arial, sans-serif;
+
+  /* Espacements : multiples de 8px */
+  --espace-1: 8px;
+  --espace-2: 16px;
+  --espace-3: 24px;
+  --espace-4: 32px;
+  --espace-6: 48px;
+  --marge-page: 80px;            /* marges gauche/droite de la page (~84px sur la maquette) */
+
+  /* Coins arrondis */
+  --arrondi-bouton: 8px;
+  --arrondi-carte: 12px;
+}
+
+/* ----- Base ----- */
+/* La largeur inclut padding et bordure : plus simple pour les calculs */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  /* Fond en blocs de sable : couleur de secours + texture répétée */
+  background: var(--fond) url("../images/fond-sable.webp") repeat;
+  background-size: 1440px auto;   /* même taille de pixel que la maquette */
+  image-rendering: pixelated;     /* pixels nets, style Minecraft */
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 1rem;      /* 16px, en rem pour suivre la préférence « taille du texte » */
+  line-height: 1.5;
+}
+
+/* « pixelated » est hérité : on le retire pour le contenu (photos des cartes) */
+body > * {
+  image-rendering: auto;
+}
+
+/* Mode nuit et contraste élevé : pas de texture, une couleur unie plus lisible */
+html[data-mode="nuit"] body,
+html[data-contraste="eleve"] body {
+  background-image: none;
+}
+
+/* Titres en police pixel */
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--police-titre);
+}
+
+/* Les images ne dépassent jamais de leur conteneur */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ----- Accessibilité ----- */
+/* Focus clavier bien visible sur tous les éléments */
+:focus-visible {
+  outline: 3px solid var(--bleu-diamant);
+  outline-offset: 2px;
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ----- Mouvement réduit ----- */
+/* Le site n'a pas d'animation (éco-conception) ; on bloque quand même
+   toute animation ajoutée plus tard si l'utilisateur les a désactivées
+   dans son système ou dans ses préférences Cubarium */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-animations="reduites"] *,
+html[data-animations="reduites"] *::before,
+html[data-animations="reduites"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ----- Marges de page plus petites sur tablette et mobile ----- */
+@media (max-width: 1024px) {
+  :root {
+    --marge-page: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --marge-page: 16px;
+  }
+}
+
+
+/* =========================================================
+   PARTIE 2 : PAGE « MON COMPTE » (compte.php)
+
+   Toutes les règles commencent par .compte (la classe du
+   <main> de la page) : elles ne touchent jamais les autres
+   pages, même si celles-ci utilisent aussi .carte, .badge…
+   ========================================================= */
+
+/* ----- Mise en page ----- */
+/* Contenu principal : centré, avec les marges de la maquette */
+.compte {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--espace-6) var(--marge-page);
+}
+
+/* ----- Messages après une action (suppression réussie / échouée) ----- */
+/* Le texte dit toujours ce qui se passe : l'info ne passe pas que par la couleur */
+.compte .alerte {
+  margin: 0 0 var(--espace-3);
+  padding: var(--espace-2);
+  background-color: var(--blanc);
+  border-left: 8px solid var(--gris-pierre);
+  border-radius: var(--arrondi-bouton);
+  font-weight: 600;
+}
+
+.compte .alerte--succes {
+  border-left-color: var(--vert-emeraude);
+}
+
+.compte .alerte--erreur {
+  border-left-color: var(--rouge);
+  color: var(--rouge);
+}
+
+/* ----- Message quand il n'y a aucune création ----- */
+.compte .section__vide {
+  padding: var(--espace-6) var(--espace-3);
+  text-align: center;
+  color: var(--gris-texte);
+}
+
+/* Lien « Partager un tutoriel » sous le message */
+.compte .section__vide a {
+  display: block;
+  margin-top: var(--espace-1);
+  color: var(--texte);
+  font-weight: 600;
+}
+
+/* ----- Bloc profil ----- */
+/* Ligne du haut : profil à gauche, bouton « Partager » à droite */
+.compte__entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espace-3);
+  margin-bottom: var(--espace-4);
+}
+
+/* Avatar + texte côte à côte */
+.compte .profil {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+}
+
+/* Avatar rond de 80px (photo ou initiale) */
+.compte .profil__avatar {
+  flex-shrink: 0;            /* l'avatar ne s'écrase pas si le pseudo est long */
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;         /* la photo remplit le rond sans être déformée */
+}
+
+/* Sans photo : initiale blanche sur fond vert herbe */
+.compte .profil__avatar--initiale {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--vert-herbe);
+  color: var(--blanc);
+  font-family: var(--police-titre);
+  font-size: 2.5rem;         /* 40px : gros texte, contraste suffisant */
+  font-weight: 700;
+}
+
+/* Pseudo en H1 (48px) avec l'engrenage juste à droite */
+.compte .profil__pseudo {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  font-size: 3rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;   /* un pseudo très long passe à la ligne */
+}
+
+/* Bouton carré « Paramètres du compte » */
+.compte .profil__parametres {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-bouton);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+/* Icône engrenage ajoutée en CSS (le lien a déjà son aria-label) */
+.compte .profil__parametres::before {
+  content: "⚙";
+}
+
+.compte .profil__parametres:hover {
+  background-color: var(--gris-clair);
+}
+
+/* Ligne d'infos en gris sous le pseudo */
+.compte .profil__infos {
+  margin: var(--espace-1) 0 0;
+  color: var(--gris-texte);
+}
+
+/* ----- Bouton principal « + Partager un tutoriel » ----- */
+.compte .btn-partager {
+  display: inline-flex;
+  flex-shrink: 0;            /* le bouton garde sa taille à côté du profil */
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 var(--espace-3);
+  background-color: var(--vert-herbe);
+  color: var(--blanc);
+  border-radius: var(--arrondi-bouton);
+  font-size: 1.1875rem;      /* 19px gras = « gros texte » : contraste suffisant sur le vert */
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Survol : vert plus foncé */
+.compte .btn-partager:hover {
+  background-color: var(--vert-foret);
+}
+
+/* ----- Onglets « Publiés / Brouillons » ----- */
+/* Les deux onglets côte à côte, avec une ligne fine marron dessous */
+.compte .onglets {
+  display: flex;
+  gap: var(--espace-4);
+  margin-bottom: var(--espace-4);
+  border-bottom: 1px solid var(--marron-terre);
+}
+
+/* Onglet inactif : texte gris, sans soulignement */
+.compte .onglet {
+  display: flex;
+  align-items: center;
+  min-height: 48px;                      /* zone cliquable assez grande */
+  margin-bottom: -1px;                   /* la barre verte recouvre la ligne marron */
+  border-bottom: 4px solid transparent;  /* place réservée : rien ne bouge au changement d'onglet */
+  color: var(--gris-texte);
+  font-size: 1.125rem;                   /* 18px */
+  text-decoration: none;
+}
+
+.compte .onglet:hover {
+  color: var(--texte);
+}
+
+/* Onglet actif : texte noir gras + barre vert herbe de 4px */
+.compte .onglet--actif {
+  border-bottom-color: var(--vert-herbe);
+  color: var(--texte);
+  font-weight: 700;
+}
+
+/* ----- Grille des créations ----- */
+/* 4 cartes par ligne, 24px d'écart */
+.compte .grille {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espace-3);
+}
+
+/* ----- Carte d'une création ----- */
+.compte .carte {
+  position: relative;          /* repère pour placer les boutons modifier/supprimer */
+  overflow: hidden;            /* l'image suit les coins arrondis */
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+}
+
+/* Zone de l'image : fond bleu ciel, 180px de haut */
+.compte .carte__apercu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 180px;
+  background-color: var(--bleu-ciel);
+  color: var(--gris-texte);
+  font-size: 0.8125rem;        /* 13px : texte « Capture / aperçu 3D » sans image */
+}
+
+/* L'image du build entière, sans être coupée ni déformée */
+.compte .carte__apercu img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Texte de la carte : badge, titre, infos, les uns sous les autres */
+.compte .carte__corps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;     /* le badge garde sa taille au lieu de s'étirer */
+  gap: var(--espace-1);
+  padding: var(--espace-2);
+}
+
+/* Titre de la carte : 19px gras, en Poppins pour rester lisible */
+.compte .carte__titre {
+  font-family: var(--police-texte);
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+
+.compte .carte__titre a {
+  color: var(--texte);
+  text-decoration: none;
+}
+
+/* Survol : soulignement pour montrer que c'est un lien */
+.compte .carte__titre a:hover {
+  text-decoration: underline;
+}
+
+/* Ligne « ♥ 54 · 320 vues » en gris */
+.compte .carte__meta {
+  margin: 0;
+  color: var(--gris-texte);
+  font-size: 0.8125rem;        /* 13px = taille des légendes */
+}
+
+/* ----- Badges de statut « Publié » / « Brouillon » ----- */
+/* Petite pastille arrondie : le texte dit toujours le statut */
+.compte .badge {
+  display: inline-block;
+  padding: 0 var(--espace-1);
+  border-radius: 999px;        /* coins complètement arrondis */
+  font-size: 0.8125rem;        /* 13px */
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* Publié : fond émeraude, texte noir (meilleur contraste que le blanc) */
+.compte .badge--publie {
+  background-color: var(--vert-emeraude);
+  color: var(--noir-obsidienne);
+}
+
+/* Brouillon : fond or, texte noir */
+.compte .badge--brouillon {
+  background-color: var(--or);
+  color: var(--noir-obsidienne);
+}
+
+/* ----- Boutons modifier / supprimer (en haut à droite de l'image) ----- */
+.compte .carte__actions {
+  position: absolute;          /* placé par rapport à la carte */
+  top: var(--espace-1);
+  right: var(--espace-1);
+  display: flex;
+  gap: var(--espace-1);
+}
+
+/* Le formulaire de suppression ne doit pas ajouter de marge */
+.compte .carte__actions form {
+  margin: 0;
+}
+
+/* Les deux boutons : carrés blancs, bordure marron */
+.compte .carte__modifier,
+.compte .carte__supprimer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-bouton);
+  color: var(--texte);
+  font-family: inherit;        /* un <button> ne reprend pas la police tout seul */
+  font-size: 1.125rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Icônes ajoutées en CSS (les boutons ont déjà leur aria-label) */
+.compte .carte__modifier::before {
+  content: "✎";
+}
+
+.compte .carte__supprimer::before {
+  content: "🗑";
+}
+
+.compte .carte__modifier:hover {
+  background-color: var(--gris-clair);
+}
+
+/* Survol de « supprimer » en rouge : action dangereuse */
+.compte .carte__supprimer:hover {
+  background-color: var(--rouge);
+  border-color: var(--rouge);
+  color: var(--blanc);
+}
+
+/* ----- Responsive de la page ----- */
+/* Tablette (1024px et moins) : 2 cartes par ligne */
+@media (max-width: 1024px) {
+  .compte .grille {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Le bouton « Partager » passe sous le profil s'il manque de place */
+  .compte__entete {
+    flex-wrap: wrap;
+  }
+}
+
+/* Mobile (640px et moins) : 1 carte par ligne */
+@media (max-width: 640px) {
+  .compte {
+    padding-top: var(--espace-3);
+  }
+
+  .compte .grille {
+    grid-template-columns: 1fr;
+  }
+
+  /* Profil et bouton l'un sous l'autre */
+  .compte__entete {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .compte .profil {
+    gap: var(--espace-2);
+  }
+
+  /* Avatar et pseudo plus petits */
+  .compte .profil__avatar {
+    width: 64px;
+    height: 64px;
+  }
+
+  .compte .profil__pseudo {
+    font-size: 2rem;           /* 32px au lieu de 48px */
+  }
+
+  /* Bouton « Partager » sur toute la largeur : plus facile au doigt */
+  .compte .btn-partager {
+    width: 100%;
+  }
+
+  .compte .onglets {
+    gap: var(--espace-3);
+  }
+}
+/* =========================================================
+   PAGE « PUBLIER / MODIFIER UN TUTORIEL » (publier.php)
+
+   Toutes les règles commencent par .publier (la classe du
+   <main> de la page) : elles ne touchent pas les autres pages.
+   ========================================================= */
+
+/* ----- Mise en page ----- */
+/* Contenu principal : centré, avec les marges de la maquette */
+.publier {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--espace-6) var(--marge-page);
+}
+
+/* Titre à gauche, lien d'aide à droite */
+.publier__entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espace-2);
+  margin-bottom: var(--espace-4);
+}
+
+.publier__titre {
+  font-size: 3rem;             /* 48px = H1 de la charte */
+  line-height: 1.1;
+}
+
+/* Liens d'aide : noirs et soulignés, lisibles sur le sable */
+.publier .lien-aide {
+  color: var(--texte);
+  font-weight: 600;
+}
+
+.publier .lien-aide:hover {
+  text-decoration: none;
+}
+
+/* ----- Messages (tuto masqué, erreurs d'envoi) ----- */
+.publier .alerte {
+  margin: 0 0 var(--espace-3);
+  padding: var(--espace-2);
+  background-color: var(--blanc);
+  border-left: 8px solid var(--gris-pierre);
+  border-radius: var(--arrondi-bouton);
+}
+
+.publier .alerte p {
+  margin: 0;
+}
+
+/* Liste des erreurs à l'intérieur du message */
+.publier .alerte ul {
+  margin: var(--espace-1) 0;
+  padding-left: var(--espace-3);
+}
+
+/* Information : bordure bleu diamant */
+.publier .alerte--info {
+  border-left-color: var(--bleu-diamant);
+}
+
+/* Erreur : bordure et texte rouges */
+.publier .alerte--erreur {
+  border-left-color: var(--rouge);
+  color: var(--rouge);
+  font-weight: 600;
+}
+
+/* ----- Deux colonnes : le fichier .nbt à gauche, les champs à droite ----- */
+.publier__formulaire {
+  display: grid;
+  grid-template-columns: 2fr 3fr;   /* colonne de droite plus large */
+  gap: var(--espace-6);
+  align-items: start;               /* chaque colonne garde sa hauteur */
+}
+
+/* Colonne de gauche : éléments les uns sous les autres */
+.publier__nbt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+}
+
+/* Le lien d'aide ne s'étire pas sur toute la largeur */
+.publier__nbt .lien-aide {
+  align-self: flex-start;
+}
+
+/* Colonne de droite : un champ sous l'autre, 24px d'écart */
+.publier__champs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
+/* ----- Zones de dépôt (fichier .nbt et images) ----- */
+/* Grand cadre blanc en pointillés : on clique ou on dépose un fichier */
+.publier .depot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espace-1);
+  padding: var(--espace-4) var(--espace-3);
+  background-color: var(--blanc);
+  border: 2px dashed var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+  text-align: center;
+  cursor: pointer;
+}
+
+/* La zone du .nbt est la plus grande de la page */
+.publier .depot--nbt {
+  min-height: 240px;
+}
+
+/* Survol, ou fichier glissé au-dessus (classe ajoutée par le JS) */
+.publier .depot:hover,
+.publier .depot--survol {
+  border-style: solid;
+  border-color: var(--vert-herbe);
+}
+
+/* Au clavier, le focus va sur le champ caché : on entoure toute la zone */
+.publier .depot:focus-within {
+  outline: 3px solid var(--bleu-diamant);
+  outline-offset: 2px;
+}
+
+/* Le vrai champ « fichier » est caché, mais reste utilisable au clavier
+   et par les lecteurs d'écran (même technique que .sr-only) */
+.publier .depot__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Icône flèche ajoutée en CSS (décorative) */
+.publier .depot__icone {
+  color: var(--vert-foret);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.publier .depot__icone::before {
+  content: "⬆";
+}
+
+.publier .depot__titre {
+  font-size: 1.125rem;         /* 18px */
+}
+
+/* Texte d'aide en petit et en gris */
+.publier .depot__aide {
+  color: var(--gris-texte);
+  font-size: 0.8125rem;        /* 13px */
+}
+
+/* En modification : « Fichier actuel conservé… » */
+.publier .depot__actuel {
+  margin: 0;
+  color: var(--gris-texte);
+  font-size: 0.8125rem;
+}
+
+/* ----- Résultat de l'analyse du fichier .nbt ----- */
+/* Pas de « display » ici : la zone est cachée avec l'attribut hidden
+   tant qu'aucun fichier n'est déposé (sinon elle resterait visible) */
+.publier .analyse-nbt {
+  padding: var(--espace-2);
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+}
+
+.publier .analyse-nbt p {
+  margin: 0 0 var(--espace-1);
+}
+
+/* Fichier refusé (classe ajoutée par le JS) : bordure et texte rouges */
+.publier .analyse-nbt--erreur {
+  border-color: var(--rouge);
+  color: var(--rouge);
+  font-weight: 600;
+}
+
+/* « Voir la liste des blocs » : on montre que c'est cliquable */
+.publier .analyse-nbt summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Liste des blocs : elle défile si elle est très longue */
+.publier .analyse-nbt ul {
+  max-height: 240px;
+  overflow-y: auto;
+  margin: var(--espace-1) 0 0;
+  padding-left: var(--espace-3);
+}
+/* ----- Champs du formulaire ----- */
+/* Un champ = son libellé au-dessus, la saisie en dessous */
+.publier .champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-1);
+}
+
+/* Libellés en gras (« Titre * », « Miniature * »…),
+   sauf les zones de dépôt qui sont aussi des <label> */
+.publier .champ > label:not(.depot),
+.publier .champ__libelle {
+  font-weight: 600;
+}
+
+/* Zones de saisie : fond blanc, bordure grise, 48px de haut minimum */
+.publier input[type="text"],
+.publier input[type="url"],
+.publier textarea,
+.publier select {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--espace-1) var(--espace-2);
+  background-color: var(--blanc);
+  border: 2px solid var(--gris-pierre);   /* contraste 4,3:1 sur blanc : assez pour une bordure */
+  border-radius: var(--arrondi-bouton);
+  color: var(--texte);
+  font: inherit;               /* les champs ne reprennent pas la police tout seuls */
+}
+
+/* La description peut s'agrandir, mais seulement en hauteur */
+.publier textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* Deux champs côte à côte (Catégorie / Dimension, Miniature / Captures…) */
+.publier .champs-ligne {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--espace-3);
+}
+
+/* Cases à cocher : plus grandes et vertes */
+.publier input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--vert-herbe);
+}
+
+/* Case CGU : la case et son texte sur la même ligne */
+.publier .champ--case {
+  flex-direction: row;
+  align-items: center;
+}
+
+/* Le texte des CGU n'est pas en gras comme les autres libellés */
+.publier .champ.champ--case > label {
+  font-weight: 400;
+}
+
+/* ----- Zones d'images (miniature, autres captures) ----- */
+.publier .depot--image {
+  min-height: 140px;
+}
+
+/* Gros « + » vert dans la zone */
+.publier .depot__icone-plus {
+  color: var(--vert-foret);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* En modification : images déjà envoyées */
+.publier .captures-existantes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--espace-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;            /* pas de puces devant les images */
+}
+
+.publier .capture-existante {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-1);
+  margin: 0;                   /* <figure> a une marge par défaut */
+  font-size: 0.8125rem;        /* 13px */
+}
+
+/* Image existante sur fond bleu ciel, comme les cartes de la page compte */
+.publier .capture-existante img {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  background-color: var(--bleu-ciel);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-bouton);
+}
+
+/* « Supprimer » : case + texte sur la même ligne */
+.publier .capture-existante label {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-1);
+}
+
+/* Aperçus des nouvelles images : 3 par ligne */
+.publier .apercus {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espace-1);
+}
+
+/* Pas d'aperçu : la zone ne prend pas de place */
+.publier .apercus:empty {
+  display: none;
+}
+
+.publier .apercus img {
+  width: 100%;
+  aspect-ratio: 1;             /* vignettes carrées */
+  object-fit: cover;
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-bouton);
+}
+
+/* Trop d'images ou image trop lourde (message ajouté par le JS) :
+   fond blanc, car le rouge n'est pas assez lisible sur le sable */
+.publier .apercus__erreur {
+  grid-column: 1 / -1;         /* le message prend toute la largeur */
+  margin: 0;
+  padding: var(--espace-1);
+  background-color: var(--blanc);
+  border-radius: var(--arrondi-bouton);
+  color: var(--rouge);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+/* ----- Boutons « Enregistrer en brouillon » et « Publier » ----- */
+/* Les deux boutons alignés à droite, sous le formulaire */
+.publier__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espace-2);
+  margin-top: var(--espace-1);
+}
+
+/* Base commune aux boutons : 52px de haut, coins arrondis, texte gras */
+.publier .btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 var(--espace-3);
+  border: 2px solid transparent;
+  border-radius: var(--arrondi-bouton);
+  font: inherit;               /* un <button> ne reprend pas la police tout seul */
+  font-size: 1.1875rem;        /* 19px gras : contraste suffisant sur le vert */
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Principal (« Publier ») : fond vert herbe, texte blanc */
+.publier .btn--principal {
+  background-color: var(--vert-herbe);
+  border-color: var(--vert-herbe);
+  color: var(--blanc);
+}
+
+.publier .btn--principal:hover {
+  background-color: var(--vert-foret);
+  border-color: var(--vert-foret);
+}
+
+/* Secondaire (« Enregistrer en brouillon ») : fond blanc, bordure vert forêt */
+.publier .btn--secondaire {
+  background-color: var(--blanc);
+  border-color: var(--vert-foret);
+  color: var(--vert-foret);
+}
+
+.publier .btn--secondaire:hover {
+  background-color: var(--gris-clair);
+}
+
+/* ----- Responsive de la page ----- */
+/* Tablette (1024px et moins) : une seule colonne, le .nbt au-dessus des champs */
+@media (max-width: 1024px) {
+  .publier__formulaire {
+    grid-template-columns: 1fr;
+    gap: var(--espace-4);
+  }
+}
+
+/* Mobile (640px et moins) */
+@media (max-width: 640px) {
+  .publier {
+    padding-top: var(--espace-3);
+  }
+
+  .publier__titre {
+    font-size: 2rem;           /* 32px au lieu de 48px */
+  }
+
+  /* Les champs côte à côte passent l'un sous l'autre */
+  .publier .champs-ligne {
+    grid-template-columns: 1fr;
+    gap: var(--espace-2);
+  }
+
+  /* Boutons empilés, sur toute la largeur : plus faciles au doigt */
+  .publier__actions {
+    flex-direction: column;
+  }
+
+  .publier .btn {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   PARTIE 4 : EN-TÊTE, NOTIFICATIONS, PIED DE PAGE
+              ET PAGE D'ACCUEIL (index.php)
+   (fusion de la branche ajout-acceuil)
+   → les règles globales de l'accueil (body, main, img, a…)
+     sont limitées à body.page-accueil et body.page-tuto3d pour ne pas modifier
+     les autres pages ; la PARTIE 1 reste la base commune
+   ========================================================= */
+
+/* ----- Police : graisse Medium utilisée par l'accueil ----- */
 @font-face {
   font-family: "Poppins";
   src: url("../fonts/Poppins-Medium.woff2") format("woff2");
@@ -43,34 +1049,14 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Poppins";
-  src: url("../fonts/Poppins-SemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Poppins";
-  src: url("../fonts/Poppins-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-
-
-/* =========================================================
-   2. Variables
-   ========================================================= */
+/* ----- Variables propres à l'en-tête, au pied et à l'accueil ----- */
+/* (--texte et --police-texte viennent de la PARTIE 1) */
 :root {
-  /* Polices */
-  --police-texte: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --police-pixel: "Pixelify Sans", "Poppins", monospace;
+  --police-pixel: var(--police-titre);
 
-  /* Couleurs */
   --vert: #4a8a2a;
   --vert-survol: #3c7420;
   --vert-bord: #62a640;
-  --texte: #1d1d1d;
   --texte-doux: #4a4a4a;
   --surface: #fafaf7;
   --surface-entete: #ffffff;
@@ -82,77 +1068,54 @@
   --focus: #1a73e8;
   --fond-notification: #efefef;
 
-  /* Formes */
   --rayon: 12px;
   --rayon-petit: 6px;
   --ombre: 0 4px 0 rgba(0, 0, 0, 0.12), 0 10px 24px rgba(60, 40, 0, 0.15);
 
-  /* Largeur du contenu */
   --largeur-max: 1080px;
 }
 
-
-/* =========================================================
-   3. Base
-   ========================================================= */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  font-size: 100%;
-}
-
-body {
-  margin: 0;
+/* ----- Base de la page d'accueil ----- */
+body.page-accueil,
+body.page-tuto3d {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  font-family: var(--police-texte);
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--texte);
-  /* Fond de sable : l'image est à la taille réelle des pixels, agrandie sans flou */
-  background: #dcc796 url("../images/fond-sable.webp") center top / cover;
-  image-rendering: pixelated;
 }
 
-main {
+/* Fond de sable de l'accueil (la page tuto3D a son fond « ciel » en PARTIE 5) */
+body.page-accueil {
+  /* L'image est à la taille réelle des pixels, agrandie sans flou */
+  /* Répété à l'échelle ×4 (blocs de 64 px) pour que les blocs gardent tous la même taille */
+  background: #dcc796 url("../images/fond-sable.webp") center top / 832px 512px repeat;
+}
+
+.page-accueil main,
+.page-tuto3d main {
   flex: 1;
 }
 
-img {
-  max-width: 100%;
+.page-accueil img,
+.page-tuto3d img {
   height: auto;
-  /* Les images réduites restent lisses ; seuls les fonds sont « pixelisés » */
-  image-rendering: auto;
 }
 
-h1,
-h2,
-h3 {
+.page-accueil h1,
+.page-accueil h2,
+.page-accueil h3,
+.page-tuto3d h1,
+.page-tuto3d h2,
+.page-tuto3d h3 {
   line-height: 1.2;
 }
 
-a {
+.page-accueil a,
+.page-tuto3d a {
   color: inherit;
 }
 
-
-/* =========================================================
-   4. Préférences d'affichage
-   ========================================================= */
-
-/* --- Taille du texte --- */
-html[data-taille-texte="petite"]      { font-size: 87.5%; }
-html[data-taille-texte="grande"]      { font-size: 112.5%; }
-html[data-taille-texte="tres-grande"] { font-size: 125%; }
-
-/* --- Mode nuit --- */
+/* ----- Préférences d'affichage (variables de cette partie) ----- */
 html[data-mode="nuit"] {
-  --texte: #f0f0f0;
   --texte-doux: #c9c9c9;
   --surface: #262626;
   --surface-entete: #1c1c1c;
@@ -162,16 +1125,14 @@ html[data-mode="nuit"] {
   --fond-notification: #2c2c2c;
 }
 
-html[data-mode="nuit"] body {
+html[data-mode="nuit"] body.page-accueil {
   /* On assombrit le sable sans changer d'image */
   background-image:
     linear-gradient(rgba(10, 8, 4, 0.62), rgba(10, 8, 4, 0.62)),
     url("../images/fond-sable.webp");
 }
 
-/* --- Contraste élevé --- */
 html[data-contraste="eleve"] {
-  --texte: #000000;
   --texte-doux: #000000;
   --surface: #ffffff;
   --vert: #1f5a0a;
@@ -194,53 +1155,20 @@ html[data-contraste="eleve"] a {
   text-decoration-thickness: 2px;
 }
 
-/* --- Police adaptée à la dyslexie --- */
 html[data-police="dyslexie"] {
-  --police-texte: "OpenDyslexic", "Lexend", Verdana, Tahoma, sans-serif;
   --police-pixel: var(--police-texte);
+}
+
+html[data-police="dyslexie"] .page-accueil,
+html[data-police="dyslexie"] .page-tuto3d {
   letter-spacing: 0.03em;
   word-spacing: 0.12em;
-}
-
-html[data-police="dyslexie"] body {
   line-height: 1.7;
 }
-
-/* --- Animations réduites (préférence du site ou du système) --- */
-html[data-animations="reduites"] *,
-html[data-animations="reduites"] *::before,
-html[data-animations="reduites"] *::after {
-  animation: none !important;
-  transition: none !important;
-  scroll-behavior: auto !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
 
 /* =========================================================
    5. Éléments communs
    ========================================================= */
-
-/* Texte lu par les lecteurs d'écran mais invisible */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
 
 /* Lien « Aller au contenu », visible seulement au clavier */
 .site-lien-evitement {
@@ -257,11 +1185,6 @@ html[data-animations="reduites"] *::after {
 
 .site-lien-evitement:focus {
   top: 1rem;
-}
-
-:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
 }
 
 /* Boutons-liens */
@@ -572,18 +1495,24 @@ html[data-animations="reduites"] *::after {
    8. Pied de page
    ========================================================= */
 .site-pied {
+  /* Au-dessus de la cascade d'eau de l'accueil, qui passe derrière */
+  position: relative;
+  z-index: 1;
   margin-top: 4rem;
   color: #ffffff;
   /* Pierre noire du Nether, agrandie sans flou */
-  background: #1c1820 url("../images/fond-pied.webp") center / cover;
+  background: #1c1820 url("../images/fond-pied.webp") center top / 832px 192px repeat;
   image-rendering: pixelated;
 }
 
 .site-pied__colonnes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-  width: min(900px, calc(100% - 2rem));
+  /* Colonnes à la largeur de leur texte, bloc centré : même marge à gauche et à droite,
+     texte aligné à gauche dans chaque colonne */
+  grid-template-columns: repeat(3, auto);
+  gap: 2rem clamp(2rem, 10vw, 9rem);
+  width: fit-content;
+  max-width: calc(100% - 2rem);
   margin: 0 auto;
   padding: 2.5rem 0 2rem;
 }
@@ -619,7 +1548,8 @@ html[data-animations="reduites"] *::after {
 
 .site-pied__bas {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   flex-wrap: wrap;
   gap: 0.5rem 2rem;
   padding: 0.75rem 1.5rem;
@@ -635,7 +1565,6 @@ html[data-animations="reduites"] *::after {
 .site-pied__bas p[lang="en"] {
   text-transform: uppercase;
 }
-
 
 
 /* --- Version compacte (une ligne), pour les pages plein écran comme la vue 3D --- */
@@ -701,12 +1630,10 @@ html[data-animations="reduites"] *::after {
   .site-pied__colonnes {
     grid-template-columns: 1fr;
     gap: 1.5rem;
-    text-align: center;
   }
 
   .site-pied__bas {
     flex-direction: column;
-    text-align: center;
   }
 }
 
@@ -714,7 +1641,37 @@ html[data-animations="reduites"] *::after {
 /* =========================================================
    9. Page d'accueil (index.php) – classes « accueil- »
    ========================================================= */
+/* ----- Cascade d'eau (bord gauche) ----- */
+.page-accueil {
+  position: relative;
+}
+
+.accueil-cascade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* Centrée dans la marge gauche quand il y a la place, sinon collée au bord (derrière le contenu) */
+  left: max(0px, calc((100% - var(--largeur-max)) / 4 - 64px));
+  z-index: 0;
+  width: 128px; /* 2 blocs de large */
+  /* Texture 16×16 px agrandie ×4 (blocs de 64 px, comme le fond), répétée sur la largeur et la hauteur */
+  background: url("../images/eau.webp") 0 0 / 64px 64px repeat;
+  image-rendering: pixelated;
+  opacity: 0.9;
+  pointer-events: none;
+  /* steps() : l'eau avance pixel par pixel (4 px), comme dans le jeu */
+  animation: cascade-ecoulement 1.2s steps(16) infinite;
+}
+
+@keyframes cascade-ecoulement {
+  from { background-position: 0 0; }
+  to   { background-position: 0 64px; }
+}
+
 .accueil-contenu {
+  /* Le contenu passe devant la cascade */
+  position: relative;
+  z-index: 1;
   width: min(var(--largeur-max), calc(100% - 2rem));
   margin: 0 auto;
   padding-top: 2rem;
@@ -756,10 +1713,11 @@ html[data-animations="reduites"] *::after {
 }
 
 /* Phrase jaune penchée façon écran titre Minecraft */
+/* Centrée sous le « M » du logo (centre du M ≈ 93 % de la largeur du logo) */
 .accueil-phrase {
   position: absolute;
-  right: -1.5rem;
-  bottom: -1.6rem;
+  left: 93%;
+  top: calc(100% + 0.2rem);
   margin: 0;
   font-family: var(--police-pixel);
   font-size: clamp(0.9rem, 1.6vw, 1.2rem);
@@ -769,13 +1727,13 @@ html[data-animations="reduites"] *::after {
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
-  transform: rotate(-16deg);
+  transform: translateX(-50%) rotate(-16deg);
   animation: phrase-pulse 0.9s ease-in-out infinite alternate;
 }
 
 @keyframes phrase-pulse {
-  from { transform: rotate(-16deg) scale(1); }
-  to   { transform: rotate(-16deg) scale(1.08); }
+  from { transform: translateX(-50%) rotate(-16deg) scale(1); }
+  to   { transform: translateX(-50%) rotate(-16deg) scale(1.08); }
 }
 
 /* Encadré sombre comme une infobulle du jeu */
@@ -804,15 +1762,37 @@ html[data-animations="reduites"] *::after {
   width: 40px;
   transform: rotate(19deg);
   image-rendering: pixelated;
+  /* Battement doux (coupé par « Réduire les animations ») */
+  animation: coeur-battement 1.6s ease-in-out infinite;
+}
+
+/* Double battement « boum-boum », puis une pause */
+@keyframes coeur-battement {
+  0%, 40%, 100% { transform: rotate(19deg) scale(1); }
+  10%           { transform: rotate(19deg) scale(1.12); }
+  20%           { transform: rotate(19deg) scale(1.02); }
+  30%           { transform: rotate(19deg) scale(1.1); }
 }
 
 /* ----- Cartes d'accès rapide ----- */
 .accueil-cartes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: end;
+  /* La colonne du milieu est un peu plus large */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: stretch; /* Cartes de même hauteur */
   gap: 2.5rem;
-  margin-top: 5rem;
+  margin-top: 6.5rem; /* Laisse de la place au bloc de la carte surélevée */
+}
+
+/* Carte du milieu : plus grande et surélevée (mêmes couleurs que les autres).
+   La marge négative la fait dépasser en haut seulement : le bas reste aligné. */
+.accueil-carte--principale {
+  margin-top: -1.5rem;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.accueil-carte--principale .accueil-carte__image {
+  width: 108px;
 }
 
 .accueil-carte {
@@ -849,10 +1829,17 @@ html[data-animations="reduites"] *::after {
   margin: 0.75rem 0 0.4rem;
   font-size: 1.2rem;
   font-weight: 700;
+  transition: transform 0.2s;
 }
 
 .accueil-carte--principale .accueil-carte__titre {
   font-size: 1.3rem;
+}
+
+/* Au survol, le titre grossit comme sur la carte mise en avant (scale : pas de décalage de mise en page) */
+.accueil-carte:hover .accueil-carte__titre,
+.accueil-carte:focus-within .accueil-carte__titre {
+  transform: scale(1.08);
 }
 
 .accueil-carte__texte {
@@ -888,23 +1875,21 @@ html[data-animations="reduites"] *::after {
   transition: transform 0.15s;
 }
 
-.accueil-carte__bouton:hover {
-  background: var(--vert);
-  border-color: var(--vert);
-  color: #ffffff;
-}
-
-.accueil-carte__bouton:hover::after {
+.accueil-carte:hover .accueil-carte__bouton::after,
+.accueil-carte:focus-within .accueil-carte__bouton::after {
   transform: translateX(3px);
 }
 
-.accueil-carte__bouton--principal {
+/* Bouton plein uniquement sur la carte survolée */
+.accueil-carte:hover .accueil-carte__bouton,
+.accueil-carte:focus-within .accueil-carte__bouton {
   background: var(--vert);
   border-color: var(--vert);
   color: #ffffff;
 }
 
-.accueil-carte__bouton--principal:hover {
+.accueil-carte .accueil-carte__bouton:hover,
+.accueil-carte .accueil-carte__bouton:focus-visible {
   background: var(--vert-survol);
   border-color: var(--vert-survol);
 }
@@ -921,6 +1906,7 @@ html[data-animations="reduites"] *::after {
   /* La carte principale passe en premier */
   .accueil-carte--principale {
     order: -1;
+    margin: 0; /* Pas de surélévation quand les cartes sont empilées */
   }
 }
 
@@ -934,10 +1920,6 @@ html[data-animations="reduites"] *::after {
     gap: 2.75rem;
   }
 
-  .accueil-phrase {
-    right: -0.5rem;
-    bottom: -1.9rem;
-  }
 
   .accueil-coeur {
     right: -0.6rem;
@@ -945,8 +1927,9 @@ html[data-animations="reduites"] *::after {
 }
 
 
+
 /* =========================================================
-   10. Page d'un tutoriel en 3D (tuto3D.php) – classes « tuto3d- »
+   PARTIE 5 : PAGE D'UN TUTORIEL EN 3D (tuto3D.php) – classes « tuto3d- »
    Classes lues ou modifiées par js/tuto.js (ne pas renommer sans
    changer le JS) : tuto3d-titre, tuto3d-materiaux__nom / __qte / __stacks,
    tuto3d-onglet--actif, tuto3d-visionneuse--minecraft.
@@ -1903,4 +2886,338 @@ html[data-mode="nuit"] .tuto3d-visionneuse:fullscreen {
   .tuto3d-outil--minecraft {
     display: none;
   }
+}
+/* =========================================================
+   PAGE « PERSONNALISER MON EXPÉRIENCE » (parametres.php)
+
+   Toutes les règles commencent par .parametres (la classe du <main>).
+   La page « Paramètres du compte » (parametres-compte.php) a aussi
+   cette classe et les mêmes composants : c'est voulu, les deux pages
+   ont le même style sur la maquette.
+   ========================================================= */
+
+/* ----- Mise en page ----- */
+.parametres {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--espace-6) var(--marge-page);
+}
+
+.parametres__entete {
+  margin-bottom: var(--espace-4);
+}
+
+.parametres__titre {
+  font-size: 3rem;             /* 48px = H1 de la charte */
+  line-height: 1.1;
+}
+
+/* Phrase sous le titre, en gris */
+.parametres__intro {
+  margin: var(--espace-1) 0 0;
+  color: var(--gris-texte);
+}
+
+/* ----- Messages (réglages enregistrés, session expirée) ----- */
+.parametres .alerte {
+  margin: 0 0 var(--espace-3);
+  padding: var(--espace-2);
+  background-color: var(--blanc);
+  border-left: 8px solid var(--gris-pierre);
+  border-radius: var(--arrondi-bouton);
+  font-weight: 600;
+}
+
+.parametres .alerte--succes {
+  border-left-color: var(--vert-emeraude);
+}
+
+.parametres .alerte--erreur {
+  border-left-color: var(--rouge);
+  color: var(--rouge);
+}
+
+/* ----- Réglages à gauche, illustration à droite ----- */
+.parametres__contenu {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) 1fr;   /* réglages : 720px maximum */
+  gap: var(--espace-6);
+  align-items: start;
+}
+
+/* Les groupes de réglages les uns sous les autres */
+.parametres__formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
+
+/* ----- Groupe de réglages (« Accessibilité », « Affichage »…) ----- */
+/* Carte blanche à bordure marron. C'est un <fieldset> : on enlève ses
+   marges et sa bordure par défaut */
+.parametres .groupe-reglages {
+  min-width: 0;                /* un fieldset refuse de rétrécir sans ça */
+  margin: 0;
+  padding: 0;
+  overflow: hidden;            /* la barre verte suit les coins arrondis */
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+}
+
+/* Titre du groupe : barre vert herbe, texte blanc.
+   C'est une <legend> : « float » la fait passer dans la carte
+   au lieu de rester posée sur la bordure */
+.parametres .groupe-reglages__titre {
+  float: left;
+  width: 100%;
+  padding: var(--espace-1) var(--espace-2);
+  background-color: var(--vert-herbe);
+  color: var(--blanc);
+  font-size: 1.1875rem;        /* 19px gras : contraste suffisant sur le vert */
+  font-weight: 700;
+}
+
+/* ----- Une ligne de réglage : libellé à gauche, état et action à droite ----- */
+.parametres .reglage {
+  clear: both;                 /* commence sous la barre verte (à cause du float) */
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  min-height: 56px;
+  padding: var(--espace-1) var(--espace-2);
+}
+
+/* Fine ligne grise entre deux réglages */
+.parametres .reglage + .reglage {
+  border-top: 1px solid var(--gris-clair);
+}
+
+/* Le libellé prend toute la place restante */
+.parametres .reglage__libelle {
+  flex: 1;
+}
+
+/* « Activé / Désactivé », « Jour ☀️ » : en gris, plus petit */
+.parametres .reglage__etat {
+  color: var(--gris-texte);
+  font-size: 0.875rem;         /* 14px */
+}
+/* ----- Interrupteurs (Activé / Désactivé) ----- */
+/* C'est une vraie case à cocher : on efface son apparence
+   et on dessine un interrupteur à la place */
+.parametres .interrupteur {
+  position: relative;          /* repère pour placer le rond blanc */
+  flex-shrink: 0;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  appearance: none;            /* enlève la case à cocher du navigateur */
+  background-color: var(--gris-pierre);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* Le rond blanc qui glisse */
+.parametres .interrupteur::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  background-color: var(--blanc);
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+/* Activé : fond vert, le rond passe à droite */
+.parametres .interrupteur:checked {
+  background-color: var(--vert-herbe);
+}
+
+.parametres .interrupteur:checked::before {
+  transform: translateX(20px);
+}
+
+/* Mode contraste forcé de Windows : les couleurs de fond disparaissent,
+   on ajoute une bordure pour que l'interrupteur reste visible */
+@media (forced-colors: active) {
+  .parametres .interrupteur {
+    border: 2px solid;
+  }
+}
+
+/* ----- Listes déroulantes (taille du texte, langue, cookies) ----- */
+.parametres .reglage__liste {
+  min-height: 40px;
+  max-width: 200px;
+  padding: 0 var(--espace-1);
+  background-color: var(--blanc);
+  border: 2px solid var(--gris-pierre);
+  border-radius: var(--arrondi-bouton);
+  color: var(--texte);
+  font: inherit;               /* une liste ne reprend pas la police toute seule */
+  font-size: 0.875rem;
+}
+
+/* ----- Boutons « Modifier » et « Passer en nuit » ----- */
+/* Ce sont des <button>, mais ils ont l'air de liens verts soulignés */
+.parametres .reglage__modifier {
+  min-height: 40px;            /* zone cliquable assez grande */
+  padding: 0 var(--espace-1);
+  background: none;
+  border: 0;
+  border-radius: var(--arrondi-bouton);
+  color: var(--vert-foret);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.parametres .reglage__modifier:hover {
+  background-color: var(--gris-clair);
+}
+/* ----- Boutons « Enregistrer » et « Réinitialiser les paramètres » ----- */
+.parametres__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2);
+}
+
+/* « Enregistrer » : bouton principal vert, texte blanc */
+.parametres .btn--principal {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 var(--espace-3);
+  background-color: var(--vert-herbe);
+  border: 2px solid var(--vert-herbe);
+  border-radius: var(--arrondi-bouton);
+  color: var(--blanc);
+  font: inherit;               /* un <button> ne reprend pas la police tout seul */
+  font-size: 1.1875rem;        /* 19px gras : contraste suffisant sur le vert */
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.parametres .btn--principal:hover {
+  background-color: var(--vert-foret);
+  border-color: var(--vert-foret);
+}
+
+/* « Réinitialiser » : fond blanc, bordure et texte rouges,
+   car l'action efface tous les réglages (le JS demande confirmation) */
+.parametres__reinitialiser {
+  min-height: 52px;
+  padding: 0 var(--espace-3);
+  background-color: var(--blanc);
+  border: 2px solid var(--rouge);
+  border-radius: var(--arrondi-bouton);
+  color: var(--rouge);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.parametres__reinitialiser:hover {
+  background-color: var(--rouge);
+  color: var(--blanc);
+}
+
+/* ----- Responsive de la page ----- */
+/* Tablette (1024px et moins) : une seule colonne, sans l'illustration */
+@media (max-width: 1024px) {
+  .parametres__contenu {
+    grid-template-columns: 1fr;
+  }
+
+  .parametres__illustration {
+    display: none;             /* décorative : inutile de la charger sur petit écran */
+  }
+}
+
+/* Mobile (640px et moins) */
+@media (max-width: 640px) {
+  .parametres {
+    padding-top: var(--espace-3);
+  }
+
+  .parametres__titre {
+    font-size: 2rem;           /* 32px au lieu de 48px */
+  }
+
+  /* Libellé sur sa propre ligne, état et action en dessous */
+  .parametres .reglage {
+    flex-wrap: wrap;
+  }
+
+  .parametres .reglage__libelle {
+    flex-basis: 100%;
+  }
+
+  /* Boutons empilés, sur toute la largeur : plus faciles au doigt */
+  .parametres__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+/* =========================================================
+   MODE NUIT ET CONTRASTE ÉLEVÉ
+   (pages compte, publier et personnaliser)
+   ========================================================= */
+
+/* Nuit : le gris des textes secondaires devient clair, sur le fond sombre */
+html[data-mode="nuit"] {
+  --gris-texte: #c9c9c9;
+}
+
+/* Contraste élevé : les textes secondaires prennent la couleur du texte */
+html[data-contraste="eleve"] {
+  --gris-texte: var(--texte);
+}
+
+/* Les cartes, champs et messages restent clairs dans tous les modes
+   (comme du papier) : à l'intérieur, on remet un texte foncé.
+   :where() met la priorité de ce sélecteur à zéro : les couleurs déjà
+   prévues (texte rouge des erreurs…) restent prioritaires */
+:where(
+  .compte .alerte,
+  .compte .carte,
+  .compte .profil__parametres,
+  .publier .alerte,
+  .publier .depot,
+  .publier .analyse-nbt,
+  .publier input,
+  .publier textarea,
+  .publier select,
+  .parametres .alerte,
+  .parametres .groupe-reglages
+) {
+  --texte: var(--noir-obsidienne);
+  --gris-texte: #383838;
+  color: var(--texte);
+}
+/* =========================================================
+   EN-TÊTE ET PIED DE PAGE SUR LES PAGES COMPTE, PUBLIER, PERSONNALISER
+   (le style principal est dans la PARTIE 4)
+   ========================================================= */
+
+/* La PARTIE 1 met les titres h1/h2/h3 en police pixel : les titres du pied
+   de page et des notifications restent en Poppins, comme sur la maquette */
+.site-pied__titre,
+.site-notifications__titre,
+.site-notification__titre {
+  font-family: var(--police-texte);
+}
+
+/* L'en-tête s'aligne sur les marges du contenu de ces pages (maquette) */
+body:has(> main.compte, > main.publier, > main.parametres) .site-entete {
+  width: calc(100% - 2 * var(--marge-page));
+  max-width: calc(1440px - 2 * var(--marge-page));
 }
