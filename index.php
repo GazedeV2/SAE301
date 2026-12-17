@@ -35,8 +35,9 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
         <link rel="stylesheet" href="<?= e(urlVersionnee('css/style.css')) ?>">
     </head>
     <body class="page-accueil">
-        <!-- Cascade d'eau décorative le long du bord gauche (animation coupée par « Réduire les animations ») -->
-        <div class="accueil-cascade" aria-hidden="true"></div>
+        <!-- Cascade d'eau décorative le long du bord gauche (animation coupée par « Réduire les animations »).
+             Des objets Minecraft y tombent (js/accueilCascade.js), sauf en mode économie de données -->
+        <div class="accueil-cascade" aria-hidden="true" data-objets="<?= $preferences['economieDonnees'] ? 'non' : 'oui' ?>"></div>
         <?php afficherEnTete($pdo, $idUtilisateur); ?>
 
 <main class="accueil-contenu" id="contenu">
@@ -97,5 +98,6 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
         <?php afficherPiedDePage(); ?>
 
         <script src="<?= e(urlVersionnee('js/accueil.js')) ?>"></script>
+        <script src="<?= e(urlVersionnee('js/accueilCascade.js')) ?>" defer></script>
     </body>
 </html>
