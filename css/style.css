@@ -136,9 +136,10 @@ html[data-animations="reduites"] *::after {
 
 body {
   margin: 0;
-  /* Fond terracotta claire : couleur de secours + texture répétée (blocs de 64 px, comme presets.html).
+  /* Fond terracotta claire : couleur de secours + un seul bloc de 16 × 16 pixels (898 octets),
+     affiché en 64 × 64 px et répété, comme presets.html.
      L'accueil (sable) et la page 3D (ciel) ont leur propre fond, plus bas. */
-  background: var(--fond) url("../images/terractotaclaire.webp") center top / 832px 512px repeat;
+  background: var(--fond) url("../images/terractotaclaire.webp") center top / 64px 64px repeat;
   image-rendering: pixelated;     /* pixels nets, style Minecraft */
   color: var(--texte);
   font-family: var(--police-texte);
@@ -653,6 +654,22 @@ html[data-animations="reduites"] *::after {
   text-decoration: none;
 }
 
+/* « Comment publier mon tutoriel ? » est un bouton (il relance le guide) : même aspect qu'un lien */
+.publier button.lien-aide {
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.publier button.lien-aide:hover {
+  text-decoration: none;
+}
+
 /* ----- Messages (tuto masqué, erreurs d'envoi) ----- */
 .publier .alerte {
   margin: 0 0 var(--espace-3);
@@ -700,10 +717,6 @@ html[data-animations="reduites"] *::after {
 }
 
 /* Le lien d'aide ne s'étire pas sur toute la largeur */
-.publier__nbt .lien-aide {
-  align-self: flex-start;
-}
-
 /* Colonne de droite : un champ sous l'autre, 24px d'écart */
 .publier__champs {
   display: flex;
@@ -1072,6 +1085,8 @@ html[data-animations="reduites"] *::after {
   --gris-texte: #383838;
   position: fixed;
   width: min(400px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);   /* carte trop haute (petit écran) : elle défile */
+  overflow-y: auto;
   padding: 20px;
   border: 2px solid var(--vert-herbe);
   border-radius: var(--arrondi-carte);
@@ -1103,6 +1118,28 @@ html[data-animations="reduites"] *::after {
   margin: 0 0 var(--espace-2);
   color: var(--gris-texte);
   font-size: 0.9375rem;
+}
+
+/* Marche à suivre d'une étape (ex. récupérer le fichier .nbt) */
+.tuto-guide__liste {
+  margin: calc(-1 * var(--espace-1)) 0 var(--espace-2);
+  padding-left: 22px;
+  color: var(--gris-texte);
+  font-size: 0.9375rem;
+}
+
+.tuto-guide__liste li + li {
+  margin-top: 6px;
+}
+
+/* Commandes et dossiers : police à chasse fixe sur fond parchemin */
+.tuto-guide__liste code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--parchemin);
+  color: var(--noir-obsidienne);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;   /* le long chemin passe à la ligne */
 }
 
 /* Points de progression à gauche, boutons à droite */
@@ -1358,8 +1395,9 @@ html[data-police="dyslexie"] .page-tuto3d {
   color: var(--surface-entete);
 }
 
-/* Badge « Espace admin » de l'en-tête */
-.site-badge-admin {
+/* Badge « Espace admin » de l'en-tête
+   « a. » : plus précis que « .page-accueil a { color: inherit } », pour garder le texte blanc */
+a.site-badge-admin {
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
   background: #b02a2a;
@@ -1369,8 +1407,9 @@ html[data-police="dyslexie"] .page-tuto3d {
   text-decoration: none;
 }
 
-.site-badge-admin:hover {
+a.site-badge-admin:hover {
   background: #8a1e1e;
+  color: #ffffff;
 }
 
 
@@ -1842,7 +1881,7 @@ html[data-police="dyslexie"] .page-tuto3d {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
+  gap: 3.125rem; /* 50 px : même écart que entre le texte et la table de craft */
 }
 
 .accueil-marque {
@@ -1899,18 +1938,19 @@ html[data-police="dyslexie"] .page-tuto3d {
 /* Encadré sombre comme une infobulle du jeu */
 .accueil-encadre {
   position: relative;
-  max-width: 560px;
+  max-width: 680px;
 }
 
 .accueil-description {
   margin: 0;
-  padding: 1rem 1.5rem;
+  padding: 1.25rem 2rem;
   background: var(--encadre-fond);
   color: var(--encadre-texte);
   border: 4px solid var(--encadre-bord);
   border-radius: 4px;
   box-shadow: var(--ombre);
-  font-size: 0.85rem;
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  line-height: 1.55;
   font-weight: 600;
   text-align: center;
 }
@@ -1941,7 +1981,7 @@ html[data-police="dyslexie"] .page-tuto3d {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
   align-items: stretch; /* Cartes de même hauteur */
   gap: 2.5rem;
-  margin-top: 6.5rem; /* Laisse de la place au bloc de la carte surélevée */
+  margin-top: 8rem; /* Laisse de la place au bloc de la carte surélevée */
 }
 
 /* Carte du milieu : plus grande et surélevée (mêmes couleurs que les autres).
@@ -2561,13 +2601,34 @@ span.tuto3d-materiaux__icone {
   inset: 0;
 }
 
-/* En plein écran, la visionneuse garde le ciel en fond */
-.tuto3d-visionneuse:fullscreen {
+/* En plein écran, toute la scène (panneaux + vue 3D) passe en plein écran, avec le ciel en fond.
+   Les panneaux restent posés au-dessus de la 3D, même sur petit écran. */
+.tuto3d-scene:fullscreen {
+  height: 100%;
   background: linear-gradient(#bfe3f7 0, #bfe3f7 58%, #d6eefb 58%);
 }
 
-html[data-mode="nuit"] .tuto3d-visionneuse:fullscreen {
+html[data-mode="nuit"] .tuto3d-scene:fullscreen {
   background: linear-gradient(#0f1d2e 0, #0f1d2e 58%, #172a3f 58%);
+}
+
+.tuto3d-scene:fullscreen .tuto3d-panneau {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: min(18.5rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: 0;
+}
+
+.tuto3d-scene:fullscreen .tuto3d-panneau--large {
+  width: min(26rem, calc(100% - 2rem));
+}
+
+.tuto3d-scene:fullscreen .tuto3d-visionneuse {
+  position: absolute;
+  inset: 0;
+  height: auto;
 }
 
 .tuto3d-visionneuse__canvas {
@@ -2751,6 +2812,20 @@ html[data-mode="nuit"] .tuto3d-visionneuse:fullscreen {
   font-family: var(--police-pixel);
   font-size: 0.8rem;
   font-weight: 600;
+}
+
+/* No clip : vert quand il est activé */
+.tuto3d-outil--noclip {
+  font-family: var(--police-pixel);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tuto3d-outil--noclip[aria-pressed="true"],
+.tuto3d-outil--noclip[aria-pressed="true"]:hover:not(:disabled) {
+  border-color: #2f6b1a;
+  background: #3f8a24;
+  color: #ffffff;
 }
 
 .tuto3d-outil--recentrer {
@@ -2942,11 +3017,7 @@ html[data-mode="nuit"] .tuto3d-visionneuse:fullscreen {
   transform: translateX(-50%);
 }
 
-/* Pendant la vue Minecraft, on ne garde que le HUD */
-.tuto3d-visionneuse--minecraft {
-  z-index: 4; /* passe devant les panneaux */
-}
-
+/* Pendant la vue Minecraft, on cache les outils mais les panneaux (matériaux…) restent devant la 3D */
 .tuto3d-visionneuse--minecraft .tuto3d-visionneuse__canvas {
   cursor: none;
 }
@@ -3047,6 +3118,144 @@ html[data-mode="nuit"] .tuto3d-visionneuse:fullscreen {
     display: none;
   }
 }
+/* ----- Fenêtre « Signaler » (<dialog>) ----- */
+/* Bouton « Signalé » : déjà envoyé, on ne peut plus cliquer */
+.tuto3d-action--signaler:disabled {
+  border-style: dashed;
+  background: var(--surface);
+  color: var(--tuto3d-rouge);
+  cursor: not-allowed;
+}
+
+.tuto3d-signaler {
+  width: min(520px, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 2px solid var(--tuto3d-bord);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--texte);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Voile sombre derrière la fenêtre */
+.tuto3d-signaler::backdrop {
+  background: rgba(27, 27, 31, 0.6);
+}
+
+.tuto3d-signaler__contenu {
+  padding: 1.75rem;
+}
+
+.tuto3d-signaler__titre {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+}
+
+.tuto3d-signaler__intro {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+}
+
+.tuto3d-signaler__motifs {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.tuto3d-signaler__motifs legend,
+.tuto3d-signaler__libelle {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+/* Chaque motif : une ligne cliquable de 44px minimum */
+.tuto3d-signaler__motif {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.tuto3d-signaler__motif input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--tuto3d-rouge);
+}
+
+.tuto3d-signaler__libelle {
+  display: block;
+}
+
+.tuto3d-signaler__libelle span {
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+.tuto3d-signaler__precision {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  padding: 0.75rem;
+  border: 1.5px solid var(--gris-pierre);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1b1b1f;
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.tuto3d-signaler__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Boutons de la charte : 48px, coins 8px */
+.tuto3d-signaler__bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border: 2px solid var(--tuto3d-bord);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tuto3d-signaler__bouton--envoyer {
+  border-color: var(--tuto3d-rouge);
+  background: var(--tuto3d-rouge);
+  color: #ffffff;
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.tuto3d-signaler__bouton:hover {
+  filter: brightness(0.92);
+}
+
+@media (max-width: 520px) {
+  .tuto3d-signaler__contenu { padding: 1.25rem; }
+  .tuto3d-signaler__bouton { flex: 1 1 100%; }
+}
+
+/* Contraste forcé de Windows : la fenêtre garde un cadre visible */
+@media (forced-colors: active) {
+  .tuto3d-signaler { border-color: CanvasText; }
+}
+
 /* =========================================================
    PAGE « PERSONNALISER MON EXPÉRIENCE » (parametres.php)
 
@@ -3402,48 +3611,49 @@ body:has(> main.compte, > main.publier, > main.parametres) .site-entete {
 /* ===== Zone principale ===== */
 .page-connexion .rejoindre {
   flex: 1;
-  min-height: 460px;
-  padding: 34px 20px 40px;
+  padding: var(--espace-6) var(--espace-3) 64px;
   position: relative;
 }
 
 .page-connexion .rejoindre__titre {
-  margin: 0 0 18px;
+  margin: 0 0 var(--espace-4);
   text-align: center;
-  font-size: 22px;
+  font-size: 3rem;           /* 48px : H1 de la charte */
 }
 
+/* Deux cartes côte à côte, plus larges qu'avant */
 .page-connexion .rejoindre__colonnes {
-  width: min(585px, 100%);
+  width: min(1000px, 100%);
   margin: auto;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 38px;
+  align-items: start;
+  gap: 40px;
 }
 
-/* ===== Cartes ===== */
+/* ===== Cartes (charte : bordure marron 2px, coins 12px) ===== */
 .page-connexion .carte-formulaire {
-  min-height: 250px;
-  padding: 18px 20px 16px;
-  border: 1.5px solid #8f8f73;
-  border-radius: 7px;
-  background: rgba(255, 255, 250, .96);
-  box-shadow: 0 2px 5px #0002;
+  padding: 32px;
+  border: 2px solid var(--marron-terre);
+  border-radius: 12px;
+  background: var(--blanc);
+  box-shadow: 0 2px 6px #0002;
+  color: var(--noir-obsidienne);   /* reste lisible en mode nuit */
 }
 
 .page-connexion .carte-formulaire__titre {
-  margin: 0 0 17px;
-  font-size: 20px;
+  margin: 0 0 24px;
+  font-size: 2rem;           /* 32px */
   font-weight: 400;
 }
 
 /* ===== Champs des formulaires ===== */
-.page-connexion .champ { margin-bottom: 10px; }
+.page-connexion .champ { margin-bottom: 20px; }
 
 .page-connexion .champ label {
   display: block;
-  margin-bottom: 5px;
-  font-size: 11px;
+  margin-bottom: 8px;
+  font-size: 1rem;           /* 16px */
   font-weight: 700;
 }
 
@@ -3451,107 +3661,125 @@ body:has(> main.compte, > main.publier, > main.parametres) .site-entete {
 .page-connexion .champ input[type="password"],
 .page-connexion .champ input[type="text"] {
   width: 100%;
-  height: 29px;
-  padding: 5px 10px;
-  border: 1px solid #aaa;
-  border-radius: 5px;
-  background: #fff;
-  font-size: 12px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--gris-pierre);
+  border-radius: 8px;
+  background: var(--blanc);
+  color: var(--noir-obsidienne);
+  font-family: var(--police-texte);
+  font-size: 1rem;
 }
 
-.page-connexion .champ input:focus {
-  border-color: #55a630;
-  outline: 2px solid #a8d4ff;
+/* Focus du site : 3px bleu diamant */
+.page-connexion .champ input:focus-visible {
+  border-color: var(--vert-foret);
+  outline: 3px solid var(--bleu-diamant);
+  outline-offset: 2px;
 }
 
 .page-connexion .champ input[aria-invalid="true"] {
-  border-color: #d32f2f;
+  border-color: var(--rouge);
   background: #fff7f7;
 }
 
 .page-connexion .champ__lien {
   display: block;
-  margin-top: 5px;
-  color: #3e8e24;
-  font-size: 10px;
+  margin-top: 8px;
+  color: var(--vert-foret);
+  font-size: 0.875rem;       /* 14px */
   text-align: right;
-  text-decoration: none;
 }
 
 .page-connexion .champ__aide,
 .page-connexion .champ__erreur {
-  margin: 4px 0 0;
-  font-size: 9.5px;
+  margin: 6px 0 0;
+  font-size: 0.875rem;
 }
 
-.page-connexion .champ__aide { color: #b32626; }
-.page-connexion .champ__aide--valide { color: #3d8f24; }
-.page-connexion .champ__erreur { color: #c62828; font-weight: 700; }
+.page-connexion .champ__aide { color: #a32020; }
+.page-connexion .champ__aide--valide { color: var(--vert-foret); }
+.page-connexion .champ__erreur { color: var(--rouge); font-weight: 700; }
 
 /* ===== Checkbox, boutons et messages ===== */
 .page-connexion .champ--case {
   display: grid;
-  grid-template-columns: 16px 1fr;
-  gap: 5px;
-  margin: 11px 0 10px;
+  grid-template-columns: 22px 1fr;
+  align-items: start;
+  gap: 10px;
+  margin: 20px 0;
 }
 
 .page-connexion .champ--case input {
-  width: 14px;
-  height: 14px;
-  margin: 0;
-  accent-color: #55a630;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--vert-foret);
 }
 
 .page-connexion .champ--case label {
   margin: 0;
-  font-size: 9.5px;
+  font-size: 0.875rem;
   font-weight: 400;
 }
 
 .page-connexion .champ--case a,
-.page-connexion .carte-formulaire__bas a { color: #377fc8; }
+.page-connexion .carte-formulaire__bas a { color: #1f5f9e; }
 
+/* Boutons de la charte : 48px, coins 8px, texte 19px en gras */
 .page-connexion .btn {
-  width: 68%;
-  min-height: 34px;
-  margin: 14px auto 0;
+  width: 100%;
+  min-height: 48px;
+  margin: 24px 0 0;
   display: block;
-  border: 1px solid #55a630;
-  border-radius: 5px;
-  color: #fff;
-  background: #55a630;
+  border: 2px solid var(--vert-herbe);
+  border-radius: 8px;
+  color: var(--blanc);
+  background: var(--vert-herbe);
+  font-family: var(--police-texte);
+  font-size: 1.1875rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
-.page-connexion .btn--secondaire {
-  width: 100%;
-  color: #171717;
-  background: #fff;
+.page-connexion .btn:hover {
+  border-color: var(--vert-foret);
+  background: var(--vert-foret);
 }
 
-.page-connexion .btn:hover { filter: brightness(.94); }
+.page-connexion .btn--secondaire {
+  color: var(--vert-foret);
+  background: var(--blanc);
+  border-color: var(--vert-foret);
+}
+
+.page-connexion .btn--secondaire:hover { color: var(--blanc); }
 
 .page-connexion .carte-formulaire__bas {
-  margin: 18px 0 0;
-  font-size: 9.5px;
+  margin: 24px 0 0;
+  font-size: 0.875rem;
   text-align: center;
 }
 
 .page-connexion .alerte {
-  margin: 0 0 10px;
-  padding: 7px 8px;
-  border-radius: 4px;
-  font-size: 10px;
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.875rem;
 }
 
-.page-connexion .alerte--erreur { border: 1px solid #C62828; color: #8a1c1c; background: #fff0f0; }
-.page-connexion .alerte--info { border: 1px solid #91b7dc; color: #245d8a; background: #edf6ff; }
+.page-connexion .alerte--erreur { border: 2px solid var(--rouge); color: #8a1c1c; background: #fff0f0; }
+.page-connexion .alerte--info { border: 2px solid #91b7dc; color: #245d8a; background: #edf6ff; }
 
-/* ===== Mobile ===== */
+/* ===== Tablette et mobile : une carte sous l'autre ===== */
+@media (max-width: 860px) {
+  .page-connexion .rejoindre__colonnes { grid-template-columns: 1fr; max-width: 520px; gap: 24px; }
+}
+
 @media (max-width: 520px) {
-  .page-connexion main.rejoindre { padding: 24px 14px 30px; }
-  .page-connexion .rejoindre__colonnes { grid-template-columns: 1fr; max-width: 360px; gap: 18px; }
+  .page-connexion main.rejoindre { padding: 24px 14px 32px; }
+  .page-connexion .rejoindre__titre { font-size: 2rem; }
+  .page-connexion .carte-formulaire { padding: 24px 18px; }
 }
 
 /* =========================================================
@@ -3837,5 +4065,1767 @@ body:has(> main.compte, > main.publier, > main.parametres) .site-entete {
 
   .tutos .grille {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   PARTIE : PAGES DE TEXTE DU PIED DE PAGE
+   (reglement.php, mentions-legales.php, cgu.php, confidentialite.php, a-propos.php, contact.php)
+   Wireframe : texte à gauche avec titre + logo, grand build à droite.
+   Fond terracotta du body (règle commune). Toutes les règles sont limitées à .page-texte.
+   ========================================================= */
+.page-texte {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-texte .texte {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--espace-6);
+  align-items: start;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--espace-6) var(--marge-page);
+  box-sizing: border-box;
+}
+
+/* ----- Colonne de texte ----- */
+.page-texte .texte__contenu {
+  max-width: 68ch;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.page-texte .texte__entete {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  margin-bottom: var(--espace-1);
+}
+
+.page-texte .texte__titre {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.page-texte .texte__logo {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+}
+
+.page-texte .texte__mise-a-jour {
+  margin: 0 0 var(--espace-3);
+  color: var(--texte-doux);
+  font-size: 0.85rem;
+}
+
+.page-texte .texte__intro {
+  font-size: 1.05rem;
+}
+
+.page-texte .texte__contenu h2 {
+  margin: var(--espace-4) 0 var(--espace-1);
+  font-family: var(--police-texte);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.page-texte .texte__contenu p,
+.page-texte .texte__contenu ul {
+  margin: 0 0 var(--espace-2);
+}
+
+.page-texte .texte__contenu ul {
+  padding-left: 1.25rem;
+}
+
+.page-texte .texte__contenu li + li {
+  margin-top: 0.3rem;
+}
+
+.page-texte .texte__contenu a {
+  color: var(--vert-foret);
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
+
+html[data-mode="nuit"] .page-texte .texte__contenu a {
+  color: #8fd16a;
+}
+
+.page-texte .texte__contenu code {
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.08);
+  font-size: 0.9em;
+}
+
+/* Informations que seule l'équipe peut remplir */
+.page-texte .a-completer {
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--or);
+  color: #1b1b1f;
+  font-style: italic;
+}
+
+/* ----- Grand build (décoratif), fixe en haut à droite : il défile avec la page ----- */
+.page-texte .texte__build {
+  align-self: start;
+  display: flex;
+  justify-content: center;
+}
+
+.page-texte .texte__build img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.18));
+}
+
+/* ----- Tablettes et mobiles : le build passe sous le texte, plus petit ----- */
+@media (max-width: 900px) {
+  .page-texte .texte {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-texte .texte__build {
+    position: static;
+  }
+
+  .page-texte .texte__build img {
+    max-width: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-texte .texte__logo {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+
+/* =========================================================
+   PAGES ADMIN (dossier admin/)
+   Tableau de bord, signalements, presets, utilisateurs, catégories
+
+   Toutes les règles commencent par .admin (la classe du <body>
+   de ces pages) : elles ne touchent jamais le reste du site.
+   ========================================================= */
+
+/* ----- En-tête : plus large que sur les autres pages (maquette) ----- */
+.admin .site-entete {
+  width: calc(100% - 2 * var(--espace-6));
+  max-width: none;
+}
+
+/* Badge « Espace admin » : en or sur ces pages, comme sur la maquette */
+.admin .site-badge-admin {
+  background: var(--or);
+  color: var(--noir-obsidienne);
+  font-family: var(--police-texte);
+  font-weight: 700;
+}
+
+.admin .site-badge-admin:hover {
+  background: #d99c1a;
+}
+
+/* ----- Mise en page : menu à gauche, contenu à droite ----- */
+.admin__disposition {
+  display: grid;
+  grid-template-columns: 232px 1fr;
+  gap: 40px;
+  align-items: start;
+  padding: var(--espace-2) var(--espace-6) var(--espace-6) var(--espace-2);
+}
+
+.admin__contenu {
+  min-width: 0;            /* évite que les grands tableaux élargissent la page */
+}
+
+/* ----- Menu latéral (fonctions/afficherMenuAdmin.php) ----- */
+.admin .menu-admin {
+  position: sticky;        /* le menu reste visible quand on descend */
+  top: var(--espace-2);
+  min-height: calc(100vh - 2 * var(--espace-2));
+  padding: 18px 12px;
+  border-radius: var(--arrondi-carte);
+  background: var(--noir-obsidienne);
+}
+
+.admin .menu-admin__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin .menu-admin__lien {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  margin-bottom: var(--espace-1);
+  padding: 0 12px;
+  border-radius: var(--arrondi-bouton);
+  color: var(--blanc);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.admin .menu-admin__lien:hover {
+  background: #2e2e34;
+}
+
+/* Page en cours : fond vert et texte en gras (pas seulement la couleur).
+   Vert forêt plutôt que vert herbe : texte blanc bien lisible (6,6:1) */
+.admin .menu-admin__lien--actif,
+.admin .menu-admin__lien--actif:hover {
+  background: var(--vert-foret);
+  font-weight: 700;
+}
+
+/* Icône devant chaque lien (images du dossier images/) */
+.admin .menu-admin__lien::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  background: center / contain no-repeat;
+  image-rendering: pixelated;
+}
+
+.admin .menu-admin__lien--tableau::before      { background-image: url("../images/icones/cube.svg"); }
+.admin .menu-admin__lien--signalements::before { background-image: url("../images/icone_signalement.webp"); }
+.admin .menu-admin__lien--presets::before      { background-image: url("../images/icone_favoris_jaune.webp"); }
+.admin .menu-admin__lien--utilisateurs::before { background-image: url("../images/icone_utilisateur.webp"); }
+.admin .menu-admin__lien--categories::before   { background-image: url("../images/icone_filtre.webp"); }
+
+/* Ces deux icônes ont des bords adoucis : on garde un lissage normal */
+.admin .menu-admin__lien--utilisateurs::before,
+.admin .menu-admin__lien--categories::before {
+  image-rendering: auto;
+}
+
+/* Pastille rouge : nombre de signalements à traiter */
+.admin .menu-admin__pastille {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--rouge);
+  color: var(--blanc);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Lien « Retour au site » en bleu diamant, avec une flèche */
+.admin .menu-admin__retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: var(--espace-4) 12px 0;
+  color: var(--bleu-diamant);
+  font-weight: 700;
+}
+
+.admin .menu-admin__retour::before {
+  content: "←";
+  color: var(--blanc);
+  text-decoration: none;
+}
+
+/* ----- Titres de page ----- */
+.admin .admin__titre {
+  margin: var(--espace-1) 0 var(--espace-1);
+  font-size: 3rem;         /* 48px */
+  line-height: 1.1;
+}
+
+.admin .admin__sous-titre {
+  margin: 0 0 var(--espace-3);
+  color: var(--gris-texte);
+  font-size: 0.95rem;
+}
+
+/* Titre + bouton sur la même ligne (page presets) */
+.admin .admin__entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--espace-2);
+}
+
+/* ----- Blocs blancs (cartes de la maquette) ----- */
+.admin .bloc-admin {
+  padding: var(--espace-3);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+  background: var(--blanc);
+}
+
+.admin .bloc-admin__titre {
+  margin: 0 0 var(--espace-3);
+  font-family: var(--police-texte);
+  font-size: 1.125rem;     /* 18px */
+  font-weight: 700;
+}
+
+/* Message quand une liste est vide */
+.admin .bloc-admin__vide {
+  margin: var(--espace-2) 0;
+  color: var(--gris-texte);
+}
+
+/* ----- Tableaux (signalements, presets, utilisateurs) ----- */
+/* Le cadre défile à l'horizontale si l'écran est trop étroit */
+.admin .tableau-admin {
+  overflow-x: auto;
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+  background: var(--blanc);
+}
+
+.admin .tableau-admin table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin .tableau-admin th,
+.admin .tableau-admin td {
+  padding: var(--espace-2) 20px;
+  border-bottom: 1px solid var(--gris-clair);
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* En-tête du tableau : bandeau crème */
+.admin .tableau-admin thead th {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  background: #F8EED6;
+  font-size: 0.8125rem;    /* 13px */
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin .tableau-admin tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* Première colonne (nom, pseudo) en gras */
+.admin .tableau-admin tbody th,
+.admin .tableau-admin tbody td:first-child {
+  font-weight: 700;
+}
+
+.admin .tableau-admin a {
+  color: inherit;
+}
+
+/* ----- Pastilles d'état : le mot est toujours écrit (pas seulement la couleur) ----- */
+.admin .etat,
+.admin .badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin .etat--visible   { background: var(--vert-emeraude); color: var(--noir-obsidienne); }  /* noir : contraste suffisant */
+.admin .etat--masque    { background: var(--rouge);         color: var(--blanc); }
+.admin .etat--brouillon { background: var(--or);            color: var(--noir-obsidienne); }
+
+.admin .badge--membre     { background: var(--gris-clair);    color: var(--noir-obsidienne); }
+.admin .badge--admin      { background: var(--vert-foret);    color: var(--blanc); }
+.admin .badge--preset     { background: var(--bleu-diamant);  color: var(--noir-obsidienne); }
+.admin .badge--communaute { background: var(--marron-terre);  color: var(--blanc); }
+
+/* ----- Petits boutons d'action dans les tableaux ----- */
+/* Chaque bouton est dans son propre <form class="decision"> : on les aligne */
+.admin .decision {
+  display: inline-block;
+  margin: 0;
+}
+
+.admin .btn-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin: 2px 2px 2px 0;
+  padding: 4px 10px;
+  border: 1.5px solid var(--gris-pierre);
+  border-radius: 6px;
+  background: var(--blanc);
+  color: var(--noir-obsidienne);
+  font-family: var(--police-texte);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin .btn-action--neutre {
+  border-color: var(--vert-foret);
+  color: var(--vert-foret);
+}
+
+.admin .btn-action--danger {
+  border-color: var(--rouge);
+  color: var(--rouge);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.admin .btn-action--neutre:hover { background: var(--vert-foret); color: var(--blanc); }
+.admin .btn-action--danger:hover { background: var(--rouge);      color: var(--blanc); }
+
+/* ----- Grands boutons ----- */
+.admin .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--espace-4);
+  border: 2px solid var(--vert-foret);
+  border-radius: var(--arrondi-bouton);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Bouton vert plein (charte : 19px en gras) */
+.admin .btn--principal {
+  border-color: var(--vert-herbe);
+  background: var(--vert-herbe);
+  color: var(--blanc);
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.admin .btn--principal:hover {
+  border-color: var(--vert-foret);
+  background: var(--vert-foret);
+}
+
+/* Bouton à contour vert */
+.admin .btn--secondaire {
+  background: var(--blanc);
+  color: var(--vert-foret);
+  font-weight: 600;
+}
+
+.admin .btn--secondaire:hover,
+.admin .btn--actif {
+  background: var(--vert-foret);
+  color: var(--blanc);
+}
+
+/* ----- Champs de recherche, listes et textes ----- */
+.admin input[type="search"],
+.admin input[type="text"],
+.admin select,
+.admin textarea {
+  min-height: 48px;
+  padding: 10px var(--espace-2);
+  border: 1.5px solid var(--gris-pierre);
+  border-radius: var(--arrondi-bouton);
+  background: var(--blanc);
+  color: var(--noir-obsidienne);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+}
+
+/* Loupe devant les champs de recherche */
+.admin input[type="search"] {
+  padding-left: 48px;
+  background: var(--blanc) url("../images/icone_loupe.webp") 14px center / 22px no-repeat;
+}
+
+/* Champ refusé : bordure rouge + message écrit (champ__erreur) */
+.admin [aria-invalid="true"] {
+  border-color: var(--rouge);
+}
+
+.admin .champ__erreur {
+  margin: 4px 0 0;
+  color: var(--rouge);
+  font-size: 0.875rem;
+}
+
+/* ----- Messages après une action ----- */
+.admin .alerte {
+  margin: 0 0 var(--espace-3);
+  padding: 12px var(--espace-2);
+  border: 2px solid var(--vert-emeraude);
+  border-radius: var(--arrondi-bouton);
+  background: var(--blanc);
+}
+
+.admin .alerte--erreur {
+  border-color: var(--rouge);
+  color: #8a1c1c;
+}
+
+/* ----- Textes d'aide sous les tableaux ----- */
+.admin .admin__aide {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: var(--espace-3) 0 var(--espace-2);
+  color: var(--gris-texte);
+  font-size: 0.875rem;
+}
+
+/* Pastille « ? » bleue (dessinée en CSS, pas d'image à charger) */
+.admin .admin__aide::before {
+  content: "?";
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2f6fd6;
+  color: var(--blanc);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Variante « attention » : triangle jaune */
+.admin .admin__aide--attention::before {
+  content: "";
+  border-radius: 0;
+  background: url("../images/icone_attention.webp") center / contain no-repeat;
+}
+
+/* Lien souligné en vert foncé (« Voir l'historique des décisions ») */
+.admin .lien-aide {
+  color: var(--vert-foret);
+  font-weight: 700;
+}
+
+/* ----- Pagination (page utilisateurs) ----- */
+.admin .pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espace-3);
+  margin-top: var(--espace-3);
+}
+
+.admin .pagination a {
+  color: var(--vert-foret);
+  font-weight: 700;
+}
+
+/* =========================================================
+   ADMIN : PRESETS OFFICIELS (admin/presets.php)
+   ========================================================= */
+
+/* Bouton « + Ajouter un preset » aligné avec le titre */
+.admin .admin__entete .btn--principal {
+  margin-top: var(--espace-1);
+}
+
+/* Recherche */
+.admin .recherche-admin {
+  max-width: 380px;
+  margin-bottom: var(--espace-3);
+}
+
+.admin .recherche-admin input {
+  width: 100%;
+}
+
+/* Miniature de la construction (fond bleu ciel si pas d'image) */
+.admin .presets__miniature {
+  display: inline-block;
+  width: 64px;
+  height: 60px;
+  border-radius: 4px;
+  background: var(--bleu-ciel);
+  object-fit: cover;
+  vertical-align: middle;
+}
+
+/* Vidéo : coche verte « Oui » ou croix rouge « Manquante » (le mot est écrit) */
+.admin .video {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.admin .video::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: center / contain no-repeat;
+  image-rendering: pixelated;
+}
+
+.admin .video--oui::before       { background-image: url("../images/icone_ok.webp"); }
+.admin .video--manquante::before { background-image: url("../images/icone_croix.webp"); }
+
+/* Boutons Modifier et Supprimer sur une seule ligne */
+.admin .presets__actions {
+  white-space: nowrap;
+}
+
+/* =========================================================
+   ADMIN : UTILISATEURS (admin/utilisateurs.php)
+   ========================================================= */
+
+/* Recherche, filtre par rôle et bouton « Suspendus » sur une ligne */
+.admin .filtres-admin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2);
+  margin-bottom: var(--espace-3);
+}
+
+.admin .filtres-admin input[type="search"] {
+  flex: 0 1 380px;
+}
+
+.admin .filtres-admin select {
+  min-width: 160px;
+  cursor: pointer;
+}
+
+/* « (toi) » à côté de son propre pseudo */
+.admin .utilisateurs__moi {
+  color: var(--gris-texte);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* =========================================================
+   ADMIN : CATÉGORIES (admin/categories.php)
+   ========================================================= */
+
+/* Deux blocs côte à côte */
+.admin .categories__grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espace-3);
+  align-items: start;
+}
+
+/* ----- Liste des catégories ----- */
+.admin .liste-categories {
+  margin: 0 0 var(--espace-3);
+  padding: 0;
+  list-style: none;
+}
+
+/* Une catégorie : bandeau crème avec le nom, le nombre de tutos et les icônes */
+.admin .categorie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  margin-bottom: 10px;
+  padding: 6px 8px 6px 20px;
+  border-radius: var(--arrondi-bouton);
+  background: #FBF3DD;
+}
+
+.admin .categorie__nom {
+  flex: 1;
+}
+
+.admin .categorie__usage {
+  color: var(--gris-texte);
+  font-size: 0.8125rem;
+}
+
+/* Boutons crayon et poubelle : icône seule (le texte est dans aria-label) */
+.admin .categorie__modifier,
+.admin .categorie__supprimer {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 6px;
+  background: center / 24px no-repeat;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+
+.admin .categorie__modifier  { background-image: url("../images/icone_crayon.webp"); }
+.admin .categorie__supprimer { background-image: url("../images/icone_poubelle.webp"); }
+
+.admin .categorie__modifier:hover,
+.admin .categorie__supprimer:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Formulaires de renommage et d'ajout.
+   Ils sont cachés avec l'attribut hidden : on ne met display
+   que quand ils sont ouverts, sinon ils ne se cacheraient plus */
+.admin .categorie__formulaire:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-1);
+  flex-basis: 100%;        /* dans une catégorie : passe sous le nom */
+  margin-top: var(--espace-1);
+}
+
+.admin .categorie__formulaire label:not(.sr-only),
+.admin .categorie__formulaire .champ__erreur {
+  flex-basis: 100%;
+}
+
+.admin .categorie__formulaire input[type="text"] {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* ----- Bloc « Blocs et textures » (texte d'information) ----- */
+.admin .liste-infos {
+  padding-left: 20px;
+}
+
+.admin .liste-infos li {
+  margin-bottom: var(--espace-1);
+}
+
+.admin .liste-infos code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--gris-clair);
+  font-size: 0.875rem;
+}
+
+/* =========================================================
+   ADMIN : TABLETTE, MOBILE ET MODES D'AFFICHAGE
+   Ces règles commencent par body.admin (un peu plus prioritaire
+   que .admin) : elles gagnent même si elles sont écrites avant
+   les règles du tableau de bord ou des signalements.
+   ========================================================= */
+
+/* ----- Écran moyen : 2 chiffres clés par ligne ----- */
+@media (max-width: 1200px) {
+  body.admin .chiffres {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ----- Tablette : le menu passe au-dessus du contenu ----- */
+@media (max-width: 1024px) {
+  body.admin .admin__disposition {
+    grid-template-columns: 1fr;
+    gap: var(--espace-3);
+    padding: var(--espace-2) var(--espace-3) var(--espace-4);
+  }
+
+  /* Le contenu ne s'élargit pas avec les tableaux : seul le tableau défile */
+  body.admin .admin__contenu {
+    min-width: 0;
+  }
+
+  body.admin .site-entete {
+    width: calc(100% - 2 * var(--espace-3));
+  }
+
+  /* Menu : une bande horizontale, les liens passent à la ligne si besoin */
+  body.admin .menu-admin {
+    position: static;
+    min-height: 0;
+    padding: 12px;
+  }
+
+  body.admin .menu-admin__liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-1);
+  }
+
+  body.admin .menu-admin__lien {
+    margin-bottom: 0;
+  }
+
+  body.admin .menu-admin__retour {
+    margin: 12px 12px 4px;
+  }
+
+  /* Blocs les uns sous les autres */
+  body.admin .tableau-de-bord__grille,
+  body.admin .categories__grille {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----- Mobile ----- */
+@media (max-width: 640px) {
+  body.admin .admin__disposition {
+    padding: var(--espace-2);
+  }
+
+  body.admin .site-entete {
+    width: calc(100% - 2 * var(--espace-2));
+  }
+
+  body.admin .admin__titre {
+    font-size: 2rem;       /* 32px */
+  }
+
+  body.admin .chiffres {
+    grid-template-columns: 1fr;
+  }
+
+  /* Le bouton « Ajouter un preset » passe sous le titre */
+  body.admin .admin__entete {
+    flex-direction: column;
+  }
+
+  /* Recherche et filtres sur toute la largeur */
+  body.admin .filtres-admin > *,
+  body.admin .recherche-admin {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  body.admin .classement__ligne {
+    gap: var(--espace-2);
+  }
+
+  body.admin .barres__ligne {
+    grid-template-columns: 80px 1fr 48px;
+  }
+
+  body.admin .histogramme {
+    gap: 6px;
+  }
+}
+
+/* ----- Mode nuit : les blocs restent blancs (comme du papier),
+   on remet donc un texte foncé à l'intérieur.
+   :where() met la priorité à zéro : les couleurs prévues restent ----- */
+:where(
+  .admin .bloc-admin,
+  .admin .tableau-admin,
+  .admin .chiffre,
+  .admin .alerte,
+  .admin .btn-action,
+  .admin input,
+  .admin select,
+  .admin textarea
+) {
+  --texte: var(--noir-obsidienne);
+  --gris-texte: #383838;
+  color: var(--texte);
+}
+
+/* ----- Mode contraste forcé de Windows : les fonds disparaissent ----- */
+@media (forced-colors: active) {
+  /* Pastilles et page en cours du menu : une bordure les garde visibles */
+  body.admin .etat,
+  body.admin .badge,
+  body.admin .menu-admin__pastille,
+  body.admin .menu-admin__lien--actif {
+    border: 2px solid;
+  }
+
+  /* Barres des graphiques : couleur du texte, pour ne pas disparaître */
+  body.admin .histogramme__barre,
+  body.admin .barres__barre {
+    background: CanvasText;
+  }
+}
+
+/* =========================================================
+   ADMIN : TABLEAU DE BORD (admin/index.php)
+   ========================================================= */
+
+/* ----- Les 4 chiffres clés ----- */
+.admin .chiffres {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espace-3);
+  margin-bottom: var(--espace-3);
+}
+
+.admin .chiffre {
+  padding: 20px;
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+  background: var(--blanc);
+}
+
+.admin .chiffre__titre {
+  margin: 0 0 var(--espace-1);
+  color: var(--gris-texte);
+  font-family: var(--police-texte);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.admin .chiffre__valeur {
+  margin: 0;
+  font-size: 2.5rem;       /* 40px */
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Vert forêt plutôt qu'émeraude : lisible en petit (13px) */
+.admin .chiffre__detail {
+  margin: 4px 0 0;
+  color: var(--vert-foret);
+  font-size: 0.8125rem;
+}
+
+/* Signalements en attente : bordure rouge plus épaisse + lien rouge */
+.admin .chiffre--alerte {
+  border: 3px solid var(--rouge);
+}
+
+.admin .chiffre--alerte .chiffre__detail a {
+  color: var(--rouge);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin .chiffre--alerte .chiffre__detail a:hover {
+  text-decoration: underline;
+}
+
+/* ----- Les 4 blocs : 2 colonnes ----- */
+.admin .tableau-de-bord__grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espace-3);
+}
+
+/* ----- Histogramme « Contributions par semaine » ----- */
+/* La hauteur de chaque barre vient du PHP : style="--hauteur: 75%" */
+.admin .histogramme {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin .histogramme__colonne {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  height: 220px;
+}
+
+.admin .histogramme__valeur {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.admin .histogramme__barre {
+  width: 100%;
+  max-width: 40px;
+  height: calc(var(--hauteur) * 0.75);   /* 75 % : laisse la place aux textes */
+  min-height: 2px;                       /* une semaine à 0 reste visible */
+  background: var(--vert-herbe);
+}
+
+/* Semaine en cours : vert plus foncé (et « en cours » est écrit pour les lecteurs d'écran) */
+.admin .histogramme__colonne--actuelle .histogramme__barre {
+  background: var(--vert-foret);
+}
+
+.admin .histogramme__label {
+  color: var(--gris-texte);
+  font-size: 0.75rem;
+}
+
+/* ----- Classements (lieux les plus visités, créations les plus aimées) ----- */
+.admin .classement {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin .classement__ligne {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--espace-3);
+  padding: 12px 0;
+}
+
+.admin .classement__titre {
+  color: var(--texte);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin .classement__titre:hover {
+  text-decoration: underline;
+}
+
+.admin .classement__valeur {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-weight: 700;
+}
+
+/* Petite icône devant chaque nombre */
+.admin .classement__valeur::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: center / contain no-repeat;
+  image-rendering: pixelated;
+}
+
+.admin .classement__valeur--vues {
+  min-width: 90px;
+}
+
+.admin .classement__valeur--vues::before    { background-image: url("../images/icone_vue.webp"); margin-right: auto; }
+.admin .classement__valeur--aimes::before   { background-image: url("../images/coeur.webp"); }
+.admin .classement__valeur--favoris::before { background-image: url("../images/icone_favoris_jaune.webp"); }
+
+.admin .classement__valeur--favoris {
+  color: var(--gris-texte);
+  font-weight: 400;
+}
+
+/* ----- Barres « Catégories les plus consultées » ----- */
+/* La largeur de chaque barre vient du PHP : style="--largeur: 60%" */
+.admin .barres {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin .barres__ligne {
+  display: grid;
+  grid-template-columns: 100px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.admin .barres__barre {
+  width: var(--largeur);
+  min-width: 2px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--bleu-diamant);
+}
+
+.admin .barres__valeur {
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+/* =========================================================
+   ADMIN : SIGNALEMENTS (admin/signalements.php)
+   D'après le travail de Lilou (ancien css/stylesignalement)
+   ========================================================= */
+
+/* Ligne cliquable : elle ouvre le contenu signalé (js/admin-signalements.js) */
+.admin .signalements tr[data-href] {
+  cursor: pointer;
+}
+
+.admin .signalements tr[data-href]:hover {
+  background: #FBF6E9;
+}
+
+/* Contenu masqué : trait rouge à gauche (la pastille « Masqué » le dit aussi en texte) */
+.admin .signalements .signalement--masque > td:first-child {
+  box-shadow: inset 4px 0 0 var(--rouge);
+}
+
+/* Les boutons d'une ligne restent côte à côte */
+.admin .signalements .signalement__actions {
+  min-width: 260px;
+  white-space: nowrap;
+}
+
+/* Nombre de signalements : bouton qui ressemble à un lien (ouvre le détail) */
+.admin .signalements .lien-bouton {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--vert-foret);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.admin .signalements .lien-bouton:hover {
+  color: var(--noir-obsidienne);
+}
+
+/* Lignes dépliées (détail et modification) : fond crème.
+   Pas de display ici : ces lignes sont cachées avec l'attribut hidden */
+.admin .signalements tr.signalement__details > td,
+.admin .signalements tr.signalement__modifier > td {
+  padding: var(--espace-2) 20px;
+  background: #F8EED6;
+  font-weight: 400;
+}
+
+.admin .signalements .signalement__details ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.admin .signalements .signalement__details li + li {
+  margin-top: 4px;
+}
+
+/* Formulaire de modification du titre et de la description */
+.admin .signalements .formulaire-admin {
+  display: grid;
+  gap: var(--espace-2);
+  max-width: 640px;
+}
+
+.admin .signalements .formulaire-admin .alerte {
+  margin: 0;
+}
+
+.admin .signalements .champ {
+  display: grid;
+  gap: 6px;
+}
+
+.admin .signalements .champ label {
+  font-weight: 700;
+}
+
+.admin .signalements .champ input,
+.admin .signalements .champ textarea {
+  width: 100%;
+}
+
+.admin .signalements .champ textarea {
+  resize: vertical;
+}
+
+.admin .signalements .reglage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-1);
+}
+
+/* Lien « Retour aux signalements » de l'historique */
+.admin .signalements .admin__sous-titre a {
+  color: var(--vert-foret);
+  font-weight: 700;
+}
+
+/* Tablette et mobile : le tableau garde sa largeur et défile à l'horizontale */
+@media (max-width: 1024px) {
+  body.admin .signalements .tableau-admin table {
+    min-width: 760px;
+  }
+}
+
+/* =========================================================
+   PARTIE : PAGE PARAMÈTRES DU COMPTE (parametres-compte.php)
+   Toutes les règles sont limitées à .page-parametres-compte.
+   ========================================================= */
+.page-parametres-compte {
+  --pc-police-texte: var(--police-texte);
+  --pc-police-pixel: var(--police-titre);
+
+  --pc-vert: #4a8a2a;
+  --pc-vert-survol: #3c7420;
+  --pc-vert-bord: #62a640;
+  --pc-vert-clair: #f2f7ee;
+  --pc-violet-avatar: #9b3b96;
+  --pc-danger: #c93d3d;
+  --pc-danger-survol: #a12929;
+  --pc-danger-clair: #fdf2f2;
+
+  --pc-texte: #1d1d1d;
+  --pc-texte-doux: #6e6e6e;
+  --pc-surface: #ffffff;
+  --pc-surface-entete: #ffffff;
+  --pc-lien-pied: #5ee0cf;
+  --pc-focus: #1a73e8;
+
+  --pc-rayon: 12px;
+  --pc-rayon-petit: 6px;
+  --pc-ombre: 0 4px 0 rgba(0, 0, 0, 0.12), 0 10px 24px rgba(60, 40, 0, 0.15);
+  --pc-largeur-max: 1420px;
+  --pc-marge-cote: clamp(1.25rem, 3.2vw, 3rem);
+
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* Police du site : suit le réglage « police dyslexie » des préférences */
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--pc-texte);
+
+  /* Fond : le terracotta commun à tout le site (règle body de la PARTIE 1) */
+}
+
+html[data-mode="nuit"] .page-parametres-compte {
+  --pc-texte: #f0f0f0;
+  --pc-texte-doux: #c9c9c9;
+  --pc-surface: #262626;
+  --pc-surface-entete: #1c1c1c;
+  --pc-vert-clair: #1f2b1a;
+  --pc-danger-clair: #331c1c;
+  --pc-ombre: 0 4px 0 rgba(0, 0, 0, 0.4), 0 10px 24px rgba(0, 0, 0, 0.45);
+  --pc-focus: #8ab4f8;
+}
+
+html[data-contraste="eleve"] .page-parametres-compte {
+  --pc-texte: #000000;
+  --pc-texte-doux: #000000;
+  --pc-surface: #ffffff;
+  --pc-vert: #1f5a0a;
+  --pc-vert-survol: #143f05;
+  --pc-vert-bord: #000000;
+  --pc-lien-pied: #7ff9ea;
+}
+
+html[data-contraste="eleve"][data-mode="nuit"] .page-parametres-compte {
+  --pc-texte: #ffffff;
+  --pc-texte-doux: #ffffff;
+  --pc-surface: #000000;
+  --pc-surface-entete: #000000;
+  --pc-vert-bord: #ffffff;
+}
+
+html[data-police="dyslexie"] .page-parametres-compte {
+  --pc-police-texte: "OpenDyslexic", "Lexend", Verdana, Tahoma, sans-serif;
+  --pc-police-pixel: var(--pc-police-texte);
+  line-height: 1.7;
+}
+
+.page-parametres-compte *,
+.page-parametres-compte *::before,
+.page-parametres-compte *::after {
+  box-sizing: border-box;
+}
+
+.page-parametres-compte button,
+.page-parametres-compte input,
+.page-parametres-compte select,
+.page-parametres-compte textarea {
+  font-family: inherit;
+}
+
+.page-parametres-compte img {
+  max-width: 100%;
+  height: auto;
+  image-rendering: auto;
+}
+
+.page-parametres-compte :focus-visible {
+  outline: 3px solid var(--pc-focus);
+  outline-offset: 3px;
+}
+
+.page-parametres-compte .pc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page-parametres-compte .pc-contenu {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: min(var(--pc-largeur-max), calc(100% - (var(--pc-marge-cote) * 2)));
+  margin: 0 auto;
+  padding-top: 3rem;
+  display: flex;
+}
+
+.page-parametres-compte .pc-grille {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 56%) minmax(260px, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: stretch;
+}
+
+.page-parametres-compte .pc-colonne {
+  padding-bottom: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.page-parametres-compte .pc-tete__ligne {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.page-parametres-compte .pc-titre {
+  margin: 0;
+  font-family: var(--pc-police-pixel);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--pc-texte);
+}
+
+.page-parametres-compte .profil__avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+}
+
+.page-parametres-compte .profil__avatar--initiale {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--pc-violet-avatar);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.page-parametres-compte .pc-alerte {
+  margin: 0;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.page-parametres-compte .pc-alerte--succes {
+  background: #e6f4dc;
+  border: 2px solid var(--pc-vert);
+  color: #265110;
+}
+
+.page-parametres-compte .pc-alerte--erreur {
+  background: var(--pc-danger-clair);
+  border: 2px solid var(--pc-danger);
+  color: var(--pc-danger-survol);
+}
+
+.page-parametres-compte .pc-groupe {
+  background: var(--pc-surface);
+  border: 2px solid var(--pc-vert);
+  border-radius: var(--pc-rayon);
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.page-parametres-compte .pc-groupe__titre {
+  margin: 0;
+  padding: 0.75rem 1.3rem;
+  background-color: var(--pc-vert);
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.page-parametres-compte .pc-groupe__corps {
+  padding: 0.55rem 0 0.7rem;
+}
+
+.page-parametres-compte .pc-ligne {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.68rem 1.3rem;
+}
+
+.page-parametres-compte .pc-ligne__libelle {
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--pc-texte);
+  flex-shrink: 0;
+}
+
+.page-parametres-compte .pc-ligne__valeur {
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--pc-texte-doux);
+  text-align: right;
+  word-break: break-word;
+}
+
+.page-parametres-compte .pc-ligne__modifier {
+  padding: 0.1rem 0;
+  border: none;
+  background: transparent;
+  color: var(--pc-vert);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.page-parametres-compte .pc-ligne__modifier:hover {
+  color: var(--pc-vert-survol);
+}
+
+.page-parametres-compte .pc-formulaire {
+  padding: 1rem 1.3rem;
+  background-color: var(--pc-vert-clair);
+  border-top: 1px solid rgba(98, 166, 64, 0.25);
+  border-bottom: 1px solid rgba(98, 166, 64, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.page-parametres-compte .pc-formulaire[hidden] {
+  display: none;
+}
+
+.page-parametres-compte .pc-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.page-parametres-compte .pc-champ label,
+.page-parametres-compte .pc-champ legend {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--pc-texte);
+}
+
+.page-parametres-compte .pc-champ input[type="text"],
+.page-parametres-compte .pc-champ input[type="email"],
+.page-parametres-compte .pc-champ input[type="password"],
+.page-parametres-compte .pc-champ select {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1.5px solid #c4ccb9;
+  border-radius: var(--pc-rayon-petit);
+  background: var(--pc-surface);
+  font-size: 0.88rem;
+  color: var(--pc-texte);
+}
+
+.page-parametres-compte .pc-champ input[aria-invalid="true"] {
+  border-color: var(--pc-danger);
+}
+
+.page-parametres-compte .pc-champ__aide {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--pc-texte-doux);
+}
+
+.page-parametres-compte .pc-champ [id^="erreur-"],
+.page-parametres-compte #erreur-photo {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--pc-danger);
+}
+
+.page-parametres-compte .pc-champ [id^="erreur-"]:empty,
+.page-parametres-compte #erreur-photo:empty {
+  display: none;
+}
+
+.page-parametres-compte .pc-cases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.page-parametres-compte .pc-case {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.7rem;
+  background: var(--pc-surface);
+  border: 1px solid #c9d4be;
+  border-radius: var(--pc-rayon-petit);
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.page-parametres-compte .pc-case input[type="checkbox"] {
+  accent-color: var(--pc-vert);
+  margin: 0;
+}
+
+.page-parametres-compte .pc-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.page-parametres-compte .pc-btn {
+  padding: 0.5rem 1rem;
+  border-radius: var(--pc-rayon-petit);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.page-parametres-compte .pc-btn--principal {
+  background: var(--pc-vert);
+  color: #ffffff;
+}
+
+.page-parametres-compte .pc-btn--principal:hover {
+  background: var(--pc-vert-survol);
+}
+
+.page-parametres-compte .pc-btn--secondaire {
+  background: var(--pc-surface);
+  color: var(--pc-texte);
+  border-color: #bbbbbb;
+}
+
+.page-parametres-compte .pc-btn--secondaire:hover {
+  background: #ececec;
+}
+
+.page-parametres-compte .pc-btn--danger {
+  background: var(--pc-danger);
+  color: #ffffff;
+}
+
+.page-parametres-compte .pc-btn--danger:hover {
+  background: var(--pc-danger-survol);
+}
+
+.page-parametres-compte .pc-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.page-parametres-compte .pc-photo__form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.page-parametres-compte .pc-photo__boite {
+  width: 185px;
+  height: 185px;
+  aspect-ratio: 1 / 1;
+  padding: 1rem;
+  background: var(--pc-surface);
+  border: 2px dashed var(--pc-vert);
+  border-radius: var(--pc-rayon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.page-parametres-compte .pc-photo__boite:hover {
+  border-color: var(--pc-vert-survol);
+  background-color: var(--pc-vert-clair);
+}
+
+.page-parametres-compte .pc-photo__libelle {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--pc-texte);
+  line-height: 1.45;
+}
+
+.page-parametres-compte .pc-photo__aide {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--pc-texte-doux);
+}
+
+.page-parametres-compte .pc-lien-bouton {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--pc-danger);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.page-parametres-compte .pc-suppression {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.page-parametres-compte .pc-btn-supprimer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 320px;
+  max-width: 100%;
+  padding: 0.65rem 1.25rem;
+  background: var(--pc-surface);
+  color: var(--pc-danger);
+  border: 2px solid var(--pc-danger);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.page-parametres-compte .pc-btn-supprimer:hover {
+  background: var(--pc-danger-clair);
+}
+
+.page-parametres-compte .pc-btn-supprimer__icone {
+  width: 22px;
+  height: 26px;
+  margin-top: 0;
+  transform: translateY(-2.5px);
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.page-parametres-compte .pc-poubelle__couvercle {
+  transform-origin: 13px 5px;
+  transition: transform 0.18s ease-out;
+}
+
+.page-parametres-compte .pc-btn-supprimer:hover .pc-poubelle__couvercle,
+.page-parametres-compte .pc-btn-supprimer:focus-visible .pc-poubelle__couvercle,
+.page-parametres-compte
+  .pc-btn-supprimer[aria-expanded="true"]
+  .pc-poubelle__couvercle {
+  transform: rotate(22deg);
+}
+
+.page-parametres-compte .pc-formulaire--danger {
+  width: 100%;
+  background: var(--pc-danger-clair);
+  border: 2px solid var(--pc-danger);
+  border-radius: var(--pc-rayon);
+}
+
+.page-parametres-compte .pc-suppression__texte {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--pc-danger-survol);
+  font-weight: 500;
+}
+
+.page-parametres-compte .pc-illustration {
+  position: relative;
+  pointer-events: none;
+}
+
+/* La tour dépasse de sa colonne (left/right : -15 %) : on coupe ce qui sort
+   de l'écran, sinon une barre de défilement horizontale apparaît */
+.page-parametres-compte .pc-contenu {
+  overflow-x: clip;
+}
+
+.page-parametres-compte .pc-illustration::before {
+  content: "";
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  bottom: 16px;
+  height: clamp(760px, 65vw, 960px);
+  background-image: url("../images/tour.webp");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+  image-rendering: auto;
+}
+
+@media (max-width: 900px) {
+  .page-parametres-compte .pc-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .page-parametres-compte .pc-illustration {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-parametres-compte .pc-ligne {
+    flex-wrap: wrap;
+  }
+
+  .page-parametres-compte .pc-ligne__valeur {
+    margin-left: 0;
+    text-align: left;
+    width: 100%;
+    order: 3;
+  }
+
+  .page-parametres-compte .pc-ligne__modifier {
+    margin-left: auto;
   }
 }

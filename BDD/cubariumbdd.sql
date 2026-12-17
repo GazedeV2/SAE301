@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : jeu. 17 déc. 2026 à 10:21
+-- Généré le : jeu. 17 déc. 2026 à 11:39
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -248,7 +248,8 @@ CREATE TABLE `utilisateur` (
 --
 
 INSERT INTO `utilisateur` (`idUtilisateur`, `pseudo`, `email`, `mdp`, `photoProfil`, `role`, `estSuspendu`, `dateInscription`) VALUES
-(1, 'Gazede', 'matheo.lapierre07@gmail.com', '$2y$10$5ik778XwuQac5vFmc8yxbOdarGZ6un1sk3G1byzQOEeqWtQl.3362', NULL, 'membre', 0, '2026-12-17 09:57:56');
+(1, 'Gazede', 'matheo.lapierre07@gmail.com', '$2y$10$5ik778XwuQac5vFmc8yxbOdarGZ6un1sk3G1byzQOEeqWtQl.3362', NULL, 'membre', 0, '2026-12-17 09:57:56'),
+(2, 'admin', 'admin@cubarium.test', '$2y$10$PM4nj6c6jkoExguOLXqQ.OQhKSpJjq0mG3dBCD9YH7g2pIyYSERIe', NULL, 'admin', 0, '2026-12-17 11:26:19');
 
 -- --------------------------------------------------------
 
@@ -435,7 +436,7 @@ ALTER TABLE `tentative_connexion`
 -- AUTO_INCREMENT pour la table `utilisateur`
 --
 ALTER TABLE `utilisateur`
-  MODIFY `idUtilisateur` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `idUtilisateur` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT pour la table `visite`

@@ -2,10 +2,13 @@
    Tutoriel de la première publication (publier.php)
    Un voile gris couvre la page, un « trou » montre la zone
    expliquée, et une carte donne le texte de l'étape.
-   Vu une fois (Terminer ou Passer) : il ne revient plus.
+   Vu une fois (Terminer ou Passer) : il ne revient plus tout seul,
+   mais le bouton « Comment publier mon tutoriel ? » le relance.
    ========================================================= */
 
 const guide = document.getElementById('tutoGuide');
+const boutonRelancer = document.querySelector('[data-tuto="relancer"]');
+let declencheur = null; // bouton qui a ouvert le guide (le focus y revient à la fin)
 
 // Les 6 étapes : la zone à montrer (null = aucune) et le texte
 const ETAPES = [
@@ -17,7 +20,14 @@ const ETAPES = [
   {
     zone: () => [document.querySelector('.depot--nbt')],
     titre: 'Dépose ton fichier .nbt',
-    texte: 'C’est grâce à lui qu’on affiche ta construction en 3D et qu’on remplit la liste des matériaux à ta place.',
+    texte: 'C’est grâce à lui qu’on affiche ta construction en 3D et qu’on remplit la liste des matériaux à ta place. Pour le récupérer dans Minecraft (édition Java) :',
+    // Entre `…` : affiché comme du code (commande, dossier)
+    liste: [
+      'Dans un monde avec les commandes activées, tape `/give @s minecraft:structure_block`.',
+      'Pose le bloc de structure, passe-le en mode « Sauvegarde » et donne un nom à ta construction.',
+      'Règle la taille et la position pour englober ta construction (48 blocs de côté au maximum), puis clique sur « Sauvegarder ».',
+      'Ton fichier .nbt se trouve dans `.minecraft/saves/<ton monde>/generated/minecraft/structures`.',
+    ],
   },
   {
     zone: () => [document.getElementById('miniature').closest('.champ')],
@@ -126,14 +136,34 @@ function placer() {
   Object.assign(carte.style, { top: `${y}px`, left: `${x}px` });
 }
 
+// Une ligne de la marche à suivre : le texte entre `…` devient du <code>
+function creerPointListe(texte) {
+  const point = document.createElement('li');
+  texte.split('`').forEach((morceau, i) => {
+    if (i % 2 === 1) {
+      const code = document.createElement('code');
+      code.textContent = morceau;
+      point.append(code);
+    } else {
+      point.append(morceau);
+    }
+  });
+  return point;
+}
+
 // Affiche l'étape n : textes, points, boutons, puis position
 function afficherEtape(n) {
   etape = n;
-  const { titre, texte, zone } = ETAPES[n];
+  const { titre, texte, liste, zone } = ETAPES[n];
 
   guide.querySelector('#tutoEtape').textContent = `Étape ${n + 1} sur ${ETAPES.length}`;
   guide.querySelector('#tutoTitre').textContent = titre;
   guide.querySelector('#tutoTexte').textContent = texte;
+
+  // Marche à suivre (seulement pour les étapes qui en ont une)
+  const listeEtape = guide.querySelector('#tutoListe');
+  listeEtape.replaceChildren(...(liste ?? []).map(creerPointListe));
+  listeEtape.hidden = !liste;
 
   guide.querySelectorAll('.tuto-guide__point').forEach((point, i) => {
     point.classList.toggle('tuto-guide__point--fait', i < n);
@@ -172,7 +202,9 @@ function basculerGuide(ouvrir) {
     window.removeEventListener('scroll', placer);
     retenirVu();
     window.scrollTo(0, 0);
-    document.getElementById('fichierNbt').focus();   // on commence par le .nbt
+    // Relancé avec le bouton : on y revient ; sinon on commence par le .nbt
+    (declencheur ?? document.getElementById('fichierNbt')).focus();
+    declencheur = null;
   }
 }
 
@@ -196,6 +228,12 @@ function surClicPrecedent() {
 
 function surClicPasser() {
   basculerGuide(false);
+}
+
+// « Comment publier mon tutoriel ? » : on recommence le guide à l'étape 1
+function surClicRelancer() {
+  declencheur = boutonRelancer;
+  basculerGuide(true);
 }
 
 // Échap ferme le guide ; Tab reste dans la carte
@@ -226,9 +264,13 @@ function setupListeners() {
   guide.querySelector('[data-tuto="precedent"]').addEventListener('click', surClicPrecedent);
   guide.querySelector('[data-tuto="passer"]').addEventListener('click', surClicPasser);
   guide.addEventListener('keydown', surTouche);
+  boutonRelancer?.addEventListener('click', surClicRelancer);
 }
 
-if (guide && !dejaVu()) {
+if (guide) {
   setupListeners();
-  basculerGuide(true);
+  // Ouverture automatique : première publication seulement (pas en modification), une fois par compte
+  if (guide.dataset.auto === '1' && !dejaVu()) {
+    basculerGuide(true);
+  }
 }

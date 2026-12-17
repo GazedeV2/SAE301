@@ -20,7 +20,17 @@ const DOSSIER_AVATARS    = 'uploads/avatars';
 // Espace admin
 const ROLE_ADMIN = 'admin';            // valeur de `utilisateur.role`
 const ETAT_SIGNALEMENT_ATTENTE = 'en_attente'; // valeur de `signalement.etat`
+const ETAT_SIGNALEMENT_TRAITE = 'traite';
+const ETAT_SIGNALEMENT_IGNORE = 'ignore';
 const SEUIL_MASQUAGE = 3;            // signalements avant masquage automatique
+// Motifs proposés dans la fenêtre « Signaler » d'un tutoriel (tuto3D.php)
+const MOTIFS_SIGNALEMENT = [
+    'Contenu inapproprié ou choquant',
+    'Spam ou publicité',
+    'Construction copiée (plagiat)',
+    'Fichier .nbt cassé ou trompeur',
+    'Autre',
+];
 
 // Sécurité des connexions
 const ESSAIS_MAX_COMPTE      = 5;    // échecs sur un même compte avant blocage
