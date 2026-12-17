@@ -315,7 +315,8 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
     <?php if ($modePreset): ?>
       <a href="admin/presets.php" class="lien-aide">← Retour aux presets officiels</a>
     <?php endif; ?>
-    <a href="aide-publication.php" class="lien-aide">Comment publier mon tutoriel ?</a>
+    <!-- Relance le guide en 6 étapes (js/tutoPublier.js) -->
+    <button type="button" class="lien-aide" data-tuto="relancer" aria-haspopup="dialog">Comment publier mon tutoriel ?</button>
   </div>
 
   <?php if ($estMasque): ?>
@@ -478,10 +479,11 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
 </main>
         <?php afficherPiedDePage(); ?>
 
-        <?php if (!$modification): ?>
-          <!-- Tutoriel de la première publication (6 étapes), géré par js/tutoPublier.js.
-               data-cle : retenu par compte dans le navigateur une fois vu -->
-          <div class="tuto-guide" id="tutoGuide" data-cle="tutoPublierVu-<?= $idUtilisateur ?>" hidden>
+          <!-- Tutoriel de publication (6 étapes), géré par js/tutoPublier.js.
+               Il s'ouvre tout seul à la première publication (data-auto), une seule fois par compte
+               (data-cle), et le bouton « Comment publier mon tutoriel ? » le relance. -->
+          <div class="tuto-guide" id="tutoGuide" data-cle="tutoPublierVu-<?= $idUtilisateur ?>"
+               data-auto="<?= $modification ? '0' : '1' ?>" hidden>
             <div class="tuto-guide__trou" aria-hidden="true"></div>
             <section class="tuto-guide__carte" role="dialog" aria-modal="true"
                      aria-labelledby="tutoTitre" aria-describedby="tutoTexte">
@@ -503,7 +505,6 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
             </section>
           </div>
           <script src="js/tutoPublier.js" defer></script>
-        <?php endif; ?>
 
         <script type="module" src="js/publier.js"></script>
     </body>
