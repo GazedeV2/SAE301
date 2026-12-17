@@ -2,10 +2,13 @@
    Tutoriel de la première publication (publier.php)
    Un voile gris couvre la page, un « trou » montre la zone
    expliquée, et une carte donne le texte de l'étape.
-   Vu une fois (Terminer ou Passer) : il ne revient plus.
+   Vu une fois (Terminer ou Passer) : il ne revient plus tout seul,
+   mais le bouton « Comment publier mon tutoriel ? » le relance.
    ========================================================= */
 
 const guide = document.getElementById('tutoGuide');
+const boutonRelancer = document.querySelector('[data-tuto="relancer"]');
+let declencheur = null; // bouton qui a ouvert le guide (le focus y revient à la fin)
 
 // Les 6 étapes : la zone à montrer (null = aucune) et le texte
 const ETAPES = [
@@ -172,7 +175,9 @@ function basculerGuide(ouvrir) {
     window.removeEventListener('scroll', placer);
     retenirVu();
     window.scrollTo(0, 0);
-    document.getElementById('fichierNbt').focus();   // on commence par le .nbt
+    // Relancé avec le bouton : on y revient ; sinon on commence par le .nbt
+    (declencheur ?? document.getElementById('fichierNbt')).focus();
+    declencheur = null;
   }
 }
 
@@ -196,6 +201,12 @@ function surClicPrecedent() {
 
 function surClicPasser() {
   basculerGuide(false);
+}
+
+// « Comment publier mon tutoriel ? » : on recommence le guide à l'étape 1
+function surClicRelancer() {
+  declencheur = boutonRelancer;
+  basculerGuide(true);
 }
 
 // Échap ferme le guide ; Tab reste dans la carte
@@ -226,9 +237,13 @@ function setupListeners() {
   guide.querySelector('[data-tuto="precedent"]').addEventListener('click', surClicPrecedent);
   guide.querySelector('[data-tuto="passer"]').addEventListener('click', surClicPasser);
   guide.addEventListener('keydown', surTouche);
+  boutonRelancer?.addEventListener('click', surClicRelancer);
 }
 
-if (guide && !dejaVu()) {
+if (guide) {
   setupListeners();
-  basculerGuide(true);
+  // Ouverture automatique : première publication seulement (pas en modification), une fois par compte
+  if (guide.dataset.auto === '1' && !dejaVu()) {
+    basculerGuide(true);
+  }
 }

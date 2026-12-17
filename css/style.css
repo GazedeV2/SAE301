@@ -654,6 +654,22 @@ html[data-animations="reduites"] *::after {
   text-decoration: none;
 }
 
+/* « Comment publier mon tutoriel ? » est un bouton (il relance le guide) : même aspect qu'un lien */
+.publier button.lien-aide {
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.publier button.lien-aide:hover {
+  text-decoration: none;
+}
+
 /* ----- Messages (tuto masqué, erreurs d'envoi) ----- */
 .publier .alerte {
   margin: 0 0 var(--espace-3);
