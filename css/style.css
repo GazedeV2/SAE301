@@ -4159,10 +4159,9 @@ html[data-mode="nuit"] .page-texte .texte__contenu a {
   font-style: italic;
 }
 
-/* ----- Grand build (décoratif), reste visible pendant le défilement ----- */
+/* ----- Grand build (décoratif), fixe en haut à droite : il défile avec la page ----- */
 .page-texte .texte__build {
-  position: sticky;
-  top: var(--espace-4);
+  align-self: start;
   display: flex;
   justify-content: center;
 }
