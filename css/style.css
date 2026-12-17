@@ -3416,3 +3416,150 @@ body:has(> main.compte, > main.publier, > main.parametres) .site-entete {
   .page-connexion main.rejoindre { padding: 24px 14px 30px; }
   .page-connexion .rejoindre__colonnes { grid-template-columns: 1fr; max-width: 360px; gap: 18px; }
 }
+
+
+/* =========================================================
+   PAGES ADMIN (dossier admin/)
+   Tableau de bord, signalements, presets, utilisateurs, catégories
+
+   Toutes les règles commencent par .admin (la classe du <body>
+   de ces pages) : elles ne touchent jamais le reste du site.
+   ========================================================= */
+
+/* ----- En-tête : plus large que sur les autres pages (maquette) ----- */
+.admin .site-entete {
+  width: calc(100% - 2 * var(--espace-6));
+  max-width: none;
+}
+
+/* Badge « Espace admin » : en or sur ces pages, comme sur la maquette */
+.admin .site-badge-admin {
+  background: var(--or);
+  color: var(--noir-obsidienne);
+  font-family: var(--police-texte);
+  font-weight: 700;
+}
+
+.admin .site-badge-admin:hover {
+  background: #d99c1a;
+}
+
+/* ----- Mise en page : menu à gauche, contenu à droite ----- */
+.admin__disposition {
+  display: grid;
+  grid-template-columns: 232px 1fr;
+  gap: 40px;
+  align-items: start;
+  padding: var(--espace-2) var(--espace-6) var(--espace-6) var(--espace-2);
+}
+
+.admin__contenu {
+  min-width: 0;            /* évite que les grands tableaux élargissent la page */
+}
+
+/* ----- Menu latéral (fonctions/afficherMenuAdmin.php) ----- */
+.admin .menu-admin {
+  position: sticky;        /* le menu reste visible quand on descend */
+  top: var(--espace-2);
+  min-height: calc(100vh - 2 * var(--espace-2));
+  padding: 18px 12px;
+  border-radius: var(--arrondi-carte);
+  background: var(--noir-obsidienne);
+}
+
+.admin .menu-admin__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin .menu-admin__lien {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  margin-bottom: var(--espace-1);
+  padding: 0 12px;
+  border-radius: var(--arrondi-bouton);
+  color: var(--blanc);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.admin .menu-admin__lien:hover {
+  background: #2e2e34;
+}
+
+/* Page en cours : fond vert et texte en gras (pas seulement la couleur) */
+.admin .menu-admin__lien--actif,
+.admin .menu-admin__lien--actif:hover {
+  background: var(--vert-herbe);
+  font-weight: 700;
+}
+
+/* Icône devant chaque lien (images du dossier images/) */
+.admin .menu-admin__lien::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  background: center / contain no-repeat;
+  image-rendering: pixelated;
+}
+
+.admin .menu-admin__lien--tableau::before      { background-image: url("../images/icones/cube.svg"); }
+.admin .menu-admin__lien--signalements::before { background-image: url("../images/icone_signalement.webp"); }
+.admin .menu-admin__lien--presets::before      { background-image: url("../images/icone_favoris_jaune.webp"); }
+
+/* Pastille rouge : nombre de signalements à traiter */
+.admin .menu-admin__pastille {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--rouge);
+  color: var(--blanc);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Lien « Retour au site » en bleu diamant, avec une flèche */
+.admin .menu-admin__retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: var(--espace-4) 12px 0;
+  color: var(--bleu-diamant);
+  font-weight: 700;
+}
+
+.admin .menu-admin__retour::before {
+  content: "←";
+  color: var(--blanc);
+  text-decoration: none;
+}
+
+/* ----- Titres de page ----- */
+.admin .admin__titre {
+  margin: var(--espace-1) 0 var(--espace-1);
+  font-size: 3rem;         /* 48px */
+  line-height: 1.1;
+}
+
+.admin .admin__sous-titre {
+  margin: 0 0 var(--espace-3);
+  color: var(--gris-texte);
+  font-size: 0.95rem;
+}
+
+/* Titre + bouton sur la même ligne (page presets) */
+.admin .admin__entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--espace-2);
+}
