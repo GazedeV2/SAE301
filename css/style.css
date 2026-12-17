@@ -3434,48 +3434,49 @@ body:has(> main.compte, > main.publier, > main.parametres) .site-entete {
 /* ===== Zone principale ===== */
 .page-connexion .rejoindre {
   flex: 1;
-  min-height: 460px;
-  padding: 34px 20px 40px;
+  padding: var(--espace-6) var(--espace-3) 64px;
   position: relative;
 }
 
 .page-connexion .rejoindre__titre {
-  margin: 0 0 18px;
+  margin: 0 0 var(--espace-4);
   text-align: center;
-  font-size: 22px;
+  font-size: 3rem;           /* 48px : H1 de la charte */
 }
 
+/* Deux cartes côte à côte, plus larges qu'avant */
 .page-connexion .rejoindre__colonnes {
-  width: min(585px, 100%);
+  width: min(1000px, 100%);
   margin: auto;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 38px;
+  align-items: start;
+  gap: 40px;
 }
 
-/* ===== Cartes ===== */
+/* ===== Cartes (charte : bordure marron 2px, coins 12px) ===== */
 .page-connexion .carte-formulaire {
-  min-height: 250px;
-  padding: 18px 20px 16px;
-  border: 1.5px solid #8f8f73;
-  border-radius: 7px;
-  background: rgba(255, 255, 250, .96);
-  box-shadow: 0 2px 5px #0002;
+  padding: 32px;
+  border: 2px solid var(--marron-terre);
+  border-radius: 12px;
+  background: var(--blanc);
+  box-shadow: 0 2px 6px #0002;
+  color: var(--noir-obsidienne);   /* reste lisible en mode nuit */
 }
 
 .page-connexion .carte-formulaire__titre {
-  margin: 0 0 17px;
-  font-size: 20px;
+  margin: 0 0 24px;
+  font-size: 2rem;           /* 32px */
   font-weight: 400;
 }
 
 /* ===== Champs des formulaires ===== */
-.page-connexion .champ { margin-bottom: 10px; }
+.page-connexion .champ { margin-bottom: 20px; }
 
 .page-connexion .champ label {
   display: block;
-  margin-bottom: 5px;
-  font-size: 11px;
+  margin-bottom: 8px;
+  font-size: 1rem;           /* 16px */
   font-weight: 700;
 }
 
@@ -3483,107 +3484,125 @@ body:has(> main.compte, > main.publier, > main.parametres) .site-entete {
 .page-connexion .champ input[type="password"],
 .page-connexion .champ input[type="text"] {
   width: 100%;
-  height: 29px;
-  padding: 5px 10px;
-  border: 1px solid #aaa;
-  border-radius: 5px;
-  background: #fff;
-  font-size: 12px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--gris-pierre);
+  border-radius: 8px;
+  background: var(--blanc);
+  color: var(--noir-obsidienne);
+  font-family: var(--police-texte);
+  font-size: 1rem;
 }
 
-.page-connexion .champ input:focus {
-  border-color: #55a630;
-  outline: 2px solid #a8d4ff;
+/* Focus du site : 3px bleu diamant */
+.page-connexion .champ input:focus-visible {
+  border-color: var(--vert-foret);
+  outline: 3px solid var(--bleu-diamant);
+  outline-offset: 2px;
 }
 
 .page-connexion .champ input[aria-invalid="true"] {
-  border-color: #d32f2f;
+  border-color: var(--rouge);
   background: #fff7f7;
 }
 
 .page-connexion .champ__lien {
   display: block;
-  margin-top: 5px;
-  color: #3e8e24;
-  font-size: 10px;
+  margin-top: 8px;
+  color: var(--vert-foret);
+  font-size: 0.875rem;       /* 14px */
   text-align: right;
-  text-decoration: none;
 }
 
 .page-connexion .champ__aide,
 .page-connexion .champ__erreur {
-  margin: 4px 0 0;
-  font-size: 9.5px;
+  margin: 6px 0 0;
+  font-size: 0.875rem;
 }
 
-.page-connexion .champ__aide { color: #b32626; }
-.page-connexion .champ__aide--valide { color: #3d8f24; }
-.page-connexion .champ__erreur { color: #c62828; font-weight: 700; }
+.page-connexion .champ__aide { color: #a32020; }
+.page-connexion .champ__aide--valide { color: var(--vert-foret); }
+.page-connexion .champ__erreur { color: var(--rouge); font-weight: 700; }
 
 /* ===== Checkbox, boutons et messages ===== */
 .page-connexion .champ--case {
   display: grid;
-  grid-template-columns: 16px 1fr;
-  gap: 5px;
-  margin: 11px 0 10px;
+  grid-template-columns: 22px 1fr;
+  align-items: start;
+  gap: 10px;
+  margin: 20px 0;
 }
 
 .page-connexion .champ--case input {
-  width: 14px;
-  height: 14px;
-  margin: 0;
-  accent-color: #55a630;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--vert-foret);
 }
 
 .page-connexion .champ--case label {
   margin: 0;
-  font-size: 9.5px;
+  font-size: 0.875rem;
   font-weight: 400;
 }
 
 .page-connexion .champ--case a,
-.page-connexion .carte-formulaire__bas a { color: #377fc8; }
+.page-connexion .carte-formulaire__bas a { color: #1f5f9e; }
 
+/* Boutons de la charte : 48px, coins 8px, texte 19px en gras */
 .page-connexion .btn {
-  width: 68%;
-  min-height: 34px;
-  margin: 14px auto 0;
+  width: 100%;
+  min-height: 48px;
+  margin: 24px 0 0;
   display: block;
-  border: 1px solid #55a630;
-  border-radius: 5px;
-  color: #fff;
-  background: #55a630;
+  border: 2px solid var(--vert-herbe);
+  border-radius: 8px;
+  color: var(--blanc);
+  background: var(--vert-herbe);
+  font-family: var(--police-texte);
+  font-size: 1.1875rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
-.page-connexion .btn--secondaire {
-  width: 100%;
-  color: #171717;
-  background: #fff;
+.page-connexion .btn:hover {
+  border-color: var(--vert-foret);
+  background: var(--vert-foret);
 }
 
-.page-connexion .btn:hover { filter: brightness(.94); }
+.page-connexion .btn--secondaire {
+  color: var(--vert-foret);
+  background: var(--blanc);
+  border-color: var(--vert-foret);
+}
+
+.page-connexion .btn--secondaire:hover { color: var(--blanc); }
 
 .page-connexion .carte-formulaire__bas {
-  margin: 18px 0 0;
-  font-size: 9.5px;
+  margin: 24px 0 0;
+  font-size: 0.875rem;
   text-align: center;
 }
 
 .page-connexion .alerte {
-  margin: 0 0 10px;
-  padding: 7px 8px;
-  border-radius: 4px;
-  font-size: 10px;
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.875rem;
 }
 
-.page-connexion .alerte--erreur { border: 1px solid #C62828; color: #8a1c1c; background: #fff0f0; }
-.page-connexion .alerte--info { border: 1px solid #91b7dc; color: #245d8a; background: #edf6ff; }
+.page-connexion .alerte--erreur { border: 2px solid var(--rouge); color: #8a1c1c; background: #fff0f0; }
+.page-connexion .alerte--info { border: 2px solid #91b7dc; color: #245d8a; background: #edf6ff; }
 
-/* ===== Mobile ===== */
+/* ===== Tablette et mobile : une carte sous l'autre ===== */
+@media (max-width: 860px) {
+  .page-connexion .rejoindre__colonnes { grid-template-columns: 1fr; max-width: 520px; gap: 24px; }
+}
+
 @media (max-width: 520px) {
-  .page-connexion main.rejoindre { padding: 24px 14px 30px; }
-  .page-connexion .rejoindre__colonnes { grid-template-columns: 1fr; max-width: 360px; gap: 18px; }
+  .page-connexion main.rejoindre { padding: 24px 14px 32px; }
+  .page-connexion .rejoindre__titre { font-size: 2rem; }
+  .page-connexion .carte-formulaire { padding: 24px 18px; }
 }
 
 /* =========================================================
