@@ -1047,6 +1047,142 @@ html[data-animations="reduites"] *::after {
   }
 }
 
+/* ----- Tutoriel de la première publication (js/tutoPublier.js) ----- */
+/* Le guide est caché avec l'attribut hidden : on ne lui donne pas de display */
+.tuto-guide {
+  position: fixed;
+  inset: 0;
+  z-index: 100;               /* au-dessus de l'en-tête et des notifications */
+}
+
+/* Le « trou » : une ombre géante autour de lui forme le voile gris.
+   Sa position et sa taille sont données par le JS */
+.tuto-guide__trou {
+  position: fixed;
+  border-radius: var(--arrondi-carte);
+  box-shadow: 0 0 0 200vmax rgba(27, 27, 31, 0.6);
+  transition: top 0.25s, left 0.25s, width 0.25s, height 0.25s;
+  pointer-events: none;
+}
+
+/* La carte de l'étape (position donnée par le JS).
+   Elle reste blanche en mode nuit : texte foncé */
+.tuto-guide__carte {
+  --texte: var(--noir-obsidienne);
+  --gris-texte: #383838;
+  position: fixed;
+  width: min(400px, calc(100vw - 24px));
+  padding: 20px;
+  border: 2px solid var(--vert-herbe);
+  border-radius: var(--arrondi-carte);
+  background: var(--blanc);
+  color: var(--texte);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* « Étape 2 sur 6 » : vert forêt, lisible en petit */
+.tuto-guide__etape {
+  margin: 0 0 var(--espace-1);
+  color: var(--vert-foret);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.tuto-guide__titre {
+  margin: 0 0 var(--espace-1);
+  font-family: var(--police-texte);
+  font-size: 1.25rem;          /* 20px */
+  font-weight: 700;
+}
+
+.tuto-guide__titre:focus {
+  outline: none;               /* focus donné par le JS pour les lecteurs d'écran */
+}
+
+.tuto-guide__texte {
+  margin: 0 0 var(--espace-2);
+  color: var(--gris-texte);
+  font-size: 0.9375rem;
+}
+
+/* Points de progression à gauche, boutons à droite */
+.tuto-guide__bas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--espace-2);
+}
+
+/* Points : gris à venir, verts faits, l'étape en cours est plus longue */
+.tuto-guide__points {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 var(--espace-1);
+  padding: 0;
+  list-style: none;
+}
+
+.tuto-guide__point {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--gris-clair);
+}
+
+.tuto-guide__point--fait {
+  background: var(--vert-herbe);
+}
+
+.tuto-guide__point--actuel {
+  width: 22px;
+  background: var(--vert-herbe);
+}
+
+/* « Passer le tuto » : lien souligné discret */
+.tuto-guide__passer {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gris-texte);
+  font-family: var(--police-texte);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tuto-guide__boutons {
+  display: flex;
+  gap: 10px;
+}
+
+/* Boutons verts (charte : 19px en gras pour du blanc sur vert).
+   Pas de display ici : « Précédent » est caché avec hidden à l'étape 1 */
+.tuto-guide__bouton {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--arrondi-bouton);
+  background: var(--vert-herbe);
+  color: var(--blanc);
+  font-family: var(--police-texte);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tuto-guide__bouton:hover {
+  background: var(--vert-foret);
+}
+
+/* Contraste forcé de Windows : l'ombre (le voile) disparaît, on entoure la zone */
+@media (forced-colors: active) {
+  .tuto-guide__trou {
+    outline: 3px solid Highlight;
+  }
+}
+
 /* =========================================================
    PARTIE 4 : EN-TÊTE, NOTIFICATIONS, PIED DE PAGE
               ET PAGE D'ACCUEIL (index.php)
