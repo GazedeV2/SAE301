@@ -136,10 +136,9 @@ html[data-animations="reduites"] *::after {
 
 body {
   margin: 0;
-  /* Fond terracotta claire : couleur de secours + un seul bloc de 16 × 16 pixels (898 octets),
-     affiché en 64 × 64 px et répété, comme presets.html.
+  /* Fond terracotta claire : couleur de secours + texture répétée (blocs de 64 px, comme presets.html).
      L'accueil (sable) et la page 3D (ciel) ont leur propre fond, plus bas. */
-  background: var(--fond) url("../images/terractotaclaire.webp") center top / 64px 64px repeat;
+  background: var(--fond) url("../images/terractotaclaire.webp") center top / 832px 512px repeat;
   image-rendering: pixelated;     /* pixels nets, style Minecraft */
   color: var(--texte);
   font-family: var(--police-texte);
@@ -6251,4 +6250,496 @@ html[data-animations="reduites"] .accueil--neige::before {
 .compte .profil__avatar.profil__avatar--explose {
   opacity: 0;
   transform: scale(0.3);
+}
+
+/* =========================================================
+   PARTIE : PAGE 404 (page404.php)
+   (les polices sont déclarées en PARTIE 1)
+   ========================================================= */
+/* =========================================================
+   PAGE 404 — socle, typos, header et footer de parametres-compte
+   ========================================================= */
+
+.page-404 {
+  --pc-police-texte:
+    "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pc-police-pixel: "Pixelify Sans", "Poppins", monospace;
+
+  --pc-vert: #4a8a2a;
+  --pc-vert-survol: #3c7420;
+  --pc-vert-bord: #62a640;
+  --pc-vert-clair: #f2f7ee;
+
+  --pc-texte: #1d1d1d;
+  --pc-texte-doux: #6e6e6e;
+  --pc-surface: #ffffff;
+  --pc-surface-entete: #ffffff;
+  --pc-lien-pied: #5ee0cf;
+  --pc-focus: #1a73e8;
+
+  --pc-rayon: 12px;
+  --pc-rayon-petit: 6px;
+  --pc-ombre: 0 4px 0 rgba(0, 0, 0, 0.12), 0 10px 24px rgba(60, 40, 0, 0.15);
+  --pc-largeur-max: 1420px;
+  --pc-marge-cote: clamp(1.25rem, 3.2vw, 3rem);
+
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  font-family: var(--pc-police-texte);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--pc-texte);
+
+  background: #f3e9cc url("../images/terractotaclaire.webp") center top / 832px
+    512px repeat;
+  image-rendering: pixelated;
+}
+
+/* ----- Modes d'accessibilité ----- */
+html[data-mode="nuit"] .page-404 {
+  --pc-texte: #f0f0f0;
+  --pc-texte-doux: #c9c9c9;
+  --pc-surface: #262626;
+  --pc-surface-entete: #1c1c1c;
+  --pc-vert-clair: #1f2b1a;
+  --pc-ombre: 0 4px 0 rgba(0, 0, 0, 0.4), 0 10px 24px rgba(0, 0, 0, 0.45);
+  --pc-focus: #8ab4f8;
+  background-image:
+    linear-gradient(rgba(10, 8, 4, 0.62), rgba(10, 8, 4, 0.62)),
+    url("../images/terractotaclaire.webp");
+}
+
+html[data-contraste="eleve"] .page-404 {
+  --pc-texte: #000000;
+  --pc-texte-doux: #000000;
+  --pc-surface: #ffffff;
+  --pc-surface-entete: #ffffff;
+  --pc-vert: #1f5a0a;
+  --pc-vert-survol: #143f05;
+  --pc-vert-bord: #000000;
+  --pc-lien-pied: #7ff9ea;
+}
+
+html[data-contraste="eleve"][data-mode="nuit"] .page-404 {
+  --pc-texte: #ffffff;
+  --pc-texte-doux: #ffffff;
+  --pc-surface: #000000;
+  --pc-surface-entete: #000000;
+  --pc-vert-bord: #ffffff;
+}
+
+html[data-police="dyslexie"] .page-404 {
+  --pc-police-texte: "OpenDyslexic", "Lexend", Verdana, Tahoma, sans-serif;
+  --pc-police-pixel: var(--pc-police-texte);
+  line-height: 1.7;
+}
+
+/* ----- Base interne à la page 404 ----- */
+.page-404 *,
+.page-404 *::before,
+.page-404 *::after {
+  box-sizing: border-box;
+}
+
+.page-404 button,
+.page-404 input,
+.page-404 select,
+.page-404 textarea,
+.page-404 code {
+  font-family: inherit;
+}
+
+.page-404 img {
+  max-width: 100%;
+  height: auto;
+  image-rendering: auto;
+}
+
+.page-404 :focus-visible {
+  outline: 3px solid var(--pc-focus);
+  outline-offset: 3px;
+}
+
+/* ----- Header (identique à parametres-compte.php) ----- */
+.page-404 .pc-entete {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: min(var(--pc-largeur-max), calc(100% - (var(--pc-marge-cote) * 2)));
+  margin: 0.75rem auto 0;
+  padding: 0.35rem 1rem;
+  background: var(--pc-surface-entete);
+  border: 2px solid var(--pc-vert-bord);
+  border-radius: var(--pc-rayon);
+  box-shadow: none;
+  font-family: var(--pc-police-texte);
+}
+
+.page-404 .pc-entete__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--pc-texte);
+}
+
+.page-404 .pc-entete__cube {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.page-404 .pc-entete__nom {
+  font-family: var(--pc-police-pixel);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page-404 .pc-entete__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.page-404 .pc-entete__bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  border: 1.5px solid currentColor;
+  border-radius: var(--pc-rayon-petit);
+  background: var(--pc-surface-entete);
+  color: var(--pc-texte);
+  font-family: var(--pc-police-texte);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  line-height: 1.2;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.page-404 .pc-entete__bouton:hover {
+  background: var(--pc-texte);
+  color: var(--pc-surface-entete);
+}
+
+.page-404 .pc-entete__cloche {
+  display: grid;
+  place-items: center;
+  width: auto;
+  height: auto;
+  padding: 0.2rem;
+  border-radius: var(--pc-rayon-petit);
+}
+
+.page-404 .pc-entete__cloche img {
+  width: 37px;
+  height: 37px;
+  max-width: none;
+  object-fit: contain;
+  image-rendering: pixelated;
+  transition: transform 0.15s;
+}
+
+.page-404 .pc-entete__cloche:hover img {
+  transform: rotate(-12deg);
+}
+
+/* ----- Contenu principal 404 ----- */
+.page-404 .p404-contenu {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: min(var(--pc-largeur-max), calc(100% - (var(--pc-marge-cote) * 2)));
+  margin: 0 auto;
+  padding: 3rem 0 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-404 .p404-carte {
+  width: min(560px, 100%);
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--pc-surface);
+  border: 2px solid var(--pc-vert);
+  border-radius: var(--pc-rayon);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.page-404 .p404-blocs {
+  display: grid;
+  grid-template-columns: repeat(4, 56px);
+  gap: 12px;
+  place-items: center;
+  margin-bottom: 2rem;
+}
+
+.page-404 .p404-blocs img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.page-404 .p404-blocs img:not(.p404-bloc--mystere) {
+  transform: scale(1.22);
+}
+
+.page-404 .p404-bloc--mystere {
+  animation: p404-flottement 2.4s ease-in-out infinite;
+}
+
+@keyframes p404-flottement {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.page-404 .p404-code {
+  margin: 0 0 0.6rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--pc-vert-clair);
+  border: 1.5px solid var(--pc-vert-bord);
+  border-radius: 999px;
+  color: var(--pc-vert);
+  font-family: var(--pc-police-texte);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.page-404 .p404-titre {
+  margin: 0 0 0.85rem;
+  font-family: var(--pc-police-pixel);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--pc-texte);
+}
+
+.page-404 .p404-texte {
+  margin: 0 0 1.4rem;
+  max-width: 38ch;
+  font-family: var(--pc-police-texte);
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--pc-texte-doux);
+}
+
+.page-404 .p404-url {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 1.75rem;
+  padding: 0.55rem 1.25rem;
+  background: var(--pc-vert-clair);
+  border: 1px solid rgba(98, 166, 64, 0.35);
+  border-radius: var(--pc-rayon-petit);
+  color: var(--pc-texte);
+  font-family: var(--pc-police-texte);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.page-404 .p404-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.page-404 .p404-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border-radius: var(--pc-rayon-petit);
+  border: 1.5px solid transparent;
+  font-family: var(--pc-police-texte);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.page-404 .p404-btn--principal {
+  background: var(--pc-vert);
+  color: #ffffff;
+}
+
+.page-404 .p404-btn--principal:hover {
+  background: var(--pc-vert-survol);
+}
+
+.page-404 .p404-btn--secondaire {
+  background: var(--pc-surface);
+  color: var(--pc-texte);
+  border-color: var(--pc-vert-bord);
+}
+
+.page-404 .p404-btn--secondaire:hover {
+  background: var(--pc-vert-clair);
+}
+
+/* ----- Footer (identique à parametres-compte.php) ----- */
+.page-404 .pc-pied {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  color: #ffffff;
+  font-family: var(--pc-police-texte);
+  background: #1c1820 url("../images/fond-pied.webp") center top / 832px 192px
+    repeat;
+  image-rendering: pixelated;
+}
+
+.page-404 .pc-pied__colonnes {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 2rem clamp(2rem, 10vw, 9rem);
+  width: fit-content;
+  max-width: calc(100% - (var(--pc-marge-cote) * 2));
+  margin: 0 auto;
+  padding: 2.5rem 0 2rem;
+}
+
+.page-404 .pc-pied__titre {
+  margin: 0 0 0.6rem;
+  font-family: var(--pc-police-texte);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+.page-404 .pc-pied__liens {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-404 .pc-pied__liens li + li {
+  margin-top: 0.25rem;
+}
+
+.page-404 .pc-pied__liens a {
+  color: var(--pc-lien-pied);
+  font-family: var(--pc-police-texte);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-underline-offset: 3px;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.8);
+}
+
+.page-404 .pc-pied__liens a:hover {
+  color: #ffffff;
+}
+
+.page-404 .pc-pied__bas {
+  background: rgba(0, 0, 0, 0.55);
+  padding: 0.75rem 0;
+  font-family: var(--pc-police-texte);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.page-404 .pc-pied__bas-contenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  width: min(var(--pc-largeur-max), calc(100% - (var(--pc-marge-cote) * 2)));
+  margin: 0 auto;
+}
+
+.page-404 .pc-pied__bas p {
+  margin: 0;
+}
+
+.page-404 .pc-pied__bas p:last-child {
+  text-align: right;
+}
+
+/* ----- Mouvement réduit & Responsive ----- */
+@media (prefers-reduced-motion: reduce) {
+  .page-404 .p404-bloc--mystere {
+    animation: none;
+  }
+}
+
+html[data-animations="reduites"] .page-404 .p404-bloc--mystere {
+  animation: none;
+}
+
+@media (max-width: 640px) {
+  .page-404 .pc-entete {
+    justify-content: center;
+  }
+
+  .page-404 .p404-titre {
+    font-size: 2rem;
+  }
+
+  .page-404 .p404-blocs {
+    grid-template-columns: repeat(4, 44px);
+    gap: 10px;
+  }
+
+  .page-404 .p404-blocs img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .page-404 .p404-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .page-404 .p404-btn {
+    width: 100%;
+  }
+
+  .page-404 .pc-pied__colonnes {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .page-404 .pc-pied__bas-contenu {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .page-404 .pc-pied__bas p:last-child {
+    text-align: center;
+  }
 }
