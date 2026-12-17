@@ -1,0 +1,307 @@
+<!-- =========================================================
+     HEADER — HTML à copier en haut du <body>
+     ========================================================= -->
+<header class="pc-entete">
+  <a href="index.php" class="pc-entete__logo">
+    <img
+      src="images/logo_simple.webp"
+      alt=""
+      class="pc-entete__cube"
+      width="32"
+      height="32"
+    />
+    <span class="pc-entete__nom">Cubarium</span>
+  </a>
+
+  <div class="pc-entete__actions">
+    <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, ''); ?> <?php if
+    (!empty($utilisateur)): ?>
+    <a href="deconnexion.php" class="pc-entete__bouton">Déconnexion</a>
+    <?php else: ?>
+    <a href="connexion.php" class="pc-entete__bouton"
+      >Se connecter/S'inscrire</a
+    >
+    <?php endif; ?>
+
+    <a
+      href="notifications.php"
+      class="pc-entete__cloche"
+      aria-label="Notifications"
+    >
+      <img src="images/icone_cloche.webp" alt="" width="32" height="32" />
+    </a>
+  </div>
+</header>
+
+<!-- =========================================================
+     HEADER — CSS associé (classes communes)
+     ========================================================= -->
+<style>
+  .pc-entete {
+    position: relative;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    width: min(1420px, calc(100% - (clamp(1.25rem, 3.2vw, 3rem) * 2)));
+    margin: 0.75rem auto 0;
+    padding: 0.35rem 1rem;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 2px solid #62a640;
+    border-radius: 12px;
+    box-shadow:
+      0 4px 0 rgba(0, 0, 0, 0.12),
+      0 10px 24px rgba(60, 40, 0, 0.15);
+    font-family:
+      "Poppins",
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      sans-serif;
+  }
+
+  .pc-entete__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: #1d1d1d;
+  }
+
+  .pc-entete__cube {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+
+  .pc-entete__nom {
+    font-family: "Pixelify Sans", "Poppins", monospace;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pc-entete__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .pc-entete__bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.45rem 1rem;
+    border: 1.5px solid currentColor;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1d1d1d;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    line-height: 1.2;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+
+  .pc-entete__bouton:hover {
+    background: #1d1d1d;
+    color: #ffffff;
+  }
+
+  .pc-entete__cloche {
+    display: grid;
+    place-items: center;
+    width: auto;
+    height: auto;
+    padding: 0.2rem;
+    border-radius: 6px;
+  }
+
+  .pc-entete__cloche img {
+    width: 37px;
+    height: 37px;
+    max-width: none;
+    object-fit: contain;
+    image-rendering: pixelated;
+    transition: transform 0.15s;
+  }
+
+  .pc-entete__cloche:hover img {
+    transform: rotate(-12deg);
+  }
+
+  @media (max-width: 640px) {
+    .pc-entete {
+      justify-content: center;
+    }
+  }
+</style>
+
+<!-- =========================================================
+     FOOTER — HTML à copier en bas du <body>
+     ========================================================= -->
+<footer class="pc-pied">
+  <div class="pc-pied__colonnes">
+    <div>
+      <h2 class="pc-pied__titre">Règles de la communauté</h2>
+      <ul class="pc-pied__liens">
+        <li><a href="reglement.php">Règlement</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pc-pied__titre">Informations légales</h2>
+      <ul class="pc-pied__liens">
+        <li><a href="mentions-legales.php">Mentions légales</a></li>
+        <li><a href="cgu.php">Conditions générales d'utilisation</a></li>
+        <li><a href="confidentialite.php">Politique de confidentialité</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pc-pied__titre">À propos</h2>
+      <ul class="pc-pied__liens">
+        <li><a href="a-propos.php">Le Puy en Velay</a></li>
+        <li><a href="contact.php">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pc-pied__bas">
+    <div class="pc-pied__bas-contenu">
+      <p>Cubarium · projet étudiant non commercial</p>
+      <p>Non affilié à Mojang ni Microsoft</p>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     FOOTER — CSS associé (classes communes)
+     ========================================================= -->
+<style>
+  .pc-pied {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    color: #ffffff;
+    font-family:
+      "Poppins",
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      sans-serif;
+    background: #1c1820 url("../images/fond-pied.webp") center top / 832px 192px
+      repeat;
+    image-rendering: pixelated;
+  }
+
+  .pc-pied__colonnes {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 2rem clamp(2rem, 10vw, 9rem);
+    width: fit-content;
+    max-width: calc(100% - (clamp(1.25rem, 3.2vw, 3rem) * 2));
+    margin: 0 auto;
+    padding: 2.5rem 0 2rem;
+  }
+
+  .pc-pied__titre {
+    margin: 0 0 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+  }
+
+  .pc-pied__liens {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pc-pied__liens li + li {
+    margin-top: 0.25rem;
+  }
+
+  .pc-pied__liens a {
+    color: #5ee0cf;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-underline-offset: 3px;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.8);
+  }
+
+  .pc-pied__liens a:hover {
+    color: #ffffff;
+  }
+
+  .pc-pied__bas {
+    background: rgba(0, 0, 0, 0.55);
+    padding: 0.75rem 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .pc-pied__bas-contenu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    width: min(1420px, calc(100% - (clamp(1.25rem, 3.2vw, 3rem) * 2)));
+    margin: 0 auto;
+  }
+
+  .pc-pied__bas p {
+    margin: 0;
+  }
+
+  .pc-pied__bas p:last-child {
+    text-align: right;
+  }
+
+  @media (max-width: 640px) {
+    .pc-pied__colonnes {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .pc-pied__bas-contenu {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .pc-pied__bas p:last-child {
+      text-align: center;
+    }
+  }
+</style>
+
+<!-- =========================================================
+     MARGES ENTRE LES CONTENUS ET LES BORDS DE PAGE — CSS
+     À copier dans la classe de votre conteneur principal (<main>)
+     ========================================================= -->
+<style>
+  /*
+  width: min(1420px, calc(100% - (clamp(1.25rem, 3.2vw, 3rem) * 2)));
+  margin: 0 auto;
+  padding-top: 1.75rem;
+  padding-bottom: 2.5rem;
+*/
+</style>
+
+<!-- =========================================================
+     FOND DE PAGE TERRACOTTA — CSS
+     À copier dans la classe de votre page (sur le <body>)
+     ========================================================= -->
+<style>
+  /*
+  background: #f3e9cc url("../images/terractotaclaire.webp") center top / 832px 512px repeat;
+  image-rendering: pixelated;
+*/
+</style>
