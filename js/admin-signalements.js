@@ -6,6 +6,7 @@
 function surClicDeplier(e) {
   const bouton = e.currentTarget;
   const ligne = document.getElementById(bouton.getAttribute('aria-controls'));
+  if (!ligne) return;
   const ouvrir = ligne.hidden;
 
   ligne.hidden = !ouvrir;
@@ -21,8 +22,10 @@ function surClicAnnuler(e) {
   const bouton = document.querySelector(`[aria-controls="${ligne.id}"]`);
   e.currentTarget.closest('form').reset();
   ligne.hidden = true;
-  bouton.setAttribute('aria-expanded', 'false');
-  bouton.focus();
+  if (bouton) {
+    bouton.setAttribute('aria-expanded', 'false');
+    bouton.focus();
+  }
 }
 
 // --- Clic sur une ligne : ouvre le contenu en contexte ---
@@ -34,7 +37,7 @@ function surClicLigne(e) {
 
 // --- Décisions risquées : demande de confirmation ---
 function surEnvoiDecision(e) {
-  const question = e.currentTarget.dataset.confirmer;
+  const question = e.currentTarget.dataset.confirmation || e.currentTarget.dataset.confirmer;
   if (question && !window.confirm(question)) {
     e.preventDefault();
   }
@@ -53,7 +56,7 @@ function setupListeners() {
   document.querySelectorAll('tr[data-href]').forEach((ligne) => {
     ligne.addEventListener('click', surClicLigne);
   });
-  document.querySelectorAll('form[data-confirmer]').forEach((formulaire) => {
+  document.querySelectorAll('form[data-confirmation], form[data-confirmer]').forEach((formulaire) => {
     formulaire.addEventListener('submit', surEnvoiDecision);
   });
 }
