@@ -574,6 +574,24 @@ function setupListeners() {
 /* =========================================================
    Chargement de la structure 3D
    ========================================================= */
+// Remplace les cases grises de la liste des matériaux par la texture du bloc
+// (mêmes textures que la vue 3D, déjà téléchargées)
+function afficherIconesMateriaux(ressources) {
+  document.querySelectorAll('.tuto3d-materiaux tr[data-bloc]').forEach((ligne) => {
+    const caseGrise = ligne.querySelector('span.tuto3d-materiaux__icone');
+    const adresse = caseGrise && ressources.getIconeBloc(ligne.dataset.bloc);
+    if (!adresse) return; // bloc inconnu : la case grise reste
+
+    const icone = document.createElement('img');
+    icone.src = adresse;
+    icone.alt = '';
+    icone.width = 24;
+    icone.height = 24;
+    icone.className = 'tuto3d-materiaux__icone';
+    caseGrise.replaceWith(icone);
+  });
+}
+
 async function initialiserVisionneuse() {
   const canvas = document.getElementById('canvas3d');
   gl = canvas.getContext('webgl');
@@ -599,6 +617,7 @@ async function initialiserVisionneuse() {
     taille = [...structureComplete.getSize()];
 
     rendu = new StructureRenderer(gl, structureComplete, ressources);
+    afficherIconesMateriaux(ressources);
     estSolide = creerGrilleCollision(structureComplete);
     ajusterTailleCanvas();
     recentrerCamera();
