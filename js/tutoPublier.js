@@ -20,7 +20,14 @@ const ETAPES = [
   {
     zone: () => [document.querySelector('.depot--nbt')],
     titre: 'Dépose ton fichier .nbt',
-    texte: 'C’est grâce à lui qu’on affiche ta construction en 3D et qu’on remplit la liste des matériaux à ta place.',
+    texte: 'C’est grâce à lui qu’on affiche ta construction en 3D et qu’on remplit la liste des matériaux à ta place. Pour le récupérer dans Minecraft (édition Java) :',
+    // Entre `…` : affiché comme du code (commande, dossier)
+    liste: [
+      'Dans un monde avec les commandes activées, tape `/give @s minecraft:structure_block`.',
+      'Pose le bloc de structure, passe-le en mode « Sauvegarde » et donne un nom à ta construction.',
+      'Règle la taille et la position pour englober ta construction (48 blocs de côté au maximum), puis clique sur « Sauvegarder ».',
+      'Ton fichier .nbt se trouve dans `.minecraft/saves/<ton monde>/generated/minecraft/structures`.',
+    ],
   },
   {
     zone: () => [document.getElementById('miniature').closest('.champ')],
@@ -129,14 +136,34 @@ function placer() {
   Object.assign(carte.style, { top: `${y}px`, left: `${x}px` });
 }
 
+// Une ligne de la marche à suivre : le texte entre `…` devient du <code>
+function creerPointListe(texte) {
+  const point = document.createElement('li');
+  texte.split('`').forEach((morceau, i) => {
+    if (i % 2 === 1) {
+      const code = document.createElement('code');
+      code.textContent = morceau;
+      point.append(code);
+    } else {
+      point.append(morceau);
+    }
+  });
+  return point;
+}
+
 // Affiche l'étape n : textes, points, boutons, puis position
 function afficherEtape(n) {
   etape = n;
-  const { titre, texte, zone } = ETAPES[n];
+  const { titre, texte, liste, zone } = ETAPES[n];
 
   guide.querySelector('#tutoEtape').textContent = `Étape ${n + 1} sur ${ETAPES.length}`;
   guide.querySelector('#tutoTitre').textContent = titre;
   guide.querySelector('#tutoTexte').textContent = texte;
+
+  // Marche à suivre (seulement pour les étapes qui en ont une)
+  const listeEtape = guide.querySelector('#tutoListe');
+  listeEtape.replaceChildren(...(liste ?? []).map(creerPointListe));
+  listeEtape.hidden = !liste;
 
   guide.querySelectorAll('.tuto-guide__point').forEach((point, i) => {
     point.classList.toggle('tuto-guide__point--fait', i < n);
