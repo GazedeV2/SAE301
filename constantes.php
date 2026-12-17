@@ -20,6 +20,8 @@ const DOSSIER_AVATARS    = 'uploads/avatars';
 // Espace admin
 const ROLE_ADMIN = 'admin';            // valeur de `utilisateur.role`
 const ETAT_SIGNALEMENT_ATTENTE = 'en_attente'; // valeur de `signalement.etat`
+const ETAT_SIGNALEMENT_TRAITE = 'traite';
+const ETAT_SIGNALEMENT_IGNORE = 'ignore';
 const SEUIL_MASQUAGE = 3;            // signalements avant masquage automatique
 
 // Sécurité des connexions
