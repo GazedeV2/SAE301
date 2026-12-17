@@ -4083,6 +4083,14 @@ html[data-mode="nuit"] .page-texte .texte__contenu a {
 .admin .menu-admin__lien--tableau::before      { background-image: url("../images/icones/cube.svg"); }
 .admin .menu-admin__lien--signalements::before { background-image: url("../images/icone_signalement.webp"); }
 .admin .menu-admin__lien--presets::before      { background-image: url("../images/icone_favoris_jaune.webp"); }
+.admin .menu-admin__lien--utilisateurs::before { background-image: url("../images/icone_utilisateur.webp"); }
+.admin .menu-admin__lien--categories::before   { background-image: url("../images/icone_filtre.webp"); }
+
+/* Ces deux icônes ont des bords adoucis : on garde un lissage normal */
+.admin .menu-admin__lien--utilisateurs::before,
+.admin .menu-admin__lien--categories::before {
+  image-rendering: auto;
+}
 
 /* Pastille rouge : nombre de signalements à traiter */
 .admin .menu-admin__pastille {
