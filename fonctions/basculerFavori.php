@@ -8,7 +8,8 @@ function basculerFavori(PDO $pdo, int $idUtilisateur, int $idCreation): void
     $req->execute([$idUtilisateur, $idCreation]);
 
     if ($req->rowCount() === 0) {
-        $pdo->prepare('INSERT INTO favori (idUtilisateur, idCreation) VALUES (?, ?)')
+        // IGNORE : si un double clic a déjà ajouté la ligne, pas d'erreur de clé en double
+        $pdo->prepare('INSERT IGNORE INTO favori (idUtilisateur, idCreation) VALUES (?, ?)')
             ->execute([$idUtilisateur, $idCreation]);
     }
 }

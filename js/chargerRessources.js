@@ -4,6 +4,9 @@ import { BlockDefinition, BlockModel, Identifier, TextureAtlas } from './bibliot
  * Charge les textures et modèles des blocs de Minecraft (dépôt misode/mcmeta)
  * et les met au format attendu par le StructureRenderer de Deepslate.
  */
+// Version de Minecraft figée : une mise à jour du jeu ne change pas l'affichage sans qu'on le décide.
+// Pour passer à une autre version, il suffit de modifier ce numéro (tags « <version>-summary » et « <version>-atlas » du dépôt).
+const VERSION_MINECRAFT = '26.4';
 const MCMETA = 'https://raw.githubusercontent.com/misode/mcmeta/';
 
 async function chargerJson(chemin) {
@@ -26,10 +29,10 @@ function chargerImage(chemin) {
 
 export async function chargerRessources() {
   const [definitions, modeles, coordonnees, imageAtlas] = await Promise.all([
-    chargerJson('summary/assets/block_definition/data.min.json'),
-    chargerJson('summary/assets/model/data.min.json'),
-    chargerJson('atlas/all/data.min.json'),
-    chargerImage('atlas/all/atlas.png'),
+    chargerJson(`${VERSION_MINECRAFT}-summary/assets/block_definition/data.min.json`),
+    chargerJson(`${VERSION_MINECRAFT}-summary/assets/model/data.min.json`),
+    chargerJson(`${VERSION_MINECRAFT}-atlas/all/data.min.json`),
+    chargerImage(`${VERSION_MINECRAFT}-atlas/all/atlas.png`),
   ]);
 
   // Définitions des blocs (quel modèle selon les propriétés)

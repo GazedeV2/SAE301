@@ -8,7 +8,8 @@ function basculerAime(PDO $pdo, int $idUtilisateur, int $idCreation): void
     $req->execute([$idUtilisateur, $idCreation]);
 
     if ($req->rowCount() === 0) {
-        $pdo->prepare('INSERT INTO aime (idUtilisateur, idCreation) VALUES (?, ?)')
+        // IGNORE : si un double clic a déjà ajouté la ligne, pas d'erreur de clé en double
+        $pdo->prepare('INSERT IGNORE INTO aime (idUtilisateur, idCreation) VALUES (?, ?)')
             ->execute([$idUtilisateur, $idCreation]);
     }
 }
