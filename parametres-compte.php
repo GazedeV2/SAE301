@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/fonctions/demarrerSession.php';
 require_once __DIR__ . '/fonctions/afficherLienEspaceAdmin.php';
+require_once __DIR__ . '/fonctions/afficherIconePoubelle.php';
 demarrerSession();
 require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/constantes.php';
@@ -428,18 +429,7 @@ $aria = fn(string $champ, string $idErreur) =>
 
                     <button type="button" class="pc-btn-supprimer" aria-controls="form-supprimer"
                             aria-expanded="<?= $ouvert === 'supprimer' ? 'true' : 'false' ?>">
-                        <svg class="pc-btn-supprimer__icone" viewBox="0 -4 16 20" width="22" height="26" aria-hidden="true" shape-rendering="crispEdges">
-                            <g class="pc-poubelle__couvercle">
-                                <rect x="6" y="1" width="4" height="1" fill="#222222"/>
-                                <rect x="2" y="2" width="12" height="3" fill="#222222"/>
-                                <rect x="3" y="3" width="10" height="1" fill="#c7c7c7"/>
-                            </g>
-                            <rect x="3" y="5" width="10" height="10" fill="#222222"/>
-                            <rect x="4" y="6" width="8" height="8" fill="#bdbdbd"/>
-                            <rect x="4" y="6" width="1" height="8" fill="#d8d8d8"/>
-                            <rect x="6" y="7" width="1" height="6" fill="#7d7d7d"/>
-                            <rect x="9" y="7" width="1" height="6" fill="#7d7d7d"/>
-                        </svg>
+                        <?php afficherIconePoubelle('pc-btn-supprimer__icone'); ?>
                         <span>Supprimer mon compte</span>
                     </button>
 

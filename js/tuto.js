@@ -210,12 +210,9 @@ function basculerVol() {
   afficherModeDeplacement();
 }
 
-// No clip : traverser les blocs (bouton « No clip » ou touche N en vue Minecraft)
+// No clip : traverser les blocs (touche N, seulement en vue Minecraft)
 function basculerNoClip() {
   noClip = !noClip;
-  const bouton = document.getElementById('btnNoClip');
-  bouton.setAttribute('aria-pressed', String(noClip));
-  bouton.textContent = noClip ? 'No clip : activé' : 'No clip : désactivé';
 
   if (joueur) {
     joueur.vitesseY = 0;
@@ -625,7 +622,6 @@ function setupListeners() {
 
   // Vue Minecraft
   document.getElementById('btnVueMinecraft').addEventListener('click', surClicVueMinecraft);
-  document.getElementById('btnNoClip').addEventListener('click', basculerNoClip);
   document.addEventListener('pointerlockchange', surChangementVerrouillage);
   document.addEventListener('mousemove', surMouvementSouris);
   document.addEventListener('keydown', surToucheEnfoncee);
@@ -701,8 +697,6 @@ async function initialiserVisionneuse() {
     const btnVueMinecraft = document.getElementById('btnVueMinecraft');
     btnVueMinecraft.disabled = false;
     btnVueMinecraft.hidden = !('requestPointerLock' in canvas) || !matchMedia('(any-pointer: fine)').matches;
-    // Le no clip ne sert qu'en vue Minecraft : même disponibilité
-    document.getElementById('btnNoClip').hidden = btnVueMinecraft.hidden;
     afficherEtat('');
   } catch (erreur) {
     console.error(erreur);

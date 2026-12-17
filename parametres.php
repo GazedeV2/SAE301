@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'contrasteEleve'       => $case('contrasteEleve'),
                 'policeDyslexie'       => $case('policeDyslexie'),
                 'modeNuit'             => ($_POST['modeNuit'] ?? '0') === '1' ? 1 : 0,
-                'langue'               => $choix('langue'),
+                'langue'               => 'fr', // le site est uniquement en français
                 'economieDonnees'      => $case('economieDonnees'),
                 'notificationsActives' => $case('notificationsActives'),
                 'cookies'              => $choix('cookies'),
@@ -133,7 +133,6 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
         </div>
 
         <?php
-          afficherReglageListe('langue', 'Langue', $listes['langue'], $preferences['langue']);
           afficherInterrupteur('economieDonnees', 'Mode économie de données (vue 3D chargée au clic)', (bool) $preferences['economieDonnees']);
         ?>
       </fieldset>

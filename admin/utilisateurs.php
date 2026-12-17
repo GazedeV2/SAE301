@@ -204,8 +204,8 @@ $nombre = fn(int $n) => number_format($n, 0, ',', ' ');
     <?php endif; ?>
 
     <p class="admin__aide">
-      Un compte suspendu ne peut plus se connecter ; ses créations sont masquées jusqu'à une éventuelle réactivation.
-      Chaque suspension est gardée dans l'<a href="signalements.php?vue=historique">historique des décisions</a>.
+      <span>Un compte suspendu ne peut plus se connecter ; ses créations sont masquées jusqu'à une éventuelle réactivation.
+      Chaque suspension est gardée dans l'<a href="signalements.php?vue=historique">historique des décisions</a>.</span>
     </p>
   </main>
 </div>

@@ -13,8 +13,8 @@ function afficherPiedDePage(string $racine = '', bool $compact = false): void
             <li><a href="<?= $racine ?>mentions-legales.php">Mentions légales</a></li>
             <li><a href="<?= $racine ?>cgu.php"><abbr title="Conditions générales d'utilisation">CGU</abbr></a></li>
             <li><a href="<?= $racine ?>confidentialite.php">Confidentialité</a></li>
-            <li>Projet étudiant</li>
-            <li lang="en">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</li>
+            <li>Cubarium · projet étudiant non commercial</li>
+            <li>Non affilié à Mojang ni Microsoft</li>
           </ul>
         </footer>
         <?php
@@ -42,15 +42,17 @@ function afficherPiedDePage(string $racine = '', bool $compact = false): void
         <section class="site-pied__colonne" aria-labelledby="piedPropos">
           <h2 class="site-pied__titre" id="piedPropos">À propos</h2>
           <ul class="site-pied__liens">
-            <li><a href="<?= $racine ?>a-propos.php">Le Puy-en-Velay</a></li>
+            <li><a href="<?= $racine ?>a-propos.php">En savoir plus</a></li>
             <li><a href="<?= $racine ?>contact.php">Contact</a></li>
           </ul>
         </section>
       </div>
 
       <div class="site-pied__bas">
-        <p>Cubarium · projet étudiant non commercial</p>
-        <p lang="en">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+        <div class="site-pied__bas-contenu">
+          <p>Cubarium · projet étudiant non commercial</p>
+          <p>Non affilié à Mojang ni Microsoft</p>
+        </div>
       </div>
     </footer>
     <?php

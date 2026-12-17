@@ -16,7 +16,6 @@ function appliquerApercu() {
   html.dataset.police = coche('policeDyslexie') ? 'dyslexie' : 'normale';
   html.dataset.tailleTexte = document.getElementById('tailleTexte').value;
   html.dataset.mode = document.getElementById('modeNuit').value === '1' ? 'nuit' : 'jour';
-  html.lang = document.getElementById('langue').value;
 }
 
 function marquerModifie() {

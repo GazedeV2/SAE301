@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/afficherIconePoubelle.php';
 require_once __DIR__ . '/e.php';
 
 /**
@@ -28,7 +29,7 @@ function afficherCarteCompte(array $c, string $jetonCsrf, string $ongletActuel):
           <input type="hidden" name="idCreation" value="<?= $id ?>">
           <button type="submit" name="action" value="supprimer" class="carte__supprimer"
                   data-titre="<?= e($c['titre']) ?>"
-                  aria-label="Supprimer « <?= e($c['titre']) ?> »"></button>
+                  aria-label="Supprimer « <?= e($c['titre']) ?> »"><?php afficherIconePoubelle(); ?></button>
         </form>
       </div>
 

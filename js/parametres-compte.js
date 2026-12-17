@@ -114,7 +114,8 @@ function surEnvoiSuppression(e) {
    Mise en place des écouteurs
    ========================================================= */
 function setupListeners() {
-  document.querySelectorAll('button[aria-controls]').forEach((bouton) => {
+  // « main » : la cloche de l'en-tête a aussi un aria-controls, elle garde son propre script
+  document.querySelectorAll('main button[aria-controls]').forEach((bouton) => {
     bouton.addEventListener('click', surClicOuvrir);
   });
   document.querySelectorAll('[data-annuler]').forEach((bouton) => {

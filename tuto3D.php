@@ -379,7 +379,6 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
       <div class="tuto3d-outils">
         <button type="button" class="tuto3d-outil tuto3d-outil--texte tuto3d-outil--minecraft" id="btnVueMinecraft" disabled>Vue Minecraft</button>
         <!-- No clip : en vue Minecraft, on traverse les blocs (aussi avec la touche N) -->
-        <button type="button" class="tuto3d-outil tuto3d-outil--texte tuto3d-outil--noclip" id="btnNoClip" aria-pressed="false">No clip : désactivé</button>
         <button type="button" class="tuto3d-outil tuto3d-outil--texte tuto3d-outil--plein-ecran" id="btnPleinEcran">Plein écran</button>
         <button type="button" class="tuto3d-outil tuto3d-outil--recentrer" id="btnRecentrer" aria-label="Recentrer la vue"></button>
         <button type="button" class="tuto3d-outil" id="btnZoomPlus" aria-label="Zoomer">+</button>

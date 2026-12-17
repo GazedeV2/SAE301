@@ -130,7 +130,7 @@ function surClicHerobrine(e) {
    ========================================================= */
 let clicsCloche = [];
 
-function surClicCloche(e) {
+function surClicClocheEasterEgg(e) {
   const maintenant = Date.now();
   clicsCloche = clicsCloche.filter((temps) => maintenant - temps < DELAI_CLICS_CLOCHE);
   clicsCloche.push(maintenant);
@@ -292,7 +292,7 @@ function setupEasterEggs() {
   surveillerProgres();
 
   document.querySelector('.compte-herobrine__tete')?.addEventListener('click', surClicHerobrine);
-  document.getElementById('btnNotifications')?.addEventListener('click', surClicCloche);
+  document.getElementById('btnNotifications')?.addEventListener('click', surClicClocheEasterEgg);
 
   // Engrenage de la page compte : souris dessus ou sélection au clavier (Tab)
   const engrenage = document.querySelector('.compte .profil__parametres');

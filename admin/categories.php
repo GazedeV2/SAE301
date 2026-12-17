@@ -6,6 +6,7 @@
  */
 require_once __DIR__ . '/../fonctions/demarrerSession.php';
 require_once __DIR__ . '/../fonctions/afficherLienEspaceAdmin.php';
+require_once __DIR__ . '/../fonctions/afficherIconePoubelle.php';
 demarrerSession();
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../constantes.php';
@@ -145,7 +146,7 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
                   <input type="hidden" name="csrf" value="<?= e($jeton) ?>">
                   <input type="hidden" name="id" value="<?= $id ?>">
                   <button type="submit" name="action" value="supprimer" class="categorie__supprimer"
-                          aria-label="Supprimer « <?= e($c['nom']) ?> »"></button>
+                          aria-label="Supprimer « <?= e($c['nom']) ?> »"><?php afficherIconePoubelle(); ?></button>
                 </form>
 
                 <!-- Renommage -->
