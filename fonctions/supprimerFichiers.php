@@ -12,7 +12,8 @@ function supprimerFichiers(array $chemins): void
             continue;
         }
         $dansNosDossiers = str_starts_with($chemin, DOSSIER_NBT . '/')
-                        || str_starts_with($chemin, DOSSIER_CAPTURES . '/');
+                        || str_starts_with($chemin, DOSSIER_CAPTURES . '/')
+                        || str_starts_with($chemin, DOSSIER_AVATARS . '/');
         if ($dansNosDossiers) {
             @unlink(__DIR__ . '/../' . $chemin);
         }

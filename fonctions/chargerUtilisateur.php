@@ -6,7 +6,7 @@
 function chargerUtilisateur(PDO $pdo, int $idUtilisateur): ?array
 {
     $req = $pdo->prepare('
-        SELECT u.idUtilisateur, u.pseudo, u.photoProfil, u.dateInscription,
+        SELECT u.idUtilisateur, u.pseudo, u.email, u.photoProfil, u.dateInscription,
                (SELECT COUNT(*) FROM creation c WHERE c.idUtilisateur = u.idUtilisateur) AS nbTutoriels,
                (SELECT COUNT(*) FROM favori f   WHERE f.idUtilisateur = u.idUtilisateur) AS nbFavoris
         FROM utilisateur u
