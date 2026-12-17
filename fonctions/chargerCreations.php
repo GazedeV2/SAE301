@@ -37,7 +37,7 @@ function chargerCreations(
     $sql = "
         SELECT c.idCreation, c.titre, c.dimension, c.difficulte, c.taille,
                c.tempsEstime, c.estPreset, c.categorie,
-               u.pseudo,
+               u.pseudo, u.photoProfil,
                (SELECT cap.url FROM capture cap
                  WHERE cap.idCreation = c.idCreation
                  ORDER BY cap.idCapture LIMIT 1)                       AS apercuUrl,

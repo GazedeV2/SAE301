@@ -99,7 +99,6 @@ if ($tuto) {
     $ouvrirSignalement = $peutSignaler && !$dejaSignale && $idUtilisateur !== null && isset($_GET['signaler']);
 
     $meta = array_filter([
-        'par ' . $tuto['pseudo'],
         $tuto['estPreset'] ? 'preset' : 'communauté',
         $tuto['categorie'],
         $tuto['dimension'],
@@ -157,7 +156,20 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
 
     <div class="tuto3d-identite">
       <h1 class="tuto3d-titre"><?= e($tuto['titre']) ?></h1>
-      <p class="tuto3d-meta"><?= e(implode(' · ', $meta)) ?></p>
+      <p class="tuto3d-meta">
+        <!-- Créateur du tutoriel : photo de profil (ou initiale) et pseudo -->
+        <span class="tuto3d-auteur">
+          <?php if (!empty($tuto['photoProfil'])): ?>
+            <img src="<?= e($tuto['photoProfil']) ?>" alt="" class="tuto3d-auteur__avatar" width="22" height="22">
+          <?php else: ?>
+            <span class="tuto3d-auteur__avatar tuto3d-auteur__avatar--initiale" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($tuto['pseudo'], 0, 1))) ?></span>
+          <?php endif; ?>
+          <span>par <strong class="tuto3d-auteur__pseudo"><?= e($tuto['pseudo']) ?></strong></span>
+        </span>
+        <?php if ($meta): ?>
+          <span>· <?= e(implode(' · ', $meta)) ?></span>
+        <?php endif; ?>
+      </p>
     </div>
 
     <p class="tuto3d-stats">

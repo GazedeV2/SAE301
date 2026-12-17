@@ -2253,9 +2253,45 @@ html[data-contraste="eleve"] .page-tuto3d {
 }
 
 .tuto3d-meta {
-  margin: 0.1rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.35rem;
+  margin: 0.25rem 0 0;
   color: var(--tuto3d-gris-texte);
   font-size: 0.72rem;
+}
+
+/* Créateur du tutoriel : photo de profil (ou initiale) et pseudo */
+.tuto3d-auteur {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* « .tuto3d-auteur » en plus : plus précis que « .page-tuto3d img { height: auto } » */
+.tuto3d-auteur .tuto3d-auteur__avatar {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--tuto3d-bord);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.tuto3d-auteur__avatar--initiale {
+  display: grid;
+  place-items: center;
+  background: var(--vert);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tuto3d-auteur__pseudo {
+  color: var(--texte);
+  font-weight: 600;
 }
 
 .tuto3d-stats {
@@ -3983,6 +4019,7 @@ body:has(> main.compte, > main.publier, > main.parametres) .site-entete {
   flex-direction: column;
   align-items: flex-start;     /* le badge garde sa taille au lieu de s'étirer */
   gap: var(--espace-1);
+  flex: 1;                     /* la ligne du créateur reste en bas de la carte */
   padding: var(--espace-2);
 }
 
@@ -3997,6 +4034,45 @@ body:has(> main.compte, > main.publier, > main.parametres) .site-entete {
   margin: 0;
   color: var(--gris-texte);
   font-size: 0.8125rem;
+}
+
+/* Créateur du tutoriel : photo de profil (ou initiale) et pseudo */
+.tutos .carte__auteur {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-1);
+  max-width: 100%;
+  margin: 0;
+  margin-top: auto;            /* reste en bas de la carte */
+  color: var(--gris-texte);
+  font-size: 0.8125rem;
+}
+
+.tutos .carte__avatar {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--marron-terre);
+}
+
+.tutos .carte__avatar--initiale {
+  display: grid;
+  place-items: center;
+  background-color: var(--vert-herbe);
+  color: var(--blanc);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tutos .carte__pseudo {
+  overflow: hidden;
+  color: var(--texte);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Badge « preset » : structure officielle, fond or */

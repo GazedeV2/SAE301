@@ -16,7 +16,7 @@ function chargerTutoriel(PDO $pdo, int $idCreation, ?int $idUtilisateur, bool $e
     $visibilite = $estAdmin ? '' : 'AND ((c.statut = ? AND u.estSuspendu = 0) OR c.idUtilisateur = ?)';
 
     $req = $pdo->prepare('
-        SELECT c.*, u.pseudo,
+        SELECT c.*, u.pseudo, u.photoProfil,
                (SELECT COUNT(*) FROM aime a   WHERE a.idCreation = c.idCreation) AS nbAimes,
                (SELECT COUNT(*) FROM visite v WHERE v.idCreation = c.idCreation) AS nbVisites,
                EXISTS(SELECT 1 FROM aime a
