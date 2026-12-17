@@ -11,6 +11,14 @@ const PHRASES = [
   'Aussi en mode créatif !',
   'Attention aux creepers !',
   'Pioche non fournie !',
+  'GTA 6 goty',
+  'C418 le goat !',
+  'SAE 301',
+  'R.I.P technoblade',
+  'SAIKO SAIKO',
+  'FEIK!!',
+  'ryōiki tenkai',
+  'Bye 2026 !',
 ];
 
 /* =========================================================
