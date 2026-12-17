@@ -39,9 +39,10 @@ export function analyserStructure(racine) {
     total++;
   }
 
-  // Doit correspondre à listesChoix()['tailles'] côté PHP
+  // Doit correspondre à listesChoix()['tailles'] côté PHP.
+  // Paliers choisis par le groupe : petite jusqu'à 32 blocs, moyenne jusqu'à 64, grande au-delà (pas de maximum)
   const plusGrandCote = Math.max(...dimensions);
-  const taille = plusGrandCote <= 16 ? 'Petite' : plusGrandCote <= 48 ? 'Moyenne' : 'Grande';
+  const taille = plusGrandCote <= 32 ? 'Petite' : plusGrandCote <= 64 ? 'Moyenne' : 'Grande';
 
   return { dimensions, taille, blocs, total };
 }
