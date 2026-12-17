@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : jeu. 17 déc. 2026 à 11:26
+-- Généré le : jeu. 17 déc. 2026 à 11:39
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -43,7 +43,7 @@ CREATE TABLE `bloc` (
   `nom` varchar(120) NOT NULL,
   `texture` varchar(500) DEFAULT NULL,
   `tailleStack` int(11) NOT NULL DEFAULT 64
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -95,7 +95,7 @@ CREATE TABLE `contient` (
   `idCreation` int(11) NOT NULL,
   `idBloc` int(11) NOT NULL,
   `quantite` int(11) NOT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -118,7 +118,7 @@ CREATE TABLE `creation` (
   `statut` varchar(20) NOT NULL DEFAULT 'brouillon',
   `dateCreation` datetime NOT NULL DEFAULT current_timestamp(),
   `idUtilisateur` int(11) NOT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -201,7 +201,7 @@ CREATE TABLE `signalement` (
   `idUtilisateur` int(11) NOT NULL,
   `idCreation` int(11) DEFAULT NULL,
   `idUtilisateurSignale` int(11) DEFAULT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
