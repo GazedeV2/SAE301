@@ -368,8 +368,6 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
       <?php endif; ?>
 
       <div class="analyse-nbt" id="analyseNbt" aria-live="polite" hidden></div>
-
-      <a href="aide-nbt.php" class="lien-aide">Comment récupérer mon fichier .nbt ?</a>
     </div>
 
     <!-- ===== Informations ===== -->
@@ -486,10 +484,12 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
                data-auto="<?= $modification ? '0' : '1' ?>" hidden>
             <div class="tuto-guide__trou" aria-hidden="true"></div>
             <section class="tuto-guide__carte" role="dialog" aria-modal="true"
-                     aria-labelledby="tutoTitre" aria-describedby="tutoTexte">
+                     aria-labelledby="tutoTitre" aria-describedby="tutoTexte tutoListe">
               <p class="tuto-guide__etape" id="tutoEtape"></p>
               <h2 class="tuto-guide__titre" id="tutoTitre" tabindex="-1"></h2>
               <p class="tuto-guide__texte" id="tutoTexte"></p>
+              <!-- Marche à suivre de l'étape (rempli par js/tutoPublier.js si l'étape en a une) -->
+              <ol class="tuto-guide__liste" id="tutoListe" hidden></ol>
               <div class="tuto-guide__bas">
                 <div>
                   <ol class="tuto-guide__points" aria-hidden="true">

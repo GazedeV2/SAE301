@@ -717,10 +717,6 @@ html[data-animations="reduites"] *::after {
 }
 
 /* Le lien d'aide ne s'étire pas sur toute la largeur */
-.publier__nbt .lien-aide {
-  align-self: flex-start;
-}
-
 /* Colonne de droite : un champ sous l'autre, 24px d'écart */
 .publier__champs {
   display: flex;
@@ -1089,6 +1085,8 @@ html[data-animations="reduites"] *::after {
   --gris-texte: #383838;
   position: fixed;
   width: min(400px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);   /* carte trop haute (petit écran) : elle défile */
+  overflow-y: auto;
   padding: 20px;
   border: 2px solid var(--vert-herbe);
   border-radius: var(--arrondi-carte);
@@ -1120,6 +1118,28 @@ html[data-animations="reduites"] *::after {
   margin: 0 0 var(--espace-2);
   color: var(--gris-texte);
   font-size: 0.9375rem;
+}
+
+/* Marche à suivre d'une étape (ex. récupérer le fichier .nbt) */
+.tuto-guide__liste {
+  margin: calc(-1 * var(--espace-1)) 0 var(--espace-2);
+  padding-left: 22px;
+  color: var(--gris-texte);
+  font-size: 0.9375rem;
+}
+
+.tuto-guide__liste li + li {
+  margin-top: 6px;
+}
+
+/* Commandes et dossiers : police à chasse fixe sur fond parchemin */
+.tuto-guide__liste code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--parchemin);
+  color: var(--noir-obsidienne);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;   /* le long chemin passe à la ligne */
 }
 
 /* Points de progression à gauche, boutons à droite */
