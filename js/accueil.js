@@ -5,12 +5,6 @@
 const PHRASES = [
   'Visite en 3D !',
   'Couche par couche !',
-  'Sans lancer le jeu !',
-  'Fait avec des cubes !',
-  '100 % bloc !',
-  'Aussi en mode créatif !',
-  'Attention aux creepers !',
-  'Pioche non fournie !',
   'GTA 6 goty',
   'C418 le goat !',
   'SAE 301',
@@ -19,6 +13,14 @@ const PHRASES = [
   'FEIK!!',
   'ryōiki tenkai',
   'Bye 2026 !',
+  'Im old !',
+  'Merry Krissmoss !',
+  'Mark !',
+  'Blocs.',
+  'Tutoriels intéractifs !',
+  'Partage tes créations !',
+  'Poulet :D',
+  'All hail Notch !',
 ];
 const PHRASE_ANNIVERSAIRE = 'Joyeux anniversaire Minecraft !'; // le 17 mai (sortie du jeu en 2009)
 
