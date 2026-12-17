@@ -1,5 +1,59 @@
 /* =========================================================
-   PAGE 404 — socle, header et footer repris de parametres-compte
+   POLICES — identiques à parametres-compte.php
+   ========================================================= */
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src:
+    url("../font/PixelifySans-VariableFont_wght.ttf") format("truetype"),
+    url("../fonts/PixelifySans-VariableFont_wght.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src:
+    url("../font/Poppins-Regular.ttf") format("truetype"),
+    url("../fonts/Poppins-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src:
+    url("../font/Poppins-Medium.ttf") format("truetype"),
+    url("../fonts/Poppins-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src:
+    url("../font/Poppins-SemiBold.ttf") format("truetype"),
+    url("../fonts/Poppins-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src:
+    url("../font/Poppins-Bold.ttf") format("truetype"),
+    url("../fonts/Poppins-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================================
+   PAGE 404 — socle, typos, header et footer de parametres-compte
    ========================================================= */
 
 .page-404 {
@@ -32,6 +86,7 @@
   overflow-x: clip;
   font-family: var(--pc-police-texte);
   font-size: 1rem;
+  font-weight: 400;
   line-height: 1.5;
   color: var(--pc-texte);
 
@@ -40,6 +95,7 @@
   image-rendering: pixelated;
 }
 
+/* ----- Modes d'accessibilité ----- */
 html[data-mode="nuit"] .page-404 {
   --pc-texte: #f0f0f0;
   --pc-texte-doux: #c9c9c9;
@@ -57,6 +113,7 @@ html[data-contraste="eleve"] .page-404 {
   --pc-texte: #000000;
   --pc-texte-doux: #000000;
   --pc-surface: #ffffff;
+  --pc-surface-entete: #ffffff;
   --pc-vert: #1f5a0a;
   --pc-vert-survol: #143f05;
   --pc-vert-bord: #000000;
@@ -77,10 +134,19 @@ html[data-police="dyslexie"] .page-404 {
   line-height: 1.7;
 }
 
+/* ----- Base interne à la page 404 ----- */
 .page-404 *,
 .page-404 *::before,
 .page-404 *::after {
   box-sizing: border-box;
+}
+
+.page-404 button,
+.page-404 input,
+.page-404 select,
+.page-404 textarea,
+.page-404 code {
+  font-family: inherit;
 }
 
 .page-404 img {
@@ -94,7 +160,7 @@ html[data-police="dyslexie"] .page-404 {
   outline-offset: 3px;
 }
 
-/* ----- Header (copie conforme de .page-parametres-compte .pc-entete) ----- */
+/* ----- Header (identique à parametres-compte.php) ----- */
 .page-404 .pc-entete {
   position: relative;
   z-index: 15;
@@ -110,6 +176,7 @@ html[data-police="dyslexie"] .page-404 {
   border: 2px solid var(--pc-vert-bord);
   border-radius: var(--pc-rayon);
   box-shadow: none;
+  font-family: var(--pc-police-texte);
 }
 
 .page-404 .pc-entete__logo {
@@ -150,6 +217,7 @@ html[data-police="dyslexie"] .page-404 {
   border-radius: var(--pc-rayon-petit);
   background: var(--pc-surface-entete);
   color: var(--pc-texte);
+  font-family: var(--pc-police-texte);
   font-size: 0.85rem;
   font-weight: 500;
   text-decoration: none;
@@ -205,7 +273,6 @@ html[data-police="dyslexie"] .page-404 {
   background: var(--pc-surface);
   border: 2px solid var(--pc-vert);
   border-radius: var(--pc-rayon);
-  box-shadow: var(--pc-ombre);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -214,16 +281,21 @@ html[data-police="dyslexie"] .page-404 {
 
 .page-404 .p404-blocs {
   display: grid;
-  grid-template-columns: repeat(4, 52px);
-  gap: 6px;
+  grid-template-columns: repeat(4, 56px);
+  gap: 12px;
+  place-items: center;
   margin-bottom: 2rem;
 }
 
 .page-404 .p404-blocs img {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   object-fit: contain;
   image-rendering: pixelated;
+}
+
+.page-404 .p404-blocs img:not(.p404-bloc--mystere) {
+  transform: scale(1.22);
 }
 
 .page-404 .p404-bloc--mystere {
@@ -241,22 +313,23 @@ html[data-police="dyslexie"] .page-404 {
 }
 
 .page-404 .p404-code {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.6rem;
   padding: 0.25rem 0.75rem;
   background: var(--pc-vert-clair);
   border: 1.5px solid var(--pc-vert-bord);
   border-radius: 999px;
   color: var(--pc-vert);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-family: var(--pc-police-texte);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .page-404 .p404-titre {
   margin: 0 0 0.85rem;
   font-family: var(--pc-police-pixel);
-  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  font-size: 2.5rem;
   font-weight: 700;
   line-height: 1.2;
   color: var(--pc-texte);
@@ -265,7 +338,10 @@ html[data-police="dyslexie"] .page-404 {
 .page-404 .p404-texte {
   margin: 0 0 1.4rem;
   max-width: 38ch;
-  font-size: 0.95rem;
+  font-family: var(--pc-police-texte);
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.5;
   color: var(--pc-texte-doux);
 }
 
@@ -279,8 +355,9 @@ html[data-police="dyslexie"] .page-404 {
   border-radius: var(--pc-rayon-petit);
   color: var(--pc-texte);
   font-family: var(--pc-police-texte);
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
@@ -295,11 +372,13 @@ html[data-police="dyslexie"] .page-404 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.55rem 1.2rem;
+  padding: 0.5rem 1rem;
   border-radius: var(--pc-rayon-petit);
   border: 1.5px solid transparent;
-  font-size: 0.88rem;
+  font-family: var(--pc-police-texte);
+  font-size: 0.85rem;
   font-weight: 500;
+  line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -327,12 +406,13 @@ html[data-police="dyslexie"] .page-404 {
   background: var(--pc-vert-clair);
 }
 
-/* ----- Footer (copie conforme de .page-parametres-compte .pc-pied) ----- */
+/* ----- Footer (identique à parametres-compte.php) ----- */
 .page-404 .pc-pied {
   position: relative;
   z-index: 2;
   margin-top: auto;
   color: #ffffff;
+  font-family: var(--pc-police-texte);
   background: #1c1820 url("../images/fond-pied.webp") center top / 832px 192px
     repeat;
   image-rendering: pixelated;
@@ -369,6 +449,7 @@ html[data-police="dyslexie"] .page-404 {
 
 .page-404 .pc-pied__liens a {
   color: var(--pc-lien-pied);
+  font-family: var(--pc-police-texte);
   font-size: 0.85rem;
   font-weight: 600;
   text-underline-offset: 3px;
@@ -382,6 +463,7 @@ html[data-police="dyslexie"] .page-404 {
 .page-404 .pc-pied__bas {
   background: rgba(0, 0, 0, 0.55);
   padding: 0.75rem 0;
+  font-family: var(--pc-police-texte);
   font-size: 0.72rem;
   font-weight: 600;
 }
@@ -404,6 +486,7 @@ html[data-police="dyslexie"] .page-404 {
   text-align: right;
 }
 
+/* ----- Mouvement réduit & Responsive ----- */
 @media (prefers-reduced-motion: reduce) {
   .page-404 .p404-bloc--mystere {
     animation: none;
@@ -419,14 +502,18 @@ html[data-animations="reduites"] .page-404 .p404-bloc--mystere {
     justify-content: center;
   }
 
+  .page-404 .p404-titre {
+    font-size: 2rem;
+  }
+
   .page-404 .p404-blocs {
-    grid-template-columns: repeat(4, 42px);
-    gap: 4px;
+    grid-template-columns: repeat(4, 44px);
+    gap: 10px;
   }
 
   .page-404 .p404-blocs img {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
   }
 
   .page-404 .p404-actions {

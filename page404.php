@@ -51,14 +51,14 @@ $urlDemandee = ($_SERVER['HTTP_HOST'] ?? 'cubarium.fr') . ($_SERVER['REQUEST_URI
     <main class="p404-contenu" id="contenu">
         <section class="p404-carte" aria-labelledby="titre-404">
             <div class="p404-blocs" role="img" aria-label="Un bloc manque dans une rangée de blocs de terre et de pierre">
-                <img src="images/bloc_terre.webp" alt="" width="52" height="52">
-                <img src="images/bloc_terre.webp" alt="" width="52" height="52">
+                <img src="images/bedrock.webp" alt="" width="52" height="52">
+                <img src="images/bedrock.webp" alt="" width="52" height="52">
                 <img src="images/bloc_point_interrogation.webp" alt="" width="52" height="52" class="p404-bloc--mystere">
-                <img src="images/bloc_terre.webp" alt="" width="52" height="52">
-                <img src="images/bloc_pierre.webp" alt="" width="52" height="52">
-                <img src="images/bloc_pierre.webp" alt="" width="52" height="52">
-                <img src="images/bloc_pierre.webp" alt="" width="52" height="52">
-                <img src="images/bloc_pierre.webp" alt="" width="52" height="52">
+                <img src="images/bedrock.webp" alt="" width="52" height="52">
+                <img src="images/bedrock.webp" alt="" width="52" height="52">
+                <img src="images/bedrock.webp" alt="" width="52" height="52">
+                <img src="images/bedrock.webp" alt="" width="52" height="52">
+                <img src="images/bedrock.webp" alt="" width="52" height="52">
             </div>
 
             <p class="p404-code">Erreur 404</p>
