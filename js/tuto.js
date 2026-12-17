@@ -647,5 +647,44 @@ function demarrerVisionneuse() {
   }
 }
 
+/* =========================================================
+   Fenêtre « Signaler » (<dialog> de tuto3D.php)
+   ========================================================= */
+function initialiserSignalement() {
+  const fenetre = document.getElementById('signaler');
+  // Pas de fenêtre (visiteur, auteur…) ou navigateur trop ancien : le lien recharge la page
+  if (!fenetre || typeof fenetre.showModal !== 'function') return;
+
+  const ouvrir = () => {
+    if (fenetre.open) fenetre.close(); // ouverte par PHP : on la rouvre en vraie fenêtre modale
+    fenetre.showModal();
+  };
+
+  document.querySelector('[data-ouvrir-signalement]')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    ouvrir();
+  });
+  fenetre.querySelector('[data-fermer-signalement]').addEventListener('click', (e) => {
+    e.preventDefault();
+    fenetre.close();
+  });
+  // Clic sur le voile autour de la fenêtre : on ferme
+  fenetre.addEventListener('click', (e) => {
+    if (e.target === fenetre) fenetre.close();
+  });
+
+  // La précision devient obligatoire avec le motif « Autre »
+  const precision = document.getElementById('precisionSignalement');
+  fenetre.querySelectorAll('input[name="motif"]').forEach((choix) => {
+    choix.addEventListener('change', () => {
+      precision.required = choix.value === 'Autre';
+    });
+  });
+
+  // Après une connexion ou une erreur, la page arrive avec la fenêtre ouverte
+  if (fenetre.hasAttribute('open')) ouvrir();
+}
+
 window.addEventListener('load', setupListeners);
+window.addEventListener('load', initialiserSignalement);
 window.addEventListener('load', demarrerVisionneuse);
