@@ -1,7 +1,99 @@
-/* =========================================================
-   HEADER — classes communes
-   ========================================================= */
-.pc-entete {
+.page-404 {
+  --p404-police-texte:
+    "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --p404-police-pixel: "Pixelify Sans", "Poppins", monospace;
+
+  --p404-vert: #4a8a2a;
+  --p404-vert-survol: #3c7420;
+  --p404-vert-bord: #62a640;
+  --p404-vert-clair: #f2f7ee;
+
+  --p404-texte: #1d1d1d;
+  --p404-texte-doux: #6e6e6e;
+  --p404-surface: #ffffff;
+  --p404-surface-entete: #ffffff;
+  --p404-lien-pied: #5ee0cf;
+  --p404-focus: #1a73e8;
+
+  --p404-rayon: 12px;
+  --p404-rayon-petit: 6px;
+  --p404-ombre: 0 4px 0 rgba(0, 0, 0, 0.12), 0 10px 24px rgba(60, 40, 0, 0.15);
+  --p404-largeur-max: 1420px;
+  --p404-marge-cote: clamp(1.25rem, 3.2vw, 3rem);
+
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  font-family: var(--p404-police-texte);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--p404-texte);
+
+  background: #f3e9cc url("../images/terractotaclaire.webp") center top / 832px
+    512px repeat;
+  image-rendering: pixelated;
+}
+
+/* ----- Modes d'accessibilité ----- */
+html[data-mode="nuit"] .page-404 {
+  --p404-texte: #f0f0f0;
+  --p404-texte-doux: #c9c9c9;
+  --p404-surface: #262626;
+  --p404-surface-entete: #1c1c1c;
+  --p404-vert-clair: #1f2b1a;
+  --p404-ombre: 0 4px 0 rgba(0, 0, 0, 0.4), 0 10px 24px rgba(0, 0, 0, 0.45);
+  --p404-focus: #8ab4f8;
+  background-image:
+    linear-gradient(rgba(10, 8, 4, 0.62), rgba(10, 8, 4, 0.62)),
+    url("../images/terractotaclaire.webp");
+}
+
+html[data-contraste="eleve"] .page-404 {
+  --p404-texte: #000000;
+  --p404-texte-doux: #000000;
+  --p404-surface: #ffffff;
+  --p404-surface-entete: #ffffff;
+  --p404-vert: #1f5a0a;
+  --p404-vert-survol: #143f05;
+  --p404-vert-bord: #000000;
+  --p404-lien-pied: #7ff9ea;
+}
+
+html[data-contraste="eleve"][data-mode="nuit"] .page-404 {
+  --p404-texte: #ffffff;
+  --p404-texte-doux: #ffffff;
+  --p404-surface: #000000;
+  --p404-surface-entete: #000000;
+  --p404-vert-bord: #ffffff;
+}
+
+html[data-police="dyslexie"] .page-404 {
+  --p404-police-texte: "OpenDyslexic", "Lexend", Verdana, Tahoma, sans-serif;
+  --p404-police-pixel: var(--p404-police-texte);
+  line-height: 1.7;
+}
+
+.page-404 *,
+.page-404 *::before,
+.page-404 *::after {
+  box-sizing: border-box;
+}
+
+.page-404 img {
+  max-width: 100%;
+  height: auto;
+  image-rendering: auto;
+}
+
+.page-404 :focus-visible {
+  outline: 3px solid var(--p404-focus);
+  outline-offset: 3px;
+}
+
+/* ----- Header (identique à la page modèle) ----- */
+.page-404 .pc-entete {
   position: relative;
   z-index: 15;
   display: flex;
@@ -9,79 +101,79 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
-  width: min(1420px, calc(100% - (clamp(1.25rem, 3.2vw, 3rem) * 2)));
+  width: min(
+    var(--p404-largeur-max),
+    calc(100% - (var(--p404-marge-cote) * 2))
+  );
   margin: 0.75rem auto 0;
   padding: 0.35rem 1rem;
-  box-sizing: border-box;
-  background: #ffffff;
-  border: 2px solid #62a640;
-  border-radius: 12px;
-  box-shadow:
-    0 4px 0 rgba(0, 0, 0, 0.12),
-    0 10px 24px rgba(60, 40, 0, 0.15);
-  font-family: var(--font);
+  background: var(--p404-surface-entete);
+  border: 2px solid var(--p404-vert-bord);
+  border-radius: var(--p404-rayon);
+  box-shadow: none;
+  font-family: var(--p404-police-texte);
 }
 
-.pc-entete__logo {
+.page-404 .pc-entete__logo {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
   text-decoration: none;
-  color: #1d1d1d;
+  color: var(--p404-texte);
 }
 
-.pc-entete__cube {
+.page-404 .pc-entete__cube {
   width: 32px;
   height: 32px;
   object-fit: contain;
 }
 
-.pc-entete__nom {
-  font-family: "Pixelify Sans", "Poppins", monospace;
+.page-404 .pc-entete__nom {
+  font-family: var(--p404-police-pixel);
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.pc-entete__actions {
+.page-404 .pc-entete__actions {
   display: flex;
   align-items: center;
   gap: 0.85rem;
 }
 
-.pc-entete__bouton {
+.page-404 .pc-entete__bouton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   padding: 0.45rem 1rem;
   border: 1.5px solid currentColor;
-  border-radius: 6px;
-  background: #ffffff;
-  color: #1d1d1d;
+  border-radius: var(--p404-rayon-petit);
+  background: var(--p404-surface-entete);
+  color: var(--p404-texte);
   font-size: 0.85rem;
   font-weight: 500;
   text-decoration: none;
   line-height: 1.2;
-  transition: background-color 0.15s, color 0.15s;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
 }
 
-.pc-entete__bouton:hover {
-  background: #1d1d1d;
-  color: #ffffff;
+.page-404 .pc-entete__bouton:hover {
+  background: var(--p404-texte);
+  color: var(--p404-surface-entete);
 }
 
-.pc-entete__cloche {
+.page-404 .pc-entete__cloche {
   display: grid;
   place-items: center;
-  width: auto;
-  height: auto;
   padding: 0.2rem;
-  border-radius: 6px;
+  border-radius: var(--p404-rayon-petit);
 }
 
-.pc-entete__cloche img {
+.page-404 .pc-entete__cloche img {
   width: 37px;
   height: 37px;
   max-width: none;
@@ -90,764 +182,281 @@
   transition: transform 0.15s;
 }
 
-.pc-entete__cloche:hover img {
+.page-404 .pc-entete__cloche:hover img {
   transform: rotate(-12deg);
 }
 
-@media (max-width: 640px) {
-  .pc-entete {
-    justify-content: center;
-  }
-}
-
-/* =========================================================
-   Cubarium – page « Mon compte »
-   ========================================================= */
-
-/* Taille du texte */
-html[data-taille-texte="petite"]      { font-size: 87.5%; }
-html[data-taille-texte="grande"]      { font-size: 112.5%; }
-html[data-taille-texte="tres-grande"] { font-size: 125%; }
-
-/* Mode nuit : plus simple si tes couleurs sont des variables CSS */
-html[data-mode="nuit"] { --fond: #1e1e24; --texte: #f2ede0; }
-
-/* Contraste élevé */
-html[data-contraste="eleve"] { --texte: #000; --fond: #fff; }
-
-/* Police dyslexie (ex. OpenDyslexic, à héberger dans ton dossier) */
-html[data-police="dyslexie"] body { font-family: "OpenDyslexic", sans-serif; }
-
-/* Réduire les animations */
-html[data-animations="reduites"] *,
-html[data-animations="reduites"] *::before,
-html[data-animations="reduites"] *::after {
-  animation: none !important;
-  transition: none !important;
-  scroll-behavior: auto !important;
-}
-title {
-  font-family: "OpenDyslexic";
-  src: url("../fonts/OpenDyslexic-Regular.otf");
-  font-weight: normal;
-  font-style: normal;
-}
-texte {
-  font-family:poppins;
-  src: url("../fonts/poppins.ttf");
-  font-weight: normal;
-  font-style: normal;
-}
-
-/* ----- Polices (hébergées dans le dossier font/, pas d'appel à Google) ----- */
-/* Titres : police pixel (une seule police « variable » pour toutes les graisses) */
-@font-face {
-  font-family: "Pixelify Sans";
-  src: url("../font/PixelifySans-VariableFont_wght.ttf") format("truetype");
-  font-weight: 400 700;
-  font-display: swap;          /* le texte s'affiche tout de suite, la police arrive après */
-}
-
-/* Texte : Poppins, seulement les 3 graisses utilisées (éco-conception) */
-@font-face {
-  font-family: "Poppins";
-  src: url("../font/Poppins-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Poppins";
-  src: url("../font/Poppins-SemiBold.ttf") format("truetype");
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Poppins";
-  src: url("../font/Poppins-Bold.ttf") format("truetype");
-  font-weight: 700;
-  font-display: swap;
-}
-
-/* ----- Variables de la charte graphique ----- */
-:root {
-  /* Couleurs de la charte */
-  --vert-herbe: #5D9C3A;
-  --vert-foret: #3B6B22;
-  --marron-terre: #8B5A2B;
-  --parchemin: #F3E3B8;
-  --bleu-diamant: #3ECFC2;
-  --noir-obsidienne: #1B1B1F;
-  --gris-pierre: #7A7A7A;
-  --gris-clair: #E6E6E6;
-  --rouge: #C62828;
-  --vert-emeraude: #2E9E5B;
-  --or: #F2B632;
-  --blanc: #FFFFFF;
-  --bleu-ciel: #BFE6FA;          /* fond des aperçus de carte */
-  --gris-texte: #383838;         /* gris foncé : lisible sur la texture de sable */
-
-  /* Rôles : ces deux noms sont utilisés par les préférences (mode nuit, contraste) */
-  --fond: var(--parchemin);
-  --texte: var(--noir-obsidienne);
-
-  /* Polices */
-  --police-titre: "Pixelify Sans", "Courier New", monospace;
-  --police-texte: "Poppins", Arial, sans-serif;
-
-  /* Espacements : multiples de 8px */
-  --espace-1: 8px;
-  --espace-2: 16px;
-  --espace-3: 24px;
-  --espace-4: 32px;
-  --espace-6: 48px;
-  --marge-page: 80px;            /* marges gauche/droite de la page (~84px sur la maquette) */
-
-  /* Coins arrondis */
-  --arrondi-bouton: 8px;
-  --arrondi-carte: 12px;
-}
-
-/* ----- Base ----- */
-/* La largeur inclut padding et bordure : plus simple pour les calculs */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  /* Fond terracotta claire, comme les autres pages : couleur de secours + un bloc
-     de 16 × 16 pixels affiché en 64 × 64 px et répété */
-  background: var(--fond) url("../images/terractotaclaire.webp") center top / 64px 64px repeat;
-  
-  background: var(--fond) url("../images/terractotaclaire.webp") 64px 64px repeat;
-
-  image-rendering: pixelated;     /* pixels nets, style Minecraft */
-  color: var(--texte);
-  font-family: var(--police-texte);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-/* « pixelated » est hérité : on le retire pour le contenu (photos des cartes) */
-body > * {
-  image-rendering: auto;
-}
-
-/* Mode nuit et contraste élevé : pas de texture, une couleur unie plus lisible */
-html[data-mode="nuit"] body,
-html[data-contraste="eleve"] body {
-  background-image: none;
-}
-
-/* Titres en police pixel */
-h1,
-h2,
-h3 {
-  margin: 0;
-  font-family: var(--police-titre);
-}
-
-/* Les images ne dépassent jamais de leur conteneur */
-img {
-  display: block;
-  max-width: 100%;
-}
-
-/* ----- Accessibilité ----- */
-/* Focus clavier bien visible sur tous les éléments */
-:focus-visible {
-  outline: 3px solid var(--bleu-diamant);
-  outline-offset: 2px;
-}
-
-/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* =========================================================
-   Mise en page
-   ========================================================= */
-
-/* Contenu principal : centré, avec les marges de la maquette */
-.compte {
-  max-width: 1440px;
+/* ----- Contenu principal 404 ----- */
+.page-404 .p404-contenu {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: min(
+    var(--p404-largeur-max),
+    calc(100% - (var(--p404-marge-cote) * 2))
+  );
   margin: 0 auto;
-  padding: var(--espace-6) var(--marge-page);
+  padding: 3rem 0 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* ----- Messages après une action (suppression réussie / échouée) ----- */
-/* Le texte dit toujours ce qui se passe : l'info ne passe pas que par la couleur */
-.alerte {
-  margin: 0 0 var(--espace-3);
-  padding: var(--espace-2);
-  background-color: var(--blanc);
-  border-left: 8px solid var(--gris-pierre);
-  border-radius: var(--arrondi-bouton);
-  font-weight: 600;
-}
-
-.alerte--succes {
-  border-left-color: var(--vert-emeraude);
-}
-
-.alerte--erreur {
-  border-left-color: var(--rouge);
-  color: var(--rouge);
-}
-
-/* ----- Message quand il n'y a aucune création ----- */
-.section__vide {
-  padding: var(--espace-6) var(--espace-3);
+.page-404 .p404-carte {
+  width: min(560px, 100%);
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--p404-surface);
+  border: 2px solid var(--p404-vert);
+  border-radius: var(--p404-rayon);
+  box-shadow: var(--p404-ombre);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  color: var(--gris-texte);
 }
 
-/* Lien « Partager un tutoriel » sous le message */
-.section__vide a {
-  display: block;
-  margin-top: var(--espace-1);
-  color: var(--texte);
-  font-weight: 600;
-}
-/* =========================================================
-   Bloc profil
-   ========================================================= */
-
-/* Ligne du haut : profil à gauche, bouton « Partager » à droite */
-.compte__entete {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--espace-3);
-  margin-bottom: var(--espace-4);
-}
-
-/* Avatar + texte côte à côte */
-.profil {
-  display: flex;
-  align-items: center;
-  gap: var(--espace-3);
-}
-
-/* Avatar rond de 80px (photo ou initiale) */
-.profil__avatar {
-  flex-shrink: 0;            /* l'avatar ne s'écrase pas si le pseudo est long */
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  object-fit: cover;         /* la photo remplit le rond sans être déformée */
-}
-
-/* Sans photo : initiale blanche sur fond vert herbe */
-.profil__avatar--initiale {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: var(--vert-herbe);
-  color: var(--blanc);
-  font-family: var(--police-titre);
-  font-size: 2.5rem;         /* 40px : gros texte, contraste suffisant */
-  font-weight: 700;
-}
-
-/* Pseudo en H1 (48px) avec l'engrenage juste à droite */
-.profil__pseudo {
-  display: flex;
-  align-items: center;
-  gap: var(--espace-2);
-  font-size: 3rem;
-  line-height: 1.1;
-  overflow-wrap: anywhere;   /* un pseudo très long passe à la ligne */
-}
-
-/* Bouton carré « Paramètres du compte » */
-.profil__parametres {
-  display: flex;
-  flex-shrink: 0;
-  justify-content: center;
-  align-items: center;
-  width: 48px;
-  height: 48px;
-  background-color: var(--blanc);
-  border: 2px solid var(--marron-terre);
-  border-radius: var(--arrondi-bouton);
-  color: var(--texte);
-  font-family: var(--police-texte);
-  font-size: 1.5rem;
-  text-decoration: none;
-}
-
-/* Icône engrenage ajoutée en CSS (le lien a déjà son aria-label) */
-.profil__parametres::before {
-  content: "⚙";
-}
-
-.profil__parametres:hover {
-  background-color: var(--gris-clair);
-}
-
-/* Ligne d'infos en gris sous le pseudo */
-.profil__infos {
-  margin: var(--espace-1) 0 0;
-  color: var(--gris-texte);
-}
-/* =========================================================
-   Bouton principal « + Partager un tutoriel »
-   ========================================================= */
-.btn-partager {
-  display: inline-flex;
-  flex-shrink: 0;            /* le bouton garde sa taille à côté du profil */
-  justify-content: center;
-  align-items: center;
-  min-height: 52px;
-  padding: 0 var(--espace-3);
-  background-color: var(--vert-herbe);
-  color: var(--blanc);
-  border-radius: var(--arrondi-bouton);
-  font-size: 1.1875rem;      /* 19px gras = « gros texte » : contraste suffisant sur le vert */
-  font-weight: 700;
-  text-decoration: none;
-}
-
-/* Survol : vert plus foncé */
-.btn-partager:hover {
-  background-color: var(--vert-foret);
-}
-
-/* =========================================================
-   Onglets « Publiés / Brouillons »
-   ========================================================= */
-
-/* Les deux onglets côte à côte, avec une ligne fine marron dessous */
-.onglets {
-  display: flex;
-  gap: var(--espace-4);
-  margin-bottom: var(--espace-4);
-  border-bottom: 1px solid var(--marron-terre);
-}
-
-/* Onglet inactif : texte gris, sans soulignement */
-.onglet {
-  display: flex;
-  align-items: center;
-  min-height: 48px;                      /* zone cliquable assez grande */
-  margin-bottom: -1px;                   /* la barre verte recouvre la ligne marron */
-  border-bottom: 4px solid transparent;  /* place réservée : rien ne bouge au changement d'onglet */
-  color: var(--gris-texte);
-  font-size: 1.125rem;                   /* 18px */
-  text-decoration: none;
-}
-
-.onglet:hover {
-  color: var(--texte);
-}
-
-/* Onglet actif : texte noir gras + barre vert herbe de 4px */
-.onglet--actif {
-  border-bottom-color: var(--vert-herbe);
-  color: var(--texte);
-  font-weight: 700;
-}
-
-/* =========================================================
-   Grille des créations
-   ========================================================= */
-
-/* 4 cartes par ligne, 24px d'écart */
-.grille {
+.page-404 .p404-blocs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--espace-3);
+  grid-template-columns: repeat(4, 52px);
+  gap: 6px;
+  margin-bottom: 2rem;
 }
 
-/* =========================================================
-   Carte d'une création
-   ========================================================= */
-.carte {
-  position: relative;          /* repère pour placer les boutons modifier/supprimer */
-  overflow: hidden;            /* l'image suit les coins arrondis */
-  background-color: var(--blanc);
-  border: 2px solid var(--marron-terre);
-  border-radius: var(--arrondi-carte);
-}
-
-/* Zone de l'image : fond bleu ciel, 180px de haut */
-.carte__apercu {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 180px;
-  background-color: var(--bleu-ciel);
-  color: var(--gris-texte);
-  font-size: 0.8125rem;        /* 13px : texte « Capture / aperçu 3D » sans image */
-}
-
-/* L'image du build entière, sans être coupée ni déformée */
-.carte__apercu img {
-  width: 100%;
-  height: 100%;
+.page-404 .p404-blocs img {
+  width: 52px;
+  height: 52px;
   object-fit: contain;
+  image-rendering: pixelated;
 }
 
-/* Texte de la carte : badge, titre, infos, les uns sous les autres */
-.carte__corps {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;     /* le badge garde sa taille au lieu de s'étirer */
-  gap: var(--espace-1);
-  padding: var(--espace-2);
+.page-404 .p404-bloc--mystere {
+  animation: p404-flottement 2.4s ease-in-out infinite;
 }
 
-/* Titre de la carte : 19px gras, en Poppins pour rester lisible */
-.carte__titre {
-  font-family: var(--police-texte);
-  font-size: 1.1875rem;
-  line-height: 1.3;
+@keyframes p404-flottement {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
-.carte__titre a {
-  color: var(--texte);
-  text-decoration: none;
-}
-
-/* Survol : soulignement pour montrer que c'est un lien */
-.carte__titre a:hover {
-  text-decoration: underline;
-}
-
-/* Ligne « ♥ 54 · 320 vues » en gris */
-.carte__meta {
-  margin: 0;
-  color: var(--gris-texte);
-  font-size: 0.8125rem;        /* 13px = taille des légendes */
-}
-/* =========================================================
-   Badges de statut « Publié » / « Brouillon »
-   ========================================================= */
-
-/* Petite pastille arrondie : le texte dit toujours le statut */
-.badge {
-  display: inline-block;
-  padding: 0 var(--espace-1);
-  border-radius: 999px;        /* coins complètement arrondis */
-  font-size: 0.8125rem;        /* 13px */
+.page-404 .p404-code {
+  margin: 0 0 0.5rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--p404-vert-clair);
+  border: 1.5px solid var(--p404-vert-bord);
+  border-radius: 999px;
+  color: var(--p404-vert);
+  font-size: 0.78rem;
   font-weight: 700;
-  line-height: 24px;
-}
-
-/* Publié : fond émeraude, texte noir (meilleur contraste que le blanc) */
-.badge--publie {
-  background-color: var(--vert-emeraude);
-  color: var(--noir-obsidienne);
-}
-
-/* Brouillon : fond or, texte noir */
-.badge--brouillon {
-  background-color: var(--or);
-  color: var(--noir-obsidienne);
-}
-
-/* =========================================================
-   Boutons modifier / supprimer (en haut à droite de l'image)
-   ========================================================= */
-.carte__actions {
-  position: absolute;          /* placé par rapport à la carte */
-  top: var(--espace-1);
-  right: var(--espace-1);
-  display: flex;
-  gap: var(--espace-1);
-}
-
-/* Le formulaire de suppression ne doit pas ajouter de marge */
-.carte__actions form {
-  margin: 0;
-}
-
-/* Les deux boutons : carrés blancs, bordure marron */
-.carte__modifier,
-.carte__supprimer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  background-color: var(--blanc);
-  border: 2px solid var(--marron-terre);
-  border-radius: var(--arrondi-bouton);
-  color: var(--texte);
-  font-family: inherit;        /* un <button> ne reprend pas la police tout seul */
-  font-size: 1.125rem;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-/* Icônes ajoutées en CSS (les boutons ont déjà leur aria-label) */
-.carte__modifier::before {
-  content: "✎";
-}
-
-.carte__supprimer::before {
-  content: "🗑";
-}
-
-.carte__modifier:hover {
-  background-color: var(--gris-clair);
-}
-
-/* Survol de « supprimer » en rouge : action dangereuse */
-.carte__supprimer:hover {
-  background-color: var(--rouge);
-  border-color: var(--rouge);
-  color: var(--blanc);
-}
-/* =========================================================
-   Mouvement réduit
-   ========================================================= */
-
-/* La page n'a pas d'animation (éco-conception) ; on bloque quand même
-   toute animation ajoutée plus tard si l'utilisateur les a désactivées
-   dans son système ou dans ses préférences Cubarium */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-html[data-animations="reduites"] *,
-html[data-animations="reduites"] *::before,
-html[data-animations="reduites"] *::after {
-  animation: none !important;
-  transition: none !important;
-  scroll-behavior: auto !important;
-}
-
-/* =========================================================
-   Responsive
-   ========================================================= */
-
-/* ----- Tablette (1024px et moins) : 2 cartes par ligne ----- */
-@media (max-width: 1024px) {
-  :root {
-    --marge-page: 32px;        /* marges plus petites */
-  }
-
-  .grille {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  /* Le bouton « Partager » passe sous le profil s'il manque de place */
-  .compte__entete {
-    flex-wrap: wrap;
-  }
-}
-
-/* ----- Mobile (640px et moins) : 1 carte par ligne ----- */
-@media (max-width: 640px) {
-  :root {
-    --marge-page: 16px;
-  }
-
-  .compte {
-    padding-top: var(--espace-3);
-  }
-
-  .grille {
-    grid-template-columns: 1fr;
-  }
-
-  /* Profil et bouton l'un sous l'autre */
-  .compte__entete {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .profil {
-    gap: var(--espace-2);
-  }
-
-  /* Avatar et pseudo plus petits */
-  .profil__avatar {
-    width: 64px;
-    height: 64px;
-  }
-
-  .profil__pseudo {
-    font-size: 2rem;           /* 32px au lieu de 48px */
-  }
-
-  /* Bouton « Partager » sur toute la largeur : plus facile au doigt */
-  .btn-partager {
-    width: 100%;
-  }
-
-  .onglets {
-    gap: var(--espace-3);
-  }
-}
-
-/* Page 404 : le pied de page reste collé en bas, même si la page est courte */
-.page-404 {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.page-404 .error {
-  flex: 1;
-}
-
-/* page erreur 404 */
-
-.error {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 3rem 1.5rem;
-  text-align: center;
-}
-
-.blocks {
-  display: grid;
-  grid-template-columns: repeat(4, 42px);
-  gap: 4px;
-  margin-bottom: 2.6rem;
-}
-.block { width: 42px; height: 46px; display: block; }
-.block--missing {
-  display: grid;
-  place-items: center;
-  border: 2px dashed #8a5a28;
-  border-radius: 8px;
-  color: #8a5a28;
-  font-size: 1.1rem;
-  animation: pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  50% { background: rgba(138, 90, 40, .12); }
-}
-
-.error__code {
-  margin: 0 0 .6rem;
-  font-size: .72rem;
-  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--green);
 }
-.error__title {
-  margin: 0 0 1rem;
-  font-size: clamp(1.8rem, 4vw, 2.1rem);
-  font-weight: 500;
-}
-.error__text {
-  margin: 0 0 1.2rem;
-  max-width: 40ch;
-  font-size: .85rem;
-  color: #555;
-  line-height: 1.5;
-}
-.error__url {
-  max-width: 100%;
-  padding: .55rem 2.4rem;
-  background: #e2e2e2;
-  font-family: "Inter", sans-serif;
-  font-size: .72rem;
+
+.page-404 .p404-titre {
+  margin: 0 0 0.85rem;
+  font-family: var(--p404-police-pixel);
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
   font-weight: 700;
+  line-height: 1.2;
+  color: var(--p404-texte);
+}
+
+.page-404 .p404-texte {
+  margin: 0 0 1.4rem;
+  max-width: 38ch;
+  font-size: 0.95rem;
+  color: var(--p404-texte-doux);
+}
+
+.page-404 .p404-url {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 1.75rem;
+  padding: 0.55rem 1.25rem;
+  background: var(--p404-vert-clair);
+  border: 1px solid rgba(98, 166, 64, 0.35);
+  border-radius: var(--p404-rayon-petit);
+  color: var(--p404-texte);
+  font-family: var(--p404-police-texte);
+  font-size: 0.82rem;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-/* =========================================================
-   FOOTER — classes communes
-   ========================================================= */
-.pc-pied {
+.page-404 .p404-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.page-404 .p404-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--p404-rayon-petit);
+  border: 1.5px solid transparent;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.page-404 .p404-btn--principal {
+  background: var(--p404-vert);
+  color: #ffffff;
+}
+
+.page-404 .p404-btn--principal:hover {
+  background: var(--p404-vert-survol);
+}
+
+.page-404 .p404-btn--secondaire {
+  background: var(--p404-surface);
+  color: var(--p404-texte);
+  border-color: var(--p404-vert-bord);
+}
+
+.page-404 .p404-btn--secondaire:hover {
+  background: var(--p404-vert-clair);
+}
+
+/* ----- Footer (identique à la page modèle) ----- */
+.page-404 .pc-pied {
   position: relative;
   z-index: 2;
   margin-top: auto;
   color: #ffffff;
-  font-family: var(--font);
-  /* Pierre noire du Nether, comme les autres pages (couleur de secours si l'image manque) */
-  background: #1c1820 url("../images/fond-pied.webp") center top / 832px 192px repeat;
+  font-family: var(--p404-police-texte);
+  background: #1c1820 url("../images/fond-pied.webp") center top / 832px 192px
+    repeat;
   image-rendering: pixelated;
 }
 
-.pc-pied__colonnes {
+.page-404 .pc-pied__colonnes {
   display: grid;
   grid-template-columns: repeat(3, auto);
   gap: 2rem clamp(2rem, 10vw, 9rem);
   width: fit-content;
-  max-width: calc(100% - (clamp(1.25rem, 3.2vw, 3rem) * 2));
+  max-width: calc(100% - (var(--p404-marge-cote) * 2));
   margin: 0 auto;
   padding: 2.5rem 0 2rem;
 }
 
-.pc-pied__titre {
+.page-404 .pc-pied__titre {
   margin: 0 0 0.6rem;
+  font-family: var(--p404-police-texte);
   font-size: 0.95rem;
   font-weight: 600;
   line-height: 1.2;
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
 }
 
-.pc-pied__liens {
+.page-404 .pc-pied__liens {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.pc-pied__liens li + li { margin-top: 0.25rem; }
+.page-404 .pc-pied__liens li + li {
+  margin-top: 0.25rem;
+}
 
-.pc-pied__liens a {
-  color: #5ee0cf;
+.page-404 .pc-pied__liens a {
+  color: var(--p404-lien-pied);
   font-size: 0.85rem;
   font-weight: 600;
   text-underline-offset: 3px;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.8);
 }
 
-.pc-pied__liens a:hover { color: #ffffff; }
+.page-404 .pc-pied__liens a:hover {
+  color: #ffffff;
+}
 
-.pc-pied__bas {
+.page-404 .pc-pied__bas {
   background: rgba(0, 0, 0, 0.55);
   padding: 0.75rem 0;
   font-size: 0.72rem;
   font-weight: 600;
 }
 
-.pc-pied__bas-contenu {
+.page-404 .pc-pied__bas-contenu {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.5rem 2rem;
-  width: min(1420px, calc(100% - (clamp(1.25rem, 3.2vw, 3rem) * 2)));
+  width: min(
+    var(--p404-largeur-max),
+    calc(100% - (var(--p404-marge-cote) * 2))
+  );
   margin: 0 auto;
 }
 
-.pc-pied__bas p { margin: 0; }
-.pc-pied__bas p:last-child { text-align: right; }
+.page-404 .pc-pied__bas p {
+  margin: 0;
+}
+
+.page-404 .pc-pied__bas p:last-child {
+  text-align: right;
+}
+
+/* ----- Mouvement réduit & responsive ----- */
+@media (prefers-reduced-motion: reduce) {
+  .page-404 .p404-bloc--mystere {
+    animation: none;
+  }
+}
+
+html[data-animations="reduites"] .page-404 .p404-bloc--mystere {
+  animation: none;
+}
 
 @media (max-width: 640px) {
-  .pc-pied__colonnes { grid-template-columns: 1fr; gap: 1.5rem; }
-  .pc-pied__bas-contenu { flex-direction: column; text-align: center; }
-  .pc-pied__bas p:last-child { text-align: center; }
+  .page-404 .pc-entete {
+    justify-content: center;
+  }
+
+  .page-404 .p404-blocs {
+    grid-template-columns: repeat(4, 42px);
+    gap: 4px;
+  }
+
+  .page-404 .p404-blocs img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .page-404 .p404-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .page-404 .p404-btn {
+    width: 100%;
+  }
+
+  .page-404 .pc-pied__colonnes {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .page-404 .pc-pied__bas-contenu {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .page-404 .pc-pied__bas p:last-child {
+    text-align: center;
+  }
 }
