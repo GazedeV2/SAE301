@@ -136,10 +136,10 @@ html[data-animations="reduites"] *::after {
 
 body {
   margin: 0;
-  /* Fond terracotta beige : couleur de secours + texture répétée (31 Ko).
+  /* Fond terracotta claire : couleur de secours + un seul bloc de 16 × 16 pixels (898 octets),
+     affiché en 64 × 64 px et répété, comme presets.html.
      L'accueil (sable) et la page 3D (ciel) ont leur propre fond, plus bas. */
-  background: var(--fond) url("../images/fond-terracotta.png") repeat;
-  background-size: 1440px auto;   /* même taille de pixel que la maquette */
+  background: var(--fond) url("../images/terractotaclaire.webp") center top / 64px 64px repeat;
   image-rendering: pixelated;     /* pixels nets, style Minecraft */
   color: var(--texte);
   font-family: var(--police-texte);
@@ -688,9 +688,9 @@ html[data-animations="reduites"] *::after {
 /* ----- Deux colonnes : le fichier .nbt à gauche, les champs à droite ----- */
 .publier__formulaire {
   display: grid;
-  grid-template-columns: 2fr 3fr;   /* colonne de droite plus large */
+  grid-template-columns: 1fr 1fr;   /* deux moitiés, comme sur la maquette */
   gap: var(--espace-6);
-  align-items: start;               /* chaque colonne garde sa hauteur */
+  align-items: stretch;             /* la colonne du .nbt prend la hauteur des champs */
 }
 
 /* Colonne de gauche : éléments les uns sous les autres */
@@ -727,8 +727,10 @@ html[data-animations="reduites"] *::after {
   cursor: pointer;
 }
 
-/* La zone du .nbt est la plus grande de la page */
+/* La zone du .nbt est la plus grande de la page :
+   elle remplit toute la hauteur libre de la colonne de gauche */
 .publier .depot--nbt {
+  flex: 1;
   min-height: 240px;
 }
 
@@ -1043,6 +1045,142 @@ html[data-animations="reduites"] *::after {
 
   .publier .btn {
     width: 100%;
+  }
+}
+
+/* ----- Tutoriel de la première publication (js/tutoPublier.js) ----- */
+/* Le guide est caché avec l'attribut hidden : on ne lui donne pas de display */
+.tuto-guide {
+  position: fixed;
+  inset: 0;
+  z-index: 100;               /* au-dessus de l'en-tête et des notifications */
+}
+
+/* Le « trou » : une ombre géante autour de lui forme le voile gris.
+   Sa position et sa taille sont données par le JS */
+.tuto-guide__trou {
+  position: fixed;
+  border-radius: var(--arrondi-carte);
+  box-shadow: 0 0 0 200vmax rgba(27, 27, 31, 0.6);
+  transition: top 0.25s, left 0.25s, width 0.25s, height 0.25s;
+  pointer-events: none;
+}
+
+/* La carte de l'étape (position donnée par le JS).
+   Elle reste blanche en mode nuit : texte foncé */
+.tuto-guide__carte {
+  --texte: var(--noir-obsidienne);
+  --gris-texte: #383838;
+  position: fixed;
+  width: min(400px, calc(100vw - 24px));
+  padding: 20px;
+  border: 2px solid var(--vert-herbe);
+  border-radius: var(--arrondi-carte);
+  background: var(--blanc);
+  color: var(--texte);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* « Étape 2 sur 6 » : vert forêt, lisible en petit */
+.tuto-guide__etape {
+  margin: 0 0 var(--espace-1);
+  color: var(--vert-foret);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.tuto-guide__titre {
+  margin: 0 0 var(--espace-1);
+  font-family: var(--police-texte);
+  font-size: 1.25rem;          /* 20px */
+  font-weight: 700;
+}
+
+.tuto-guide__titre:focus {
+  outline: none;               /* focus donné par le JS pour les lecteurs d'écran */
+}
+
+.tuto-guide__texte {
+  margin: 0 0 var(--espace-2);
+  color: var(--gris-texte);
+  font-size: 0.9375rem;
+}
+
+/* Points de progression à gauche, boutons à droite */
+.tuto-guide__bas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--espace-2);
+}
+
+/* Points : gris à venir, verts faits, l'étape en cours est plus longue */
+.tuto-guide__points {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 var(--espace-1);
+  padding: 0;
+  list-style: none;
+}
+
+.tuto-guide__point {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--gris-clair);
+}
+
+.tuto-guide__point--fait {
+  background: var(--vert-herbe);
+}
+
+.tuto-guide__point--actuel {
+  width: 22px;
+  background: var(--vert-herbe);
+}
+
+/* « Passer le tuto » : lien souligné discret */
+.tuto-guide__passer {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gris-texte);
+  font-family: var(--police-texte);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tuto-guide__boutons {
+  display: flex;
+  gap: 10px;
+}
+
+/* Boutons verts (charte : 19px en gras pour du blanc sur vert).
+   Pas de display ici : « Précédent » est caché avec hidden à l'étape 1 */
+.tuto-guide__bouton {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--arrondi-bouton);
+  background: var(--vert-herbe);
+  color: var(--blanc);
+  font-family: var(--police-texte);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tuto-guide__bouton:hover {
+  background: var(--vert-foret);
+}
+
+/* Contraste forcé de Windows : l'ombre (le voile) disparaît, on entoure la zone */
+@media (forced-colors: active) {
+  .tuto-guide__trou {
+    outline: 3px solid Highlight;
   }
 }
 
@@ -3415,6 +3553,440 @@ body:has(> main.compte, > main.publier, > main.parametres) .site-entete {
 @media (max-width: 520px) {
   .page-connexion main.rejoindre { padding: 24px 14px 30px; }
   .page-connexion .rejoindre__colonnes { grid-template-columns: 1fr; max-width: 360px; gap: 18px; }
+}
+
+/* =========================================================
+   PARTIE : PAGE DES TUTORIELS (tutos.php)
+   Toutes les règles commencent par .tutos (la classe du <main>) :
+   elles ne touchent pas les autres pages qui utilisent aussi
+   .carte, .badge, .grille, .section…
+   Cartes et bouton « Partager » : même style que la page « Mon compte ».
+   ========================================================= */
+
+/* ----- Mise en page ----- */
+.tutos {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--espace-6) var(--marge-page);
+}
+
+/* Titre à gauche, bouton « Partager » à droite */
+.tutos__entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espace-3);
+  margin-bottom: var(--espace-4);
+}
+
+.tutos__titre {
+  font-size: 3rem;             /* 48px, comme le pseudo de « Mon compte » */
+  line-height: 1.1;
+}
+
+/* ----- Bouton principal « + Partager un tutoriel » ----- */
+.tutos .btn-partager {
+  display: inline-flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 var(--espace-3);
+  background-color: var(--vert-herbe);
+  color: var(--blanc);
+  border-radius: var(--arrondi-bouton);
+  font-size: 1.1875rem;        /* 19px gras = « gros texte » : contraste suffisant sur le vert */
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tutos .btn-partager:hover {
+  background-color: var(--vert-foret);
+}
+
+/* ----- Barre de recherche et filtres ----- */
+.tutos .filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-1) var(--espace-2);
+  margin-bottom: var(--espace-6);
+  padding: var(--espace-2);
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+}
+
+/* Champ de recherche : prend la place restante sur la ligne */
+.tutos .filtres__recherche {
+  flex: 1 1 240px;
+  min-width: 0;                /* sinon le champ garde sa largeur par défaut et dépasse sur mobile */
+  min-height: 44px;
+  padding: 0 var(--espace-2);
+  background-color: var(--blanc);
+  border: 2px solid var(--gris-pierre);
+  border-radius: var(--arrondi-bouton);
+  color: var(--texte);
+  font-family: inherit;        /* un champ ne reprend pas la police tout seul */
+  font-size: 1rem;
+}
+
+.tutos .filtres__recherche::placeholder {
+  color: var(--gris-texte);
+}
+
+/* Lien « Tout » et listes déroulantes : pastilles arrondies */
+.tutos .filtre {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;            /* zone cliquable assez grande */
+  padding: 0 var(--espace-2);
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: 999px;
+  color: var(--texte);
+  font-family: inherit;
+  font-size: 0.9375rem;        /* 15px */
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tutos .filtre:hover {
+  background-color: var(--gris-clair);
+}
+
+/* Filtre choisi : fond vert foncé, texte blanc (le texte du select dit aussi le choix) */
+.tutos .filtre--actif,
+.tutos .filtre--actif:hover {
+  background-color: var(--vert-foret);
+  border-color: var(--vert-foret);
+  color: var(--blanc);
+}
+
+/* Les options de la liste restent noires sur blanc, même si le filtre est actif */
+.tutos .filtre option {
+  background-color: var(--blanc);
+  color: var(--noir-obsidienne);
+}
+
+/* ----- Sections (classiques, populaires, recommandations, favoris) ----- */
+.tutos .section {
+  margin-bottom: var(--espace-6);
+}
+
+.tutos .section__titre {
+  margin-bottom: var(--espace-3);
+  font-size: 2rem;             /* 32px */
+}
+
+/* Message quand une section est vide */
+.tutos .section__vide {
+  margin: 0;
+  padding: var(--espace-4) var(--espace-3);
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: var(--arrondi-carte);
+  color: var(--gris-texte);
+  text-align: center;
+}
+
+.tutos .section__vide a {
+  color: var(--texte);
+  font-weight: 600;
+}
+
+/* ----- Grille de cartes : 4 par ligne, 24px d'écart ----- */
+.tutos .grille {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espace-3);
+}
+
+/* ----- Carte d'un tutoriel (toute la carte est un lien) ----- */
+.tutos .carte {
+  overflow: hidden;            /* l'image suit les coins arrondis */
+  background-color: var(--blanc);
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+}
+
+.tutos .carte__lien {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+/* Survol : bordure verte et titre souligné pour montrer que c'est un lien */
+.tutos .carte:hover {
+  border-color: var(--vert-herbe);
+}
+
+.tutos .carte__lien:hover .carte__titre {
+  text-decoration: underline;
+}
+
+/* Focus clavier : contour sur toute la carte */
+.tutos .carte__lien:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Zone de l'image : fond bleu ciel, 180px de haut */
+.tutos .carte__apercu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 180px;
+  background-color: var(--bleu-ciel);
+  color: var(--gris-texte);
+  font-size: 0.8125rem;        /* 13px : texte « Capture / aperçu 3D » sans image */
+}
+
+.tutos .carte__apercu img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Texte de la carte : badge, titre, infos */
+.tutos .carte__corps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;     /* le badge garde sa taille au lieu de s'étirer */
+  gap: var(--espace-1);
+  padding: var(--espace-2);
+}
+
+.tutos .carte__titre {
+  font-family: var(--police-texte);
+  font-size: 1.1875rem;        /* 19px gras */
+  line-height: 1.3;
+}
+
+/* Ligne « Overworld · Facile · ~45 min » en gris */
+.tutos .carte__meta {
+  margin: 0;
+  color: var(--gris-texte);
+  font-size: 0.8125rem;
+}
+
+/* Badge « preset » : structure officielle, fond or */
+.tutos .badge {
+  display: inline-block;
+  padding: 0 var(--espace-1);
+  background-color: var(--or);
+  border-radius: 999px;
+  color: var(--noir-obsidienne);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 24px;
+  text-transform: capitalize;
+}
+
+/* ----- Mode nuit et contraste élevé ----- */
+/* Comme sur « Mon compte » : la barre de filtres, les cartes et les messages
+   restent clairs (comme du papier), on y remet donc un texte foncé.
+   :where() garde la priorité à zéro pour ne pas écraser les couleurs prévues */
+:where(
+  .tutos .filtres,
+  .tutos .carte,
+  .tutos .section__vide
+) {
+  --texte: var(--noir-obsidienne);
+  --gris-texte: #383838;
+  color: var(--texte);
+}
+
+/* ----- Responsive ----- */
+/* Tablette (1024px et moins) : 2 cartes par ligne */
+@media (max-width: 1024px) {
+  .tutos .grille {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile (640px et moins) : 1 carte par ligne */
+@media (max-width: 640px) {
+  .tutos {
+    padding-top: var(--espace-3);
+  }
+
+  .tutos__titre {
+    font-size: 2rem;           /* 32px au lieu de 48px */
+  }
+
+  .tutos .section__titre {
+    font-size: 1.5rem;
+  }
+
+  /* Bouton « Partager » sur toute la largeur : plus facile au doigt */
+  .tutos .btn-partager {
+    width: 100%;
+  }
+
+  /* Recherche sur sa propre ligne, filtres en dessous */
+  .tutos .filtres__recherche {
+    flex-basis: 100%;
+  }
+
+  .tutos .filtre {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .tutos .grille {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   PARTIE : PAGES DE TEXTE DU PIED DE PAGE
+   (reglement.php, mentions-legales.php, cgu.php, confidentialite.php, a-propos.php, contact.php)
+   Wireframe : texte à gauche avec titre + logo, grand build à droite.
+   Fond terracotta du body (règle commune). Toutes les règles sont limitées à .page-texte.
+   ========================================================= */
+.page-texte {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-texte .texte {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--espace-6);
+  align-items: start;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--espace-6) var(--marge-page);
+  box-sizing: border-box;
+}
+
+/* ----- Colonne de texte ----- */
+.page-texte .texte__contenu {
+  max-width: 68ch;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.page-texte .texte__entete {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  margin-bottom: var(--espace-1);
+}
+
+.page-texte .texte__titre {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.page-texte .texte__logo {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+}
+
+.page-texte .texte__mise-a-jour {
+  margin: 0 0 var(--espace-3);
+  color: var(--texte-doux);
+  font-size: 0.85rem;
+}
+
+.page-texte .texte__intro {
+  font-size: 1.05rem;
+}
+
+.page-texte .texte__contenu h2 {
+  margin: var(--espace-4) 0 var(--espace-1);
+  font-family: var(--police-texte);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.page-texte .texte__contenu p,
+.page-texte .texte__contenu ul {
+  margin: 0 0 var(--espace-2);
+}
+
+.page-texte .texte__contenu ul {
+  padding-left: 1.25rem;
+}
+
+.page-texte .texte__contenu li + li {
+  margin-top: 0.3rem;
+}
+
+.page-texte .texte__contenu a {
+  color: var(--vert-foret);
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
+
+html[data-mode="nuit"] .page-texte .texte__contenu a {
+  color: #8fd16a;
+}
+
+.page-texte .texte__contenu code {
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.08);
+  font-size: 0.9em;
+}
+
+/* Informations que seule l'équipe peut remplir */
+.page-texte .a-completer {
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--or);
+  color: #1b1b1f;
+  font-style: italic;
+}
+
+/* ----- Grand build (décoratif), reste visible pendant le défilement ----- */
+.page-texte .texte__build {
+  position: sticky;
+  top: var(--espace-4);
+  display: flex;
+  justify-content: center;
+}
+
+.page-texte .texte__build img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.18));
+}
+
+/* ----- Tablettes et mobiles : le build passe sous le texte, plus petit ----- */
+@media (max-width: 900px) {
+  .page-texte .texte {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-texte .texte__build {
+    position: static;
+  }
+
+  .page-texte .texte__build img {
+    max-width: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-texte .texte__logo {
+    width: 52px;
+    height: 52px;
+  }
 }
 
 
