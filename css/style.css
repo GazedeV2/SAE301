@@ -3829,3 +3829,194 @@ body:has(> main.compte, > main.publier, > main.parametres) .site-entete {
   color: var(--vert-foret);
   font-weight: 700;
 }
+
+/* =========================================================
+   ADMIN : TABLEAU DE BORD (admin/index.php)
+   ========================================================= */
+
+/* ----- Les 4 chiffres clés ----- */
+.admin .chiffres {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espace-3);
+  margin-bottom: var(--espace-3);
+}
+
+.admin .chiffre {
+  padding: 20px;
+  border: 2px solid var(--marron-terre);
+  border-radius: var(--arrondi-carte);
+  background: var(--blanc);
+}
+
+.admin .chiffre__titre {
+  margin: 0 0 var(--espace-1);
+  color: var(--gris-texte);
+  font-family: var(--police-texte);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.admin .chiffre__valeur {
+  margin: 0;
+  font-size: 2.5rem;       /* 40px */
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Vert forêt plutôt qu'émeraude : lisible en petit (13px) */
+.admin .chiffre__detail {
+  margin: 4px 0 0;
+  color: var(--vert-foret);
+  font-size: 0.8125rem;
+}
+
+/* Signalements en attente : bordure rouge plus épaisse + lien rouge */
+.admin .chiffre--alerte {
+  border: 3px solid var(--rouge);
+}
+
+.admin .chiffre--alerte .chiffre__detail a {
+  color: var(--rouge);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin .chiffre--alerte .chiffre__detail a:hover {
+  text-decoration: underline;
+}
+
+/* ----- Les 4 blocs : 2 colonnes ----- */
+.admin .tableau-de-bord__grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espace-3);
+}
+
+/* ----- Histogramme « Contributions par semaine » ----- */
+/* La hauteur de chaque barre vient du PHP : style="--hauteur: 75%" */
+.admin .histogramme {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin .histogramme__colonne {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  height: 220px;
+}
+
+.admin .histogramme__valeur {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.admin .histogramme__barre {
+  width: 100%;
+  max-width: 40px;
+  height: calc(var(--hauteur) * 0.75);   /* 75 % : laisse la place aux textes */
+  min-height: 2px;                       /* une semaine à 0 reste visible */
+  background: var(--vert-herbe);
+}
+
+/* Semaine en cours : vert plus foncé (et « en cours » est écrit pour les lecteurs d'écran) */
+.admin .histogramme__colonne--actuelle .histogramme__barre {
+  background: var(--vert-foret);
+}
+
+.admin .histogramme__label {
+  color: var(--gris-texte);
+  font-size: 0.75rem;
+}
+
+/* ----- Classements (lieux les plus visités, créations les plus aimées) ----- */
+.admin .classement {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin .classement__ligne {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--espace-3);
+  padding: 12px 0;
+}
+
+.admin .classement__titre {
+  color: var(--texte);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin .classement__titre:hover {
+  text-decoration: underline;
+}
+
+.admin .classement__valeur {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-weight: 700;
+}
+
+/* Petite icône devant chaque nombre */
+.admin .classement__valeur::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: center / contain no-repeat;
+  image-rendering: pixelated;
+}
+
+.admin .classement__valeur--vues {
+  min-width: 90px;
+}
+
+.admin .classement__valeur--vues::before    { background-image: url("../images/icone_vue.webp"); margin-right: auto; }
+.admin .classement__valeur--aimes::before   { background-image: url("../images/coeur.webp"); }
+.admin .classement__valeur--favoris::before { background-image: url("../images/icone_favoris_jaune.webp"); }
+
+.admin .classement__valeur--favoris {
+  color: var(--gris-texte);
+  font-weight: 400;
+}
+
+/* ----- Barres « Catégories les plus consultées » ----- */
+/* La largeur de chaque barre vient du PHP : style="--largeur: 60%" */
+.admin .barres {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin .barres__ligne {
+  display: grid;
+  grid-template-columns: 100px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.admin .barres__barre {
+  width: var(--largeur);
+  min-width: 2px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--bleu-diamant);
+}
+
+.admin .barres__valeur {
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
