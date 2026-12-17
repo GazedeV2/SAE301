@@ -687,9 +687,9 @@ html[data-animations="reduites"] *::after {
 /* ----- Deux colonnes : le fichier .nbt à gauche, les champs à droite ----- */
 .publier__formulaire {
   display: grid;
-  grid-template-columns: 2fr 3fr;   /* colonne de droite plus large */
+  grid-template-columns: 1fr 1fr;   /* deux moitiés, comme sur la maquette */
   gap: var(--espace-6);
-  align-items: start;               /* chaque colonne garde sa hauteur */
+  align-items: stretch;             /* la colonne du .nbt prend la hauteur des champs */
 }
 
 /* Colonne de gauche : éléments les uns sous les autres */
@@ -726,8 +726,10 @@ html[data-animations="reduites"] *::after {
   cursor: pointer;
 }
 
-/* La zone du .nbt est la plus grande de la page */
+/* La zone du .nbt est la plus grande de la page :
+   elle remplit toute la hauteur libre de la colonne de gauche */
 .publier .depot--nbt {
+  flex: 1;
   min-height: 240px;
 }
 
