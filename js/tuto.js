@@ -284,6 +284,22 @@ function surClicFermerPanneau(e) {
   document.querySelector(`[aria-controls="${panneau.id}"]`).focus();
 }
 
+// --- J'aime / Favori : un seul envoi à la fois ---
+// Un double clic enverrait deux fois le formulaire : le 2e annulerait le 1er (aimer puis ne plus aimer)
+function surEnvoiActions(e) {
+  const formulaire = e.currentTarget;
+  if (formulaire.dataset.envoiEnCours) {
+    e.preventDefault();
+    return;
+  }
+  formulaire.dataset.envoiEnCours = 'oui';
+}
+
+// Retour arrière depuis le cache du navigateur : on débloque le formulaire
+function surAffichagePage() {
+  delete document.querySelector('.tuto3d-actions__formulaire').dataset.envoiEnCours;
+}
+
 // --- Matériaux ---
 function surClicVoirPlus(e) {
   const bouton = e.currentTarget;
@@ -487,6 +503,10 @@ function setupListeners() {
   document.querySelectorAll('[data-fermer-panneau]').forEach((bouton) => {
     bouton.addEventListener('click', surClicFermerPanneau);
   });
+
+  // J'aime / Favori
+  document.querySelector('.tuto3d-actions__formulaire').addEventListener('submit', surEnvoiActions);
+  window.addEventListener('pageshow', surAffichagePage);
 
   // Matériaux (absents si la liste est vide)
   document.getElementById('btnVoirPlus')?.addEventListener('click', surClicVoirPlus);

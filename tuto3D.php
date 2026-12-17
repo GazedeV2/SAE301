@@ -26,6 +26,7 @@ require_once __DIR__ . '/fonctions/basculerFavori.php';
 require_once __DIR__ . '/fonctions/formaterStacks.php';
 require_once __DIR__ . '/fonctions/nomBloc.php';
 require_once __DIR__ . '/fonctions/lienYoutubeIntegre.php';
+require_once __DIR__ . '/fonctions/urlVersionnee.php';
 
 // Nombre de lignes de matériaux visibles avant « + N autres »
 const NB_MATERIAUX_VISIBLES = 6;
@@ -103,7 +104,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title><?= $tuto ? e($tuto['titre']) . ' – Cubarium' : 'Tutoriel introuvable – Cubarium' ?></title>
         <link rel="preload" href="fonts/PixelifySans-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="<?= e(urlVersionnee('css/style.css')) ?>">
     </head>
     <body class="page-tuto3d">
         <?php afficherEnTete($pdo, $idUtilisateur); ?>
@@ -318,7 +319,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
         <?php afficherPiedDePage('', true); ?>
 
         <?php if ($tuto): ?>
-          <script type="module" src="js/tuto.js"></script>
+          <script type="module" src="<?= e(urlVersionnee('js/tuto.js')) ?>"></script>
         <?php endif; ?>
     </body>
 </html>
