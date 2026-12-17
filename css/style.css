@@ -222,6 +222,9 @@ body {
   /* Fond terracotta claire, comme les autres pages : couleur de secours + un bloc
      de 16 × 16 pixels affiché en 64 × 64 px et répété */
   background: var(--fond) url("../images/terractotaclaire.webp") center top / 64px 64px repeat;
+  
+  background: var(--fond) url("../images/terractotaclaire.webp") 64px 64px repeat;
+
   image-rendering: pixelated;     /* pixels nets, style Minecraft */
   color: var(--texte);
   font-family: var(--police-texte);
