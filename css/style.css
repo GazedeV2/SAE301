@@ -3831,6 +3831,188 @@ body:has(> main.compte, > main.publier, > main.parametres) .site-entete {
 }
 
 /* =========================================================
+   ADMIN : PRESETS OFFICIELS (admin/presets.php)
+   ========================================================= */
+
+/* Bouton « + Ajouter un preset » aligné avec le titre */
+.admin .admin__entete .btn--principal {
+  margin-top: var(--espace-1);
+}
+
+/* Recherche */
+.admin .recherche-admin {
+  max-width: 380px;
+  margin-bottom: var(--espace-3);
+}
+
+.admin .recherche-admin input {
+  width: 100%;
+}
+
+/* Miniature de la construction (fond bleu ciel si pas d'image) */
+.admin .presets__miniature {
+  display: inline-block;
+  width: 64px;
+  height: 60px;
+  border-radius: 4px;
+  background: var(--bleu-ciel);
+  object-fit: cover;
+  vertical-align: middle;
+}
+
+/* Vidéo : coche verte « Oui » ou croix rouge « Manquante » (le mot est écrit) */
+.admin .video {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.admin .video::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: center / contain no-repeat;
+  image-rendering: pixelated;
+}
+
+.admin .video--oui::before       { background-image: url("../images/icone_ok.webp"); }
+.admin .video--manquante::before { background-image: url("../images/icone_croix.webp"); }
+
+/* Boutons Modifier et Supprimer sur une seule ligne */
+.admin .presets__actions {
+  white-space: nowrap;
+}
+
+/* =========================================================
+   ADMIN : UTILISATEURS (admin/utilisateurs.php)
+   ========================================================= */
+
+/* Recherche, filtre par rôle et bouton « Suspendus » sur une ligne */
+.admin .filtres-admin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2);
+  margin-bottom: var(--espace-3);
+}
+
+.admin .filtres-admin input[type="search"] {
+  flex: 0 1 380px;
+}
+
+.admin .filtres-admin select {
+  min-width: 160px;
+  cursor: pointer;
+}
+
+/* « (toi) » à côté de son propre pseudo */
+.admin .utilisateurs__moi {
+  color: var(--gris-texte);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* =========================================================
+   ADMIN : CATÉGORIES (admin/categories.php)
+   ========================================================= */
+
+/* Deux blocs côte à côte */
+.admin .categories__grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espace-3);
+  align-items: start;
+}
+
+/* ----- Liste des catégories ----- */
+.admin .liste-categories {
+  margin: 0 0 var(--espace-3);
+  padding: 0;
+  list-style: none;
+}
+
+/* Une catégorie : bandeau crème avec le nom, le nombre de tutos et les icônes */
+.admin .categorie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  margin-bottom: 10px;
+  padding: 6px 8px 6px 20px;
+  border-radius: var(--arrondi-bouton);
+  background: #FBF3DD;
+}
+
+.admin .categorie__nom {
+  flex: 1;
+}
+
+.admin .categorie__usage {
+  color: var(--gris-texte);
+  font-size: 0.8125rem;
+}
+
+/* Boutons crayon et poubelle : icône seule (le texte est dans aria-label) */
+.admin .categorie__modifier,
+.admin .categorie__supprimer {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 6px;
+  background: center / 24px no-repeat;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+
+.admin .categorie__modifier  { background-image: url("../images/icone_crayon.webp"); }
+.admin .categorie__supprimer { background-image: url("../images/icone_poubelle.webp"); }
+
+.admin .categorie__modifier:hover,
+.admin .categorie__supprimer:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Formulaires de renommage et d'ajout.
+   Ils sont cachés avec l'attribut hidden : on ne met display
+   que quand ils sont ouverts, sinon ils ne se cacheraient plus */
+.admin .categorie__formulaire:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-1);
+  flex-basis: 100%;        /* dans une catégorie : passe sous le nom */
+  margin-top: var(--espace-1);
+}
+
+.admin .categorie__formulaire label:not(.sr-only),
+.admin .categorie__formulaire .champ__erreur {
+  flex-basis: 100%;
+}
+
+.admin .categorie__formulaire input[type="text"] {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* ----- Bloc « Blocs et textures » (texte d'information) ----- */
+.admin .liste-infos {
+  padding-left: 20px;
+}
+
+.admin .liste-infos li {
+  margin-bottom: var(--espace-1);
+}
+
+.admin .liste-infos code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--gris-clair);
+  font-size: 0.875rem;
+}
+
+/* =========================================================
    ADMIN : TABLEAU DE BORD (admin/index.php)
    ========================================================= */
 
