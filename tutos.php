@@ -65,6 +65,14 @@ if (!isset($tranchesTemps[$filtres['temps']])) {
     $filtres['temps'] = '';
 }
 
+// Easter eggs de Minecraft (noms donnés à un animal dans le jeu) : la recherche ne filtre rien,
+// mais « Dinnerbone » retourne les cartes et « jeb_ » les colore en arc-en-ciel
+$recherche = $filtres['q'];   // texte affiché dans le champ
+$easterEgg = ['dinnerbone' => 'tutos--dinnerbone', 'jeb_' => 'tutos--jeb'][mb_strtolower($recherche)] ?? '';
+if ($easterEgg) {
+    $filtres['q'] = '';
+}
+
 $aucunFiltre = !array_filter($filtres);
 
 /* =========================================================
@@ -119,7 +127,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
     </head>
     <body class="page-tutos">
         <?php afficherEnTete($pdo, $idUtilisateur); ?>
-<main class="tutos" id="contenu">
+<main class="tutos<?= $easterEgg ? ' ' . $easterEgg : '' ?>" id="contenu">
 
   <div class="tutos__entete">
     <h1 class="tutos__titre">Tutoriels de la communauté</h1>
@@ -128,7 +136,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
 
   <form class="filtres" method="get" action="tutos.php">
     <input type="search" name="q" class="filtres__recherche" placeholder="Recherche..."
-           aria-label="Rechercher un tutoriel" value="<?= e($filtres['q']) ?>">
+           aria-label="Rechercher un tutoriel" value="<?= e($recherche) ?>">
     <a href="tutos.php" class="filtre<?= $aucunFiltre ? ' filtre--actif' : '' ?>">Tout</a>
     <?php
       afficherSelect('dimension',  'Dimension',  $listeSimple($options['dimension']),  $filtres['dimension']);

@@ -46,9 +46,10 @@ function animationsReduites() {
 const auHasard = (min, max) => min + Math.random() * (max - min);
 
 // Un nouvel objet apparaît en haut de la partie visible de la cascade
-function creerObjet() {
+// (source : un objet au hasard, ou l'image donnée)
+function creerObjet(source = TEXTURES + OBJETS[Math.floor(Math.random() * OBJETS.length)] + '.png') {
   const image = document.createElement('img');
-  image.src = TEXTURES + OBJETS[Math.floor(Math.random() * OBJETS.length)] + '.png';
+  image.src = source;
   image.alt = '';
   image.width = TAILLE_OBJET;
   image.height = TAILLE_OBJET;
@@ -135,19 +136,30 @@ function dessiner(temps) {
   }
 }
 
+function lancerAnimation() {
+  if (!animationEnCours) {
+    animationEnCours = true;
+    requestAnimationFrame(dessiner);
+  }
+}
+
 // Fait apparaître un objet de temps en temps, tant que la page est visible
 function programmerApparition() {
   setTimeout(() => {
     if (!document.hidden && !animationsReduites() && objets.length < NB_MAX) {
       creerObjet();
-      if (!animationEnCours) {
-        animationEnCours = true;
-        requestAnimationFrame(dessiner);
-      }
+      lancerAnimation();
     }
     programmerApparition();
   }, auHasard(...DELAI_APPARITION));
 }
+
+// Easter egg : le cube miné sur l'accueil (js/accueil.js) tombe dans la cascade
+window.lacherDansCascade = function (source) {
+  if (!cascade || animationsReduites()) return;
+  creerObjet(source);
+  lancerAnimation();
+};
 
 /* =========================================================
    Mise en place

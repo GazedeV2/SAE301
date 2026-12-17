@@ -19,7 +19,7 @@ const SENSIBILITE_SOURIS = 0.0025;           // vue Minecraft : radians par pixe
 const DELAI_DOUBLE_ESPACE = 300;             // ms entre deux appuis pour basculer le vol
 const TOUCHES_JEU = new Set([
   'KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'ShiftRight',
-  'ControlLeft', 'ControlRight', 'KeyF', 'KeyN',
+  'ControlLeft', 'ControlRight', 'KeyF', 'KeyN', 'F3',
 ]);
 
 /* =========================================================
@@ -48,6 +48,12 @@ const touches = new Set();      // touches enfoncées (e.code)
 let idBoucle = null;
 let dernierTemps = 0;
 let dernierEspace = 0;
+
+// Easter egg : écran de débogage F3, comme dans Minecraft
+let panneauF3 = null;
+let imagesComptees = 0;
+let debutComptage = 0;
+let imagesParSeconde = 0;
 
 /* =========================================================
    Affichage 3D
@@ -225,8 +231,73 @@ function boucleMinecraft(temps) {
 
   deplacerJoueur(joueur, touches, duree, estSolide, noClip);
   dessiner();
+  if (panneauF3) mettreAJourF3(temps);
 
   if (modeMinecraft) idBoucle = requestAnimationFrame(boucleMinecraft);
+}
+
+/* =========================================================
+   Easter egg : écran F3 (coordonnées, images par seconde, bloc visé)
+   ========================================================= */
+function basculerF3() {
+  if (panneauF3) {
+    panneauF3.remove();
+    panneauF3 = null;
+    return;
+  }
+  panneauF3 = document.createElement('pre');
+  panneauF3.className = 'tuto3d-f3';
+  panneauF3.setAttribute('aria-hidden', 'true'); // simple clin d'œil visuel
+  document.getElementById('hudMinecraft').append(panneauF3);
+  imagesComptees = 0;
+  debutComptage = performance.now();
+}
+
+// Orientation du regard, avec les mêmes noms que dans Minecraft
+function orientation(dx, dz) {
+  if (Math.abs(dx) > Math.abs(dz)) return dx > 0 ? 'east (Towards positive X)' : 'west (Towards negative X)';
+  return dz > 0 ? 'south (Towards positive Z)' : 'north (Towards negative Z)';
+}
+
+// On avance pas à pas dans la direction du regard jusqu'à toucher un bloc (8 blocs au plus)
+function chercherBlocVise(dx, dy, dz) {
+  const yeux = joueur.y + 1.62;
+  for (let d = 0; d < 8; d += 0.05) {
+    const pos = [Math.floor(joueur.x + dx * d), Math.floor(yeux + dy * d), Math.floor(joueur.z + dz * d)];
+    if (!estSolide(...pos) || pos[1] < 0) continue;
+    const bloc = structureComplete.getBlock(pos);
+    return { pos, nom: bloc ? bloc.state.getName().toString() : '?' };
+  }
+  return null;
+}
+
+function mettreAJourF3(temps) {
+  imagesComptees++;
+  if (temps - debutComptage >= 1000) {
+    imagesParSeconde = Math.round(imagesComptees * 1000 / (temps - debutComptage));
+    imagesComptees = 0;
+    debutComptage = temps;
+  }
+
+  // Direction du regard, calculée avec le lacet et le tangage
+  const dx = Math.cos(joueur.tangage) * Math.sin(joueur.lacet);
+  const dy = -Math.sin(joueur.tangage);
+  const dz = -Math.cos(joueur.tangage) * Math.cos(joueur.lacet);
+  const vise = chercherBlocVise(dx, dy, dz);
+  const lacetDegres = ((joueur.lacet * 180 / Math.PI) % 360 + 540) % 360 - 180;
+  const tangageDegres = joueur.tangage * 180 / Math.PI;
+
+  panneauF3.textContent = [
+    'Minecraft 26.4 (Cubarium)',
+    `${imagesParSeconde} fps`,
+    '',
+    `XYZ: ${joueur.x.toFixed(3)} / ${joueur.y.toFixed(5)} / ${joueur.z.toFixed(3)}`,
+    `Block: ${Math.floor(joueur.x)} ${Math.floor(joueur.y)} ${Math.floor(joueur.z)}`,
+    `Facing: ${orientation(dx, dz)} (${lacetDegres.toFixed(1)} / ${tangageDegres.toFixed(1)})`,
+    '',
+    vise ? `Targeted Block: ${vise.pos.join(', ')}` : 'Targeted Block: aucun',
+    vise ? vise.nom : '',
+  ].join('\n');
 }
 
 function entrerModeMinecraft() {
@@ -246,6 +317,7 @@ function sortirModeMinecraft() {
   cancelAnimationFrame(idBoucle);
   document.getElementById('visionneuse').classList.remove('tuto3d-visionneuse--minecraft');
   document.getElementById('hudMinecraft').hidden = true;
+  if (panneauF3) basculerF3(); // on referme l'écran F3
   demanderDessin(); // retour à la vue orbitale
 }
 
@@ -461,6 +533,7 @@ function surToucheEnfoncee(e) {
 
   if (!e.repeat && e.code === 'KeyF') basculerVol();
   if (!e.repeat && e.code === 'KeyN') basculerNoClip();
+  if (!e.repeat && e.code === 'F3') basculerF3();
   if (!e.repeat && e.code === 'Space') {
     // Double appui sur Espace : bascule marche / vol, comme en créatif
     if (e.timeStamp - dernierEspace < DELAI_DOUBLE_ESPACE) {

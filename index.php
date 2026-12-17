@@ -23,6 +23,12 @@ $lienCompte     = $connecte ? 'compte.php' : 'connexion.php?retour=compte.php';
 $lienParametres = $connecte ? 'parametres.php' : 'connexion.php?retour=parametres.php';
 
 $preferences = chargerPreferences($pdo, $idUtilisateur);
+
+// Easter eggs : une fois sur 1 000, le logo a le A et le R inversés (« Cubraium ») ;
+// le 31 octobre, le cube devient une citrouille ; en décembre, il neige
+$logoAccueil  = random_int(1, 1000) === 1 ? 'images/logo-cubraium.webp' : 'images/logo-cubarium.webp';
+$cubeAccueil  = date('m-d') === '10-31' ? 'images/citrouille-accueil.webp' : 'images/cube-accueil.webp';
+$classeNeige  = date('m') === '12' ? ' accueil--neige' : '';
 ?>
 <!DOCTYPE html>
 <html <?= attributsPreferences($preferences) ?>>
@@ -34,7 +40,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
         <link rel="preload" href="fonts/PixelifySans-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" href="<?= e(urlVersionnee('css/style.css')) ?>">
     </head>
-    <body class="page-accueil">
+    <body class="page-accueil<?= $classeNeige ?>">
         <!-- Cascade d'eau décorative le long du bord gauche (animation coupée par « Réduire les animations »).
              Des objets Minecraft y tombent (js/accueilCascade.js), sauf en mode économie de données -->
         <div class="accueil-cascade" aria-hidden="true" data-objets="<?= $preferences['economieDonnees'] ? 'non' : 'oui' ?>"></div>
@@ -45,11 +51,12 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
   <!-- ===== Présentation ===== -->
   <section class="accueil-presentation" aria-labelledby="titreAccueil">
     <div class="accueil-marque">
-      <img src="<?= e(urlVersionnee('images/cube-accueil.webp')) ?>" alt="" class="accueil-cube" width="160" height="176">
+      <!-- Le cube se mine en cliquant dessus (easter egg, js/accueil.js) -->
+      <img src="<?= e(urlVersionnee($cubeAccueil)) ?>" alt="" class="accueil-cube" width="160" height="176">
 
       <div class="accueil-titre-zone">
         <h1 class="accueil-titre" id="titreAccueil">
-          <img src="<?= e(urlVersionnee('images/logo-cubarium.webp')) ?>" alt="Cubarium" class="accueil-logo" width="2048" height="321">
+          <img src="<?= e(urlVersionnee($logoAccueil)) ?>" alt="Cubarium" class="accueil-logo" width="2048" height="321">
         </h1>
 
         <!-- Petite phrase penchée, comme sur l'écran titre de Minecraft (changée au hasard par js/accueil.js) -->

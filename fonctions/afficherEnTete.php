@@ -37,5 +37,7 @@ function afficherEnTete(PDO $pdo, ?int $idUtilisateur, string $racine = ''): voi
       </nav>
     </header>
     <script src="<?= e(urlVersionnee('js/notifications.js', $racine)) ?>" defer></script>
+    <!-- Easter eggs communs (progrès, cloche, phantom…) ; l'identifiant sert à retenir les progrès de chaque compte -->
+    <script src="<?= e(urlVersionnee('js/easterEggs.js', $racine)) ?>" defer data-utilisateur="<?= (int) $idUtilisateur ?>"></script>
     <?php
 }
