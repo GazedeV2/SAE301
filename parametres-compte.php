@@ -33,25 +33,20 @@ require_once __DIR__ . '/fonctions/mettreAJourPhotoProfil.php';
 require_once __DIR__ . '/fonctions/supprimerFichiers.php';
 require_once __DIR__ . '/fonctions/supprimerCompte.php';
 
-//ENLEVER LE COMMENTAIRE DU IF EN DESSOUS AVANT DE TERMINER HAHA
 
-// Il faut être connecté
-//if (!isset($_SESSION['idUtilisateur'])) {
-    //header('Location: connexion.php?retour=parametres-compte.php');
-    //exit;
-//}
-$idUtilisateur = (int) $_SESSION['idUtilisateur'];
+if (!isset($_SESSION['idUtilisateur'])) {
+    header('Location: connexion.php?retour=parametres-compte.php');
+    exit;
+}
+
+$idUtilisateur = (int) ($_SESSION['idUtilisateur'] ?? 0);
 $listes = listesChoix();
-$listes['categories'] = chargerNomsCategories($pdo); // gérées dans l'espace admin
+$listes['categories'] = chargerNomsCategories($pdo);
 
-$erreurs = [];  // erreurs par champ du formulaire envoyé
-$ouvert  = null; // formulaire à laisser ouvert (celui qui a des erreurs)
-$saisie  = [];  // valeurs à réafficher
+$erreurs = [];
+$ouvert  = null;
+$saisie  = [];
 
-/**
-- Vérifie le mot de passe actuel, avec la même limite d'essais que la connexion.
-- Renvoie un message d'erreur, ou null si c'est bon.
- */
 $controlerMotDePasse = function (string $motDePasse) use ($pdo, $idUtilisateur): ?string {
     $limites = limitesConnexion('id:' . $idUtilisateur);
     $attente = delaiConnexion($pdo, $limites);
@@ -65,14 +60,10 @@ $controlerMotDePasse = function (string $motDePasse) use ($pdo, $idUtilisateur):
     return null;
 };
 
-/* =========================================================
-   Traitement des formulaires (un par réglage)
-   ========================================================= */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = (string) ($_POST['action'] ?? '');
     $message = null;
 
-    // Si l'image dépasse post_max_size, PHP vide $_POST
     if (empty($_POST) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
         $action = 'photo';
         $erreurs['photo'] = 'L\'image est trop lourde (5 Mo maximum).';
@@ -82,7 +73,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $utilisateurActuel = chargerUtilisateur($pdo, $idUtilisateur);
 
         switch ($action) {
-            /* ----- Pseudo ----- */
             case 'pseudo':
                 $pseudo = $saisie['pseudo'] = trim((string) ($_POST['pseudo'] ?? ''));
                 if (!estPseudoValide($pseudo)) {
@@ -96,7 +86,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 break;
 
-            /* ----- E-mail (mot de passe demandé) ----- */
             case 'email':
                 $email = $saisie['email'] = trim((string) ($_POST['email'] ?? ''));
                 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 255) {
@@ -115,7 +104,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 break;
 
-            /* ----- Mot de passe ----- */
             case 'motDePasse':
                 $nouveau = (string) ($_POST['nouveauMotDePasse'] ?? '');
                 if ($probleme = $controlerMotDePasse((string) ($_POST['motDePasseActuel'] ?? ''))) {
@@ -133,7 +121,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 break;
 
-            /* ----- Niveau (sert aux recommandations) ----- */
             case 'niveau':
                 $niveau = (string) ($_POST['niveau'] ?? '');
                 $preferences = chargerPreferences($pdo, $idUtilisateur);
@@ -142,22 +129,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $message = 'niveau';
                 break;
 
-            /* ----- Thèmes favoris ----- */
             case 'themes':
                 $themes = array_values(array_intersect((array) ($_POST['themes'] ?? []), $listes['categories']));
                 enregistrerThemesFavoris($pdo, $idUtilisateur, $themes);
                 $message = 'themes';
                 break;
 
-            /* ----- Image de profil ----- */
             case 'photo':
                 try {
-                    $chemin = enregistrerImage($_FILES['photo'] ?? ['error' => UPLOAD_ERR_NO_FILE],
-                                               'Image de profil', DOSSIER_AVATARS, TAILLE_MAX_AVATAR);
+                    $chemin = enregistrerImage(
+                        $_FILES['photo'] ?? ['error' => UPLOAD_ERR_NO_FILE],
+                        'Image de profil',
+                        DOSSIER_AVATARS,
+                        TAILLE_MAX_AVATAR
+                    );
                     supprimerFichiers([mettreAJourPhotoProfil($pdo, $idUtilisateur, $chemin)]);
                     $message = 'photo';
                 } catch (PDOException $e) {
-                    // À tester avant RuntimeException (PDOException en hérite)
                     $erreurs['photo'] = 'L\'image n\'a pas pu être enregistrée, réessaie.';
                 } catch (RuntimeException $e) {
                     $erreurs['photo'] = $e->getMessage();
@@ -169,7 +157,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $message = 'retirerPhoto';
                 break;
 
-            /* ----- Suppression du compte ----- */
             case 'supprimer':
                 if ($probleme = $controlerMotDePasse((string) ($_POST['motDePasseActuel'] ?? ''))) {
                     $erreurs['supprimer'] = $probleme;
@@ -177,30 +164,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     supprimerCompte($pdo, $idUtilisateur);
                     $_SESSION = [];
                     session_destroy();
-                    //header('Location: tutos.php');
-                    //exit;
+                    header('Location: tutos.php');
+                    exit;
                 }
                 break;
         }
     }
 
     if ($message) {
-        // Redirection pour éviter un double envoi en cas d'actualisation
         header('Location: parametres-compte.php?message=' . $message);
         exit;
     }
     $ouvert = $action;
 }
 
-/* =========================================================
-   Données de la page
-   ========================================================= */
 $utilisateur = chargerUtilisateur($pdo, $idUtilisateur);
-//if (!$utilisateur) {
-    //session_destroy();
-    //header('Location: connexion.php');
-    //exit;
-//}
+if (!$utilisateur) {
+    session_destroy();
+    header('Location: connexion.php');
+    exit;
+}
 $preferences = chargerPreferences($pdo, $idUtilisateur);
 $themes = chargerThemesFavoris($pdo, $idUtilisateur);
 $jeton = jetonCsrf();
@@ -216,20 +199,17 @@ $messages = [
 ];
 $message = $messages[$_GET['message'] ?? ''] ?? null;
 
-// Un formulaire est affiché s'il vient d'être envoyé avec des erreurs
 $cache = fn(string $nom) => $ouvert === $nom ? '' : 'hidden';
-// Attributs d'accessibilité d'un champ, avec ou sans erreur
 $aria = fn(string $champ, string $idErreur) =>
     (isset($erreurs[$champ]) ? 'aria-invalid="true" ' : '') . 'aria-describedby="' . $idErreur . '"';
 ?>
-
 <!DOCTYPE html>
 <html <?= attributsPreferences($preferences) ?>>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Paramètres du compte – Cubarium</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=<?= time() ?>">
     <noscript>
         <style>.page-parametres-compte .pc-formulaire[hidden] { display: block; }</style>
     </noscript>
@@ -243,7 +223,7 @@ $aria = fn(string $champ, string $idErreur) =>
         </a>
 
         <div class="pc-entete__actions">
-            <?php afficherLienEspaceAdmin($pdo,$idUtilisateur, ''); ?>
+            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, ''); ?>
 
             <?php if (!empty($utilisateur)): ?>
                 <a href="deconnexion.php" class="pc-entete__bouton">Déconnexion</a>
@@ -287,7 +267,7 @@ $aria = fn(string $champ, string $idErreur) =>
                     <div class="pc-groupe__corps">
                         <div class="pc-ligne">
                             <span class="pc-ligne__libelle">Pseudo</span>
-                            <span class="pc-ligne__valeur"><?= e($utilisateur['pseudo'] ?? '') ?></span>
+                            <span class="pc-ligne__valeur"><?= e(!empty($utilisateur['pseudo']) ? $utilisateur['pseudo'] : 'Non renseigné') ?></span>
                             <button type="button" class="pc-ligne__modifier" aria-controls="form-pseudo"
                                     aria-expanded="<?= $ouvert === 'pseudo' ? 'true' : 'false' ?>" aria-label="Modifier le pseudo">Modifier</button>
                         </div>
@@ -309,7 +289,7 @@ $aria = fn(string $champ, string $idErreur) =>
 
                         <div class="pc-ligne">
                             <span class="pc-ligne__libelle">E-mail</span>
-                            <span class="pc-ligne__valeur"><?= e($utilisateur['email'] ?? '') ?></span>
+                            <span class="pc-ligne__valeur"><?= e(!empty($utilisateur['email']) ? $utilisateur['email'] : 'Non renseigné') ?></span>
                             <button type="button" class="pc-ligne__modifier" aria-controls="form-email"
                                     aria-expanded="<?= $ouvert === 'email' ? 'true' : 'false' ?>" aria-label="Modifier l'e-mail">Modifier</button>
                         </div>
@@ -336,7 +316,7 @@ $aria = fn(string $champ, string $idErreur) =>
 
                         <div class="pc-ligne">
                             <span class="pc-ligne__libelle">Mot de passe</span>
-                            <span class="pc-ligne__valeur" aria-hidden="true">••••••••</span>
+                            <span class="pc-ligne__valeur" <?= !empty($utilisateur) ? 'aria-hidden="true"' : '' ?>><?= !empty($utilisateur) ? '••••••••' : 'Non renseigné' ?></span>
                             <button type="button" class="pc-ligne__modifier" aria-controls="form-mdp"
                                     aria-expanded="<?= $ouvert === 'motDePasse' ? 'true' : 'false' ?>" aria-label="Modifier le mot de passe">Modifier</button>
                         </div>
@@ -376,7 +356,7 @@ $aria = fn(string $champ, string $idErreur) =>
                     <div class="pc-groupe__corps">
                         <div class="pc-ligne">
                             <span class="pc-ligne__libelle">Niveau</span>
-                            <span class="pc-ligne__valeur"><?= e($preferences['niveau'] ?? 'Non renseigné') ?></span>
+                            <span class="pc-ligne__valeur"><?= e(!empty($preferences['niveau']) ? $preferences['niveau'] : 'Non renseigné') ?></span>
                             <button type="button" class="pc-ligne__modifier" aria-controls="form-niveau"
                                     aria-expanded="<?= $ouvert === 'niveau' ? 'true' : 'false' ?>" aria-label="Modifier le niveau">Modifier</button>
                         </div>
@@ -387,7 +367,7 @@ $aria = fn(string $champ, string $idErreur) =>
                                 <label for="niveau">Ton niveau (on te recommandera des tutos de cette difficulté)</label>
                                 <select id="niveau" name="niveau">
                                     <option value="">Non renseigné</option>
-                                    <?php foreach ($listes['difficultes'] as$difficulte): ?>
+                                    <?php foreach ($listes['difficultes'] as $difficulte): ?>
                                         <option value="<?= e($difficulte) ?>" <?= $difficulte === ($preferences['niveau'] ?? null) ? 'selected' : '' ?>>
                                             <?= e($difficulte) ?>
                                         </option>
@@ -402,7 +382,7 @@ $aria = fn(string $champ, string $idErreur) =>
 
                         <div class="pc-ligne">
                             <span class="pc-ligne__libelle">Thèmes favoris</span>
-                            <span class="pc-ligne__valeur"><?= e($themes ? implode(', ', $themes) : 'Aucun') ?></span>
+                            <span class="pc-ligne__valeur"><?= e(!empty($themes) ? implode(', ', $themes) : 'Non renseigné') ?></span>
                             <button type="button" class="pc-ligne__modifier" aria-controls="form-themes"
                                     aria-expanded="<?= $ouvert === 'themes' ? 'true' : 'false' ?>" aria-label="Modifier les thèmes favoris">Modifier</button>
                         </div>
@@ -412,10 +392,10 @@ $aria = fn(string $champ, string $idErreur) =>
                             <fieldset class="pc-champ">
                                 <legend>Choisis les thèmes qui t'intéressent</legend>
                                 <div class="pc-cases">
-                                    <?php foreach ($listes['categories'] as$categorie): ?>
+                                    <?php foreach ($listes['categories'] as $categorie): ?>
                                         <label class="pc-case">
                                             <input type="checkbox" name="themes[]" value="<?= e($categorie) ?>"
-                                                   <?= in_array($categorie,$themes, true) ? 'checked' : '' ?>>
+                                                   <?= in_array($categorie, $themes, true) ? 'checked' : '' ?>>
                                             <span><?= e($categorie) ?></span>
                                         </label>
                                     <?php endforeach; ?>
@@ -503,13 +483,13 @@ $aria = fn(string $champ, string $idErreur) =>
     <footer class="pc-pied">
         <div class="pc-pied__colonnes">
             <div>
-                <h3 class="pc-pied__titre">Règles de la communauté</h3>
+                <h2 class="pc-pied__titre">Règles de la communauté</h2>
                 <ul class="pc-pied__liens">
                     <li><a href="reglement.php">Règlement</a></li>
                 </ul>
             </div>
             <div>
-                <h3 class="pc-pied__titre">Informations légales</h3>
+                <h2 class="pc-pied__titre">Informations légales</h2>
                 <ul class="pc-pied__liens">
                     <li><a href="mentions-legales.php">Mentions légales</a></li>
                     <li><a href="cgu.php">Conditions générales d'utilisation</a></li>
@@ -517,7 +497,7 @@ $aria = fn(string $champ, string $idErreur) =>
                 </ul>
             </div>
             <div>
-                <h3 class="pc-pied__titre">À propos</h3>
+                <h2 class="pc-pied__titre">À propos</h2>
                 <ul class="pc-pied__liens">
                     <li><a href="a-propos.php">Le Puy en Velay</a></li>
                     <li><a href="contact.php">Contact</a></li>
@@ -526,8 +506,10 @@ $aria = fn(string $champ, string $idErreur) =>
         </div>
 
         <div class="pc-pied__bas">
-            <p>Cubarium · projet étudiant non commercial</p>
-            <p lang="en">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft</p>
+            <div class="pc-pied__bas-contenu">
+                <p>Cubarium · projet étudiant non commercial</p>
+                <p>Non affilié à Mojang ni Microsoft</p>
+            </div>
         </div>
     </footer>
 
