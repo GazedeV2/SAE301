@@ -123,7 +123,7 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
                     <span class="presets__miniature presets__miniature--vide" aria-hidden="true"></span>
                   <?php endif; ?>
                 </td>
-                <td><a href="../tuto.php?id=<?= $id ?>"><?= e($p['titre']) ?></a></td>
+                <td><a href="../tuto3D.php?id=<?= $id ?>"><?= e($p['titre']) ?></a></td>
                 <td><?= e($p['dimension'] ?? '—') ?></td>
                 <td><?= e($p['difficulte'] ?? '—') ?></td>
                 <td>

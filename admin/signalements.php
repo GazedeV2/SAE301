@@ -175,7 +175,7 @@ $date = fn(string $d) => date('d/m/Y à H:i', strtotime($d));
             <?php foreach ($aTraiter as $i => $g):
                 $estCreation = $g['typeCible'] === 'creation';
                 $nb = count($g['signalements']);
-                $lien = $estCreation ? '../tuto.php?id=' . $g['id'] : null;
+                $lien = $estCreation ? '../tuto3D.php?id=' . $g['id'] : null;
                 $modifOuverte = $erreurModification && $estCreation && $erreurModification[0] === $g['id']; ?>
               <tr class="signalement<?= $g['masque'] ? ' signalement--masque' : '' ?>"
                   <?= $lien ? 'data-href="' . e($lien) . '"' : '' ?>>
