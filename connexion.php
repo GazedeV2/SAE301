@@ -20,6 +20,8 @@ require_once __DIR__ . '/fonctions/effacerEchecsConnexion.php';
 require_once __DIR__ . '/fonctions/validerInscription.php';
 require_once __DIR__ . '/fonctions/creerUtilisateur.php';
 require_once __DIR__ . '/fonctions/afficherErreurChamp.php';
+require_once __DIR__ . '/fonctions/afficherEnTete.php';
+require_once __DIR__ . '/fonctions/afficherPiedDePage.php';
 
 // Page où revenir après connexion (ex. connexion.php?retour=publier.php)
 $retour = adresseRetourSure($_POST['retour'] ?? $_GET['retour'] ?? null);
@@ -118,20 +120,8 @@ $enErreur = fn(string $champ, string $idErreur, string $autres = '') =>
         <link rel="stylesheet" href="css/style.css">
     </head>
     <body class="page-connexion">
-        <header>
-            <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, ''); ?>
-            <div class="identite_header">
-                <img src="images/logo_simple.webp" alt="" class="logo_header">
-                <span class="titre_header">CUBARIUM</span>
-            </div>
-            <div class="actions_header">
-                <a class="bouton_connexion" href="connexion.php#formConnexion">Se connecter/S’inscrire</a>
-                <span class="notification" role="img" aria-label="Notifications">
-                    <img src="images/icone_cloche.webp" alt="">
-                </span>
-            </div>
-        </header>
-<main class="rejoindre">
+        <?php afficherEnTete($pdo, $idUtilisateur); ?>
+<main class="rejoindre" id="contenu">
   <h1 class="rejoindre__titre">Rejoins Cubarium</h1>
 
   <div class="rejoindre__colonnes">
@@ -228,26 +218,7 @@ $enErreur = fn(string $champ, string $idErreur, string $autres = '') =>
     </section>
   </div>
 </main>
-        <footer>
-            <div class="footer">
-                <strong>Règles de la communauté</strong>
-                <a href="tutos.php">Tutoriel</a>
-            </div>
-            <div class="footer">
-                <strong>Informations légales</strong>
-                <a href="mentions.php">Mentions légales</a>
-                <a href="cgu.php">Conditions générales d'utilisation</a>
-                <a href="confidentialite.php">Politique de confidentialité</a>
-            </div>
-            <div class="footer">
-                <strong>À propos</strong>
-                <a href="tutos.php">Le forum Vidéy</a>
-                <a href="contact.php">Contact</a>
-            </div>
-            <p class="footer_bas">
-                Cubarium - projet étudiant non commercial
-            </p>
-        </footer>
+        <?php afficherPiedDePage(); ?>
 
         <script src="js/connexion.js"></script>
     </body>
