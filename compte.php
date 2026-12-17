@@ -155,6 +155,23 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
     <?php endif; ?>
   </section>
 </main>
+
+        <!-- Easter egg : Herobrine observe depuis derrière le pied de page (décoratif) -->
+        <div class="compte-herobrine" aria-hidden="true">
+          <svg class="compte-herobrine__tete" viewBox="0 0 8 8" width="40" height="40" shape-rendering="crispEdges">
+            <rect width="8" height="8" fill="#b98a6e"/>
+            <rect width="8" height="2" fill="#3a2810"/>
+            <rect y="2" width="1" height="1" fill="#3a2810"/>
+            <rect x="7" y="2" width="1" height="1" fill="#3a2810"/>
+            <rect x="3" y="5" width="2" height="1" fill="#8a5a44"/>
+            <rect x="2" y="6" width="4" height="1" fill="#6b3f2e"/>
+            <g class="compte-herobrine__yeux" fill="#ffffff">
+              <rect x="1" y="4" width="2" height="1"/>
+              <rect x="5" y="4" width="2" height="1"/>
+            </g>
+          </svg>
+        </div>
+
         <?php afficherPiedDePage(); ?>
 
         <script src="js/compte.js"></script>

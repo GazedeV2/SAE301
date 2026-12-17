@@ -614,6 +614,38 @@ html[data-animations="reduites"] *::after {
     gap: var(--espace-3);
   }
 }
+
+/* ----- Easter egg : Herobrine caché derrière le pied de page ----- */
+/* Bloc de hauteur nulle entre le <main> et le pied de page : la tête se place par rapport à lui */
+.compte-herobrine {
+  position: relative;
+  height: 0;
+}
+
+/* Seuls le haut de la tête et les yeux dépassent : le pied de page (z-index 1) cache le reste */
+.compte-herobrine__tete {
+  position: absolute;
+  right: 12%;
+  top: calc(4rem - 26px);   /* 4rem = marge au-dessus du pied de page */
+  z-index: 0;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* Survolé, il se cache derrière le pied de page */
+.compte-herobrine__tete:hover {
+  transform: translateY(28px);
+}
+
+/* Les yeux blancs clignent de temps en temps (coupé si les animations sont réduites) */
+.compte-herobrine__yeux {
+  animation: herobrine-clignement 7s steps(1, end) infinite;
+}
+
+@keyframes herobrine-clignement {
+  0%, 94%, 98%, 100% { opacity: 1; }
+  95%, 97%           { opacity: 0; }
+}
 /* =========================================================
    PAGE « PUBLIER / MODIFIER UN TUTORIEL » (publier.php)
 
