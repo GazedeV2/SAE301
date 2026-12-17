@@ -13,27 +13,37 @@
 <body>
 
 
-  <header class="navbar">
-    <a href="/" class="brand" aria-label="Cubarium – accueil">
-      <svg class="brand__logo" viewBox="0 0 40 44" aria-hidden="true">
-        <polygon points="20,2 38,11 20,20 2,11" fill="#5f9e30"/>
-        <polygon points="2,11 20,20 20,42 2,33" fill="#2f86c9"/>
-        <polygon points="20,20 38,11 38,33 20,42" fill="#7a4c26"/>
-      </svg>
-      <span class="brand__name">Cubarium</span>
-    </a>
+<header class="pc-entete">
+  <a href="index.php" class="pc-entete__logo">
+    <img
+      src="images/logo_simple.webp"
+      alt=""
+      class="pc-entete__cube"
+      width="32"
+      height="32"
+    />
+    <span class="pc-entete__nom">Cubarium</span>
+  </a>
 
-    <div class="navbar__actions">
-      <a href="/connexion" class="btn-login">Se connecter/S’inscrire</a>
-      <button class="bell" id="bell" type="button" aria-label="Notifications" aria-pressed="false">
-        <svg viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M16 4a1.6 1.6 0 0 1 1.6 1.6v.7A8 8 0 0 1 23.5 14v4.6l2.4 3.8H6.1l2.4-3.8V14a8 8 0 0 1 5.9-7.7v-.7A1.6 1.6 0 0 1 16 4Z" fill="#f6c21a" stroke="#2b2b2b" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M13 25.5a3 3 0 0 0 6 0" fill="#f6c21a" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-        <span class="bell__dot"></span>
-      </button>
-    </div>
-  </header>
+  <div class="pc-entete__actions">
+    <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, ''); ?> <?php if
+    (!empty($utilisateur)): ?>
+    <a href="deconnexion.php" class="pc-entete__bouton">Déconnexion</a>
+    <?php else: ?>
+    <a href="connexion.php" class="pc-entete__bouton"
+      >Se connecter/S'inscrire</a
+    >
+    <?php endif; ?>
+
+    <a
+      href="notifications.php"
+      class="pc-entete__cloche"
+      aria-label="Notifications"
+    >
+      <img src="images/icone_cloche.webp" alt="" width="32" height="32" />
+    </a>
+  </div>
+</header>
 
   <main class="error">
     <div class="blocks" role="img" aria-label="Un bloc manque dans une rangée de blocs d’herbe">
@@ -53,34 +63,38 @@
     <code class="error__url" id="url">cubarium.fr/creations/tour-de-mag</code>
   </main>
 
-  <footer class="footer">
-    <div class="footer__glint footer__glint--left" aria-hidden="true"></div>
-    <div class="footer__glint footer__glint--right" aria-hidden="true"></div>
-
-    <nav class="footer__cols" aria-label="Pied de page">
-      <div>
-        <h2>Règles de la communauté</h2>
-        <a href="/reglement">Règlement</a>
-      </div>
-      <div>
-        <h2>Informations légales</h2>
-        <a href="/mentions-legales">Mentions légales</a>
-        <a href="/cgu">Conditions générales d’utilisation</a>
-        <a href="/confidentialite">Politique de confidentialité</a>
-      </div>
-      <div>
-        <h2>À propos</h2>
-        <a href="/le-puy-en-velay">Le Puy en Velay</a>
-        <a href="/contact">Contact</a>
-      </div>
-    </nav>
-
-    <div class="footer__legal">
-      <span>Cubarium - projet étudiant non commercial</span>
-      <span>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT</span>
+<footer class="pc-pied">
+  <div class="pc-pied__colonnes">
+    <div>
+      <h2 class="pc-pied__titre">Règles de la communauté</h2>
+      <ul class="pc-pied__liens">
+        <li><a href="reglement.php">Règlement</a></li>
+      </ul>
     </div>
-  </footer>
+    <div>
+      <h2 class="pc-pied__titre">Informations légales</h2>
+      <ul class="pc-pied__liens">
+        <li><a href="mentions-legales.php">Mentions légales</a></li>
+        <li><a href="cgu.php">Conditions générales d'utilisation</a></li>
+        <li><a href="confidentialite.php">Politique de confidentialité</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pc-pied__titre">À propos</h2>
+      <ul class="pc-pied__liens">
+        <li><a href="a-propos.php">Le Puy en Velay</a></li>
+        <li><a href="contact.php">Contact</a></li>
+      </ul>
+    </div>
+  </div>
 
-  <script src="script.js"></script>
+  <div class="pc-pied__bas">
+    <div class="pc-pied__bas-contenu">
+      <p>Cubarium · projet étudiant non commercial</p>
+      <p>Non affilié à Mojang ni Microsoft</p>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
