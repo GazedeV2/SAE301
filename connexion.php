@@ -153,7 +153,6 @@ $enErreur = fn(string $champ, string $idErreur, string $autres = '') =>
         <div class="champ">
           <label for="connexion-mdp">Mot de passe *</label>
           <input type="password" id="connexion-mdp" name="motDePasse" required autocomplete="current-password">
-          <a href="mot-de-passe-oublie.php" class="champ__lien">Mot de passe oublié ?</a>
         </div>
 
         <button type="submit" class="btn btn--principal">Se connecter</button>
