@@ -4465,8 +4465,6 @@ html[data-mode="nuit"] .page-texte .texte__contenu a {
 
 /* ----- Menu latéral (fonctions/afficherMenuAdmin.php) ----- */
 .admin .menu-admin {
-  position: sticky;        /* le menu reste visible quand on descend */
-  top: var(--espace-2);
   min-height: calc(100vh - 2 * var(--espace-2));
   padding: 18px 12px;
   border-radius: var(--arrondi-carte);
