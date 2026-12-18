@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : ven. 18 déc. 2026 à 11:52
+-- Généré le : ven. 18 déc. 2026 à 12:08
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -137,7 +137,6 @@ CREATE TABLE `capture` (
 --
 
 INSERT INTO `capture` (`idCapture`, `url`, `texteAlt`, `vue`, `idCreation`) VALUES
-(1, 'uploads/captures/f9ced62f08de932df4578fea185f5f67.png', 'Crâne de squelette pirate – vue d\'ensemble', 'miniature', 1),
 (12, 'uploads/captures/b62d1c4dd67cef842beca99d151146d7.webp', 'Navire de l\'End – vue d\'ensemble', 'miniature', 4),
 (13, 'uploads/captures/b6e814ce56fe586d8b1919aa80df67cb.webp', 'Navire de l\'End – capture 1', NULL, 4),
 (14, 'uploads/captures/6f74417e9ebd439a0f0fdbc4a6c8fb3a.webp', 'Avant-poste de pillards – vue d\'ensemble', 'miniature', 6),
@@ -146,7 +145,8 @@ INSERT INTO `capture` (`idCapture`, `url`, `texteAlt`, `vue`, `idCreation`) VALU
 (17, 'uploads/captures/5c50ec3232fb3e7c92c27ab9d670fd18.webp', 'Igloo – capture 1', NULL, 5),
 (19, 'uploads/captures/52d9a548ee12b45cb11f5cad179726cc.png', 'Ruines des océans géante en sandstone – vue d\'ensemble', 'miniature', 3),
 (20, 'uploads/captures/1750db23894a0cb3a169e00dac74c8be.png', 'Portail en ruine – vue d\'ensemble', 'miniature', 2),
-(21, 'uploads/captures/db32a114837049af9bac0037058dab92.webp', 'Portail en ruine – capture 1', NULL, 2);
+(21, 'uploads/captures/db32a114837049af9bac0037058dab92.webp', 'Portail en ruine – capture 1', NULL, 2),
+(22, 'uploads/captures/f9ced62f08de932df4578fea185f5f67.png', 'Crâne de squelette pirate – vue d\'ensemble', 'miniature', 1);
 
 -- --------------------------------------------------------
 
@@ -286,7 +286,7 @@ CREATE TABLE `creation` (
 --
 
 INSERT INTO `creation` (`idCreation`, `titre`, `description`, `fichierNbt`, `categorie`, `dimension`, `difficulte`, `taille`, `tempsEstime`, `lienVideo`, `estPreset`, `statut`, `dateCreation`, `idUtilisateur`) VALUES
-(1, 'Crâne de squelette pirate', 'Build d\'un crâne dans l\'univers des pirates', 'uploads/nbt/d0e224ae2e53397372eb894f14e13e88.nbt', 'Autre', 'Overworld', 'Difficile', 'Grande', 60, NULL, 0, 'publie', '2026-12-17 14:29:39', 3),
+(1, 'Crâne de squelette pirate', 'Build d\'un crâne dans l\'univers des pirates', 'uploads/nbt/d0e224ae2e53397372eb894f14e13e88.nbt', 'Autre', 'Overworld', 'Difficile', 'Grande', 180, NULL, 0, 'publie', '2026-12-17 14:29:39', 3),
 (2, 'Portail en ruine', 'Des portails en ruine se génèrent dans tous les biomes du Nether et de la Surface, sauf les abîmes. Ils peuvent se générer sous terre, sous l\'eau ou exposés à l\'air. S\'ils se génèrent sous terre, ils auront des poches d\'air autour d\'eux. Le terrain naturel autour des portails en ruine est fait en netherrack. Ils généreront également une couche de netherrack en dessous d\'eux.', 'uploads/nbt/77d0de018616de24237f16aa28643bf9.nbt', 'Autre', 'Overworld', 'Facile', 'Petite', 15, 'https://www.youtube.com/watch?reload=9&v=b72iKhiOjfo', 1, 'publie', '2026-12-18 08:53:47', 2),
 (3, 'Ruines des océans géante en sandstone', 'Les “ruines océaniques” chaudes sont les structures générées dans les océans chauds, tièdes et profonds tièdes, composées principalement de grès (sandstone) et de pierre, et qui peuvent atteindre la taille d’un village en ruine', 'uploads/nbt/8c9f6ae99161f51f1ac505cefc3db52e.nbt', 'Monument', 'Overworld', 'Moyen', 'Petite', 30, NULL, 1, 'publie', '2026-12-18 10:15:07', 2),
 (4, 'Navire de l\'End', 'Le navire de l\'End est une structure flottante générée dans les airs face aux quais de certaines cités de l\'End, composée principalement de blocs de purpur et de pierre taillée de l\'End, qui abrite des coffres de butin, une tête de dragon à sa proue et une paire d\'élytres gardée par un Shulker dans sa cale.', 'uploads/nbt/a9c390b6abe2db97fc6cffbce1bb131e.nbt', 'Autre', 'End', 'Expert', 'Petite', 60, 'https://youtu.be/AFRGoqy6jaY?si=JKBMsZNmGNDUZ4gf', 1, 'publie', '2026-12-18 10:49:34', 2),
@@ -617,7 +617,7 @@ ALTER TABLE `bloc`
 -- AUTO_INCREMENT pour la table `capture`
 --
 ALTER TABLE `capture`
-  MODIFY `idCapture` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `idCapture` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT pour la table `categorie`
