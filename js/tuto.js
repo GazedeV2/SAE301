@@ -1,5 +1,5 @@
 import { NbtFile, Structure, StructureRenderer } from './bibliotheques3d.js';
-import { chargerRessources } from './chargerRessources.js';
+import { chargerRessources } from './chargerRessources.js?v=2'; // ?v= : changer le numéro à chaque modification du fichier (cache)
 import { creerMatriceVue } from './creerMatriceVue.js';
 import { structureJusquA } from './structureJusquA.js';
 import { compterBlocsCouche } from './compterBlocsCouche.js';
@@ -711,7 +711,11 @@ async function initialiserVisionneuse() {
     taille = [...structureComplete.getSize()];
 
     rendu = new StructureRenderer(gl, structureComplete, ressources);
-    afficherIconesMateriaux(ressources);
+    try {
+      afficherIconesMateriaux(ressources);
+    } catch (erreur) {
+      console.error(erreur); // icônes absentes : les cases grises restent, la 3D s'affiche quand même
+    }
     estSolide = creerGrilleCollision(structureComplete);
     ajusterTailleCanvas();
     recentrerCamera();

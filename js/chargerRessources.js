@@ -41,6 +41,17 @@ export async function chargerRessources() {
     blockDefinitions[`minecraft:${id}`] = BlockDefinition.fromJson(donnees);
   }
 
+  // Depuis les versions 26.x, certaines textures (verres teintés…) sont des objets
+  // { sprite, force_translucent } au lieu d'un simple nom : on garde le nom (« sprite »),
+  // seul format que comprennent Deepslate et les icônes des matériaux
+  for (const donnees of Object.values(modeles)) {
+    for (const [cle, texture] of Object.entries(donnees.textures ?? {})) {
+      if (texture && typeof texture === 'object') {
+        donnees.textures[cle] = texture.sprite;
+      }
+    }
+  }
+
   // Modèles 3D, « aplatis » pour intégrer ceux dont ils héritent
   const blockModels = {};
   for (const [id, donnees] of Object.entries(modeles)) {

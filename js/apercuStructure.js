@@ -1,5 +1,5 @@
 import { NbtFile, Structure, StructureRenderer } from './bibliotheques3d.js';
-import { chargerRessources } from './chargerRessources.js';
+import { chargerRessources } from './chargerRessources.js?v=2'; // ?v= : changer le numéro à chaque modification du fichier (cache)
 import { creerMatriceVue } from './creerMatriceVue.js';
 import { normaliserStructureDeepslate } from './normaliserStructure.js';
 
