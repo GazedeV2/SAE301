@@ -3289,6 +3289,26 @@ html[data-mode="nuit"] .tuto3d-zone-molette--active {
   background: rgba(0, 0, 0, 0.45);
 }
 
+/* Message quand on touche la limite d'éloignement autour de la structure */
+.tuto3d-hud__limite {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffdd55;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.tuto3d-hud__limite[hidden] {
+  display: none;
+}
+
 .tuto3d-hud__aide {
   position: absolute;
   bottom: 0.75rem;

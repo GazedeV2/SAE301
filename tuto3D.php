@@ -383,6 +383,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
       <div class="tuto3d-hud" id="hudMinecraft" hidden>
         <span class="tuto3d-hud__viseur" aria-hidden="true">+</span>
         <p class="tuto3d-hud__mode" id="modeDeplacement" aria-live="polite">Mode : marche</p>
+        <p class="tuto3d-hud__limite" id="limiteMinecraft" role="status" hidden>Limite atteinte : tu ne peux pas t'éloigner davantage de la structure</p>
         <p class="tuto3d-hud__aide">
           ZQSD : se déplacer · Souris : regarder · Espace : sauter / monter · Maj : descendre ·
           F ou double Espace : voler / marcher · N : no clip (traverser les blocs) · Ctrl : courir · Échap : quitter
