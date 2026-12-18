@@ -45,9 +45,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 /* =========================================================
    Données de la page
    ========================================================= */
-$recherche   = trim((string) ($_GET['q'] ?? ''));
-$presets     = chargerTutorielsAdmin($pdo, true, $recherche);
-$communaute  = chargerTutorielsAdmin($pdo, false, $recherche);
+// Une recherche par section : q pour les presets, qc pour la communauté
+$recherche           = trim((string) ($_GET['q'] ?? ''));
+$rechercheCommunaute = trim((string) ($_GET['qc'] ?? ''));
+$presets             = chargerTutorielsAdmin($pdo, true, $recherche);
+$communaute          = chargerTutorielsAdmin($pdo, false, $rechercheCommunaute);
 $jeton       = jetonCsrf();
 $preferences = chargerPreferences($pdo, $idUtilisateur);
 
@@ -86,21 +88,23 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
       <p class="alerte alerte--<?= $message[0] ?>" role="status"><?= e($message[1]) ?></p>
     <?php endif; ?>
 
-    <!-- Recherche : filtre en direct les deux tableaux avec JS, ou envoi du formulaire sans JS -->
-    <form method="get" action="presets.php" class="recherche-admin" role="search">
-      <label for="recherchePreset" class="sr-only">Rechercher un tutoriel</label>
-      <input type="search" id="recherchePreset" name="q" placeholder="Rechercher un tutoriel ou un auteur..."
-             value="<?= e($recherche) ?>" aria-describedby="resultatRecherche">
-      <p class="sr-only" id="resultatRecherche" aria-live="polite"></p>
-    </form>
-
     <!-- ===== Presets officiels ===== -->
     <section class="presets__section" aria-labelledby="titrePresets">
       <h2 class="presets__section-titre" id="titrePresets">Presets officiels</h2>
+
+      <!-- Recherche : filtre en direct ce tableau avec JS, ou envoi du formulaire sans JS -->
+      <form method="get" action="presets.php" class="recherche-admin" role="search">
+        <label for="recherchePreset" class="sr-only">Rechercher un preset</label>
+        <input type="search" id="recherchePreset" name="q" placeholder="Rechercher un preset..."
+               value="<?= e($recherche) ?>" aria-describedby="resultatRecherchePreset" data-recherche>
+        <input type="hidden" name="qc" value="<?= e($rechercheCommunaute) ?>">
+        <p class="sr-only" id="resultatRecherchePreset" aria-live="polite"></p>
+      </form>
+
       <?php if ($presets): ?>
         <?php afficherTableauTutorielsAdmin($presets, $jeton, false); ?>
       <?php elseif ($recherche !== ''): ?>
-        <p class="bloc-admin__vide">Aucun preset ne correspond à « <?= e($recherche) ?> ». <a href="presets.php">Tout afficher</a></p>
+        <p class="bloc-admin__vide">Aucun preset ne correspond à « <?= e($recherche) ?> ». <a href="presets.php?qc=<?= e(urlencode($rechercheCommunaute)) ?>">Tout afficher</a></p>
       <?php else: ?>
         <p class="bloc-admin__vide">Aucun preset pour l'instant. <a href="../publier.php?preset=1">Ajouter le premier</a></p>
       <?php endif; ?>
@@ -109,10 +113,20 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
     <!-- ===== Tutoriels de la communauté ===== -->
     <section class="presets__section" aria-labelledby="titreCommunaute">
       <h2 class="presets__section-titre" id="titreCommunaute">Tutoriels de la communauté</h2>
+
+      <!-- Recherche : filtre en direct ce tableau avec JS, ou envoi du formulaire sans JS -->
+      <form method="get" action="presets.php" class="recherche-admin" role="search">
+        <label for="rechercheCommunaute" class="sr-only">Rechercher un tutoriel de la communauté</label>
+        <input type="search" id="rechercheCommunaute" name="qc" placeholder="Rechercher un tutoriel ou un auteur..."
+               value="<?= e($rechercheCommunaute) ?>" aria-describedby="resultatRechercheCommunaute" data-recherche>
+        <input type="hidden" name="q" value="<?= e($recherche) ?>">
+        <p class="sr-only" id="resultatRechercheCommunaute" aria-live="polite"></p>
+      </form>
+
       <?php if ($communaute): ?>
         <?php afficherTableauTutorielsAdmin($communaute, $jeton, true); ?>
-      <?php elseif ($recherche !== ''): ?>
-        <p class="bloc-admin__vide">Aucun tutoriel de la communauté ne correspond à « <?= e($recherche) ?> ». <a href="presets.php">Tout afficher</a></p>
+      <?php elseif ($rechercheCommunaute !== ''): ?>
+        <p class="bloc-admin__vide">Aucun tutoriel de la communauté ne correspond à « <?= e($rechercheCommunaute) ?> ». <a href="presets.php?q=<?= e(urlencode($recherche)) ?>">Tout afficher</a></p>
       <?php else: ?>
         <p class="bloc-admin__vide">Aucun tutoriel de la communauté pour l'instant.</p>
       <?php endif; ?>

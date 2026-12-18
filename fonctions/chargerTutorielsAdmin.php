@@ -3,15 +3,22 @@
  * Tutoriels pour la page « Tutoriels » de l'espace admin (tous statuts), avec leur
  * auteur, leur miniature et leur nombre de visites.
  * $presets : true pour les presets officiels, false pour les tutoriels de la communauté.
- * $recherche filtre sur le titre.
+ * $recherche filtre sur le titre (et, pour la communauté, sur le pseudo de l'auteur).
  */
 function chargerTutorielsAdmin(PDO $pdo, bool $presets, string $recherche = ''): array
 {
     $parametres = [$presets ? 1 : 0];
     $filtre = '';
     if ($recherche !== '') {
-        $filtre = 'AND c.titre LIKE ?';
-        $parametres[] = '%' . addcslashes($recherche, '%_\\') . '%';
+        // Presets : titre seul ; communauté : titre ou pseudo de l'auteur
+        $motif = '%' . addcslashes($recherche, '%_\\') . '%';
+        if ($presets) {
+            $filtre = 'AND c.titre LIKE ?';
+            $parametres[] = $motif;
+        } else {
+            $filtre = 'AND (c.titre LIKE ? OR u.pseudo LIKE ?)';
+            array_push($parametres, $motif, $motif);
+        }
     }
 
     $req = $pdo->prepare('
