@@ -13,7 +13,7 @@ require_once __DIR__ . '/fonctions/e.php';
 
 $idUtilisateur = (int) ($_SESSION['idUtilisateur'] ?? 0);
 $utilisateur   = $idUtilisateur > 0;
-$preferences   = $utilisateur ? chargerPreferences($pdo, $idUtilisateur) : [];
+$preferences   = chargerPreferences($pdo, $utilisateur ? $idUtilisateur : null); // visiteur : réglages par défaut
 
 $urlDemandee = ($_SERVER['HTTP_HOST'] ?? 'cubarium.fr') . ($_SERVER['REQUEST_URI'] ?? '/');
 ?>
