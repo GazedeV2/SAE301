@@ -276,6 +276,6 @@ $date = fn(string $d) => date('d/m/Y à H:i', strtotime($d));
 </div>
 
 
-        <script src="../js/admin-signalements.js"></script>
+        <script src="<?= e(urlVersionnee('js/admin-signalements.js', '../')) ?>"></script>
     </body>
 </html>

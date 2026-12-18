@@ -174,6 +174,6 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
 
         <?php afficherPiedDePage(); ?>
 
-        <script src="js/compte.js"></script>
+        <script src="<?= e(urlVersionnee('js/compte.js')) ?>"></script>
     </body>
 </html>

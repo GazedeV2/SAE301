@@ -501,8 +501,8 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
               </div>
             </section>
           </div>
-          <script src="js/tutoPublier.js" defer></script>
+          <script src="<?= e(urlVersionnee('js/tutoPublier.js')) ?>" defer></script>
 
-        <script type="module" src="js/publier.js"></script>
+        <script type="module" src="<?= e(urlVersionnee('js/publier.js')) ?>"></script>
     </body>
 </html>

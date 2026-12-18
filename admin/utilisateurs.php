@@ -211,6 +211,6 @@ $nombre = fn(int $n) => number_format($n, 0, ',', ' ');
 </div>
 
 
-        <script src="../js/admin-utilisateurs.js"></script>
+        <script src="<?= e(urlVersionnee('js/admin-utilisateurs.js', '../')) ?>"></script>
     </body>
 </html>

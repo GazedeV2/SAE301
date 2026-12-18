@@ -220,6 +220,6 @@ $enErreur = fn(string $champ, string $idErreur, string $autres = '') =>
 </main>
         <?php afficherPiedDePage(); ?>
 
-        <script src="js/connexion.js"></script>
+        <script src="<?= e(urlVersionnee('js/connexion.js')) ?>"></script>
     </body>
 </html>

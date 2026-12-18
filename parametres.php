@@ -167,6 +167,6 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
 </main>
         <?php afficherPiedDePage(); ?>
 
-        <script src="js/parametres.js"></script>
+        <script src="<?= e(urlVersionnee('js/parametres.js')) ?>"></script>
     </body>
 </html>

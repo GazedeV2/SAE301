@@ -1,6 +1,7 @@
 // Bibliothèque de lecture NBT (gère seule les fichiers compressés en gzip)
 import { read } from 'https://cdn.jsdelivr.net/npm/nbtify@2.2.0/+esm';
 import { analyserStructure } from './analyserStructure.js';
+import { normaliserStructure } from './normaliserStructure.js';
 
 /* =========================================================
    Données partagées entre les gestionnaires
@@ -54,7 +55,8 @@ async function analyserFichierNbt(fichier) {
 
   try {
     const nbt = await read(await fichier.arrayBuffer());
-    const { dimensions, taille, blocs, total } = analyserStructure(nbt.data);
+    // Les fichiers des versions récentes de Minecraft (« id » au lieu de « Name ») sont acceptés aussi
+    const { dimensions, taille, blocs, total } = analyserStructure(normaliserStructure(nbt.data));
 
     if (total === 0) {
       return refuserNbt('Cette structure ne contient aucun bloc.');

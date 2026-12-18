@@ -7,6 +7,7 @@ import { formaterStacks } from './formaterStacks.js';
 import { creerMatriceVuePremierePersonne } from './creerMatriceVuePremierePersonne.js';
 import { creerGrilleCollision } from './creerGrilleCollision.js';
 import { deplacerJoueur, degagerJoueur } from './deplacerJoueur.js';
+import { normaliserStructureDeepslate } from './normaliserStructure.js';
 
 /* =========================================================
    Réglages
@@ -682,7 +683,8 @@ async function initialiserVisionneuse() {
 
     // Deepslate lit le .nbt lui-même (compressé ou non)
     const nbt = NbtFile.read(new Uint8Array(donnees));
-    structureComplete = Structure.fromNbt(nbt.root);
+    // Les fichiers des versions récentes de Minecraft (« id » au lieu de « Name ») sont acceptés aussi
+    structureComplete = Structure.fromNbt(normaliserStructureDeepslate(nbt.root));
     taille = [...structureComplete.getSize()];
 
     rendu = new StructureRenderer(gl, structureComplete, ressources);

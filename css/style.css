@@ -3455,6 +3455,33 @@ html[data-mode="nuit"] .tuto3d-scene:fullscreen {
   gap: var(--espace-3);
 }
 
+/* ----- Illustration : la tour, comme sur parametres-compte.php ----- */
+/* La colonne prend toute la hauteur des réglages : la tour est posée en bas */
+.parametres__illustration {
+  position: relative;
+  align-self: stretch;
+  pointer-events: none;
+}
+
+.parametres__illustration::before {
+  content: "";
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  bottom: 16px;
+  height: clamp(760px, 65vw, 960px);
+  background-image: url("../images/tour.webp");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+}
+
+/* La tour dépasse de sa colonne : on coupe ce qui sort de l'écran
+   (sinon une barre de défilement horizontale apparaît) */
+.parametres {
+  overflow-x: clip;
+}
+
 /* ----- Groupe de réglages (« Accessibilité », « Affichage »…) ----- */
 /* Carte blanche à bordure marron. C'est un <fieldset> : on enlève ses
    marges et sa bordure par défaut */

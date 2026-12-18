@@ -202,6 +202,6 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
 </div>
 
 
-        <script src="../js/admin-categories.js"></script>
+        <script src="<?= e(urlVersionnee('js/admin-categories.js', '../')) ?>"></script>
     </body>
 </html>
