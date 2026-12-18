@@ -26,7 +26,7 @@ Projet étudiant non commercial, non affilié à Mojang ni à Microsoft.
   - `parametres-compte.php` : pseudo, e-mail, mot de passe, image de profil, niveau, thèmes favoris, suppression du compte ;
   - `parametres.php` : accessibilité et affichage (mode nuit, contraste élevé, police pour la dyslexie, taille du texte, animations réduites…), notifications et confidentialité.
 - **Notifications** : cloche dans l'en-tête de toutes les pages.
-- **Espace admin** (`admin/`) : tableau de bord et statistiques, signalements et historique des décisions, presets officiels, utilisateurs (suspension), catégories.
+- **Espace admin** (`admin/`) : tableau de bord et statistiques, signalements et historique des décisions, tutoriels (presets officiels et tutoriels de la communauté, modifiables par l'admin), utilisateurs (suspension), catégories.
 - **Pages du pied de page** : règlement, mentions légales, CGU, confidentialité, à propos, contact, et page 404.
 
 ---

@@ -143,7 +143,7 @@ $nombre = fn(int $n) => number_format($n, 0, ',', ' ');
           <ol class="classement">
             <?php foreach ($plusVisitees as $c): ?>
               <li class="classement__ligne">
-                <a href="../tuto.php?id=<?= (int) $c['idCreation'] ?>" class="classement__titre"><?= e($c['titre']) ?></a>
+                <a href="../tuto3D.php?id=<?= (int) $c['idCreation'] ?>" class="classement__titre"><?= e($c['titre']) ?></a>
                 <span class="badge <?= $c['estPreset'] ? 'badge--preset' : 'badge--communaute' ?>">
                   <?= $c['estPreset'] ? 'preset' : 'communauté' ?>
                 </span>
@@ -163,7 +163,7 @@ $nombre = fn(int $n) => number_format($n, 0, ',', ' ');
           <ol class="classement">
             <?php foreach ($plusAimees as $c): ?>
               <li class="classement__ligne">
-                <a href="../tuto.php?id=<?= (int) $c['idCreation'] ?>" class="classement__titre"><?= e($c['titre']) ?></a>
+                <a href="../tuto3D.php?id=<?= (int) $c['idCreation'] ?>" class="classement__titre"><?= e($c['titre']) ?></a>
                 <span class="classement__valeur classement__valeur--aimes"><?= $nombre((int) $c['nbAimes']) ?><span class="sr-only"> j'aime</span></span>
                 <span class="classement__valeur classement__valeur--favoris">
                   <?= $nombre((int) $c['nbFavoris']) ?> favori<?= $c['nbFavoris'] > 1 ? 's' : '' ?>

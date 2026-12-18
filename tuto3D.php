@@ -23,6 +23,9 @@ require_once __DIR__ . '/fonctions/chargerCaptures.php';
 require_once __DIR__ . '/fonctions/enregistrerVisite.php';
 require_once __DIR__ . '/fonctions/basculerAime.php';
 require_once __DIR__ . '/fonctions/basculerFavori.php';
+require_once __DIR__ . '/fonctions/notifierAime.php';
+require_once __DIR__ . '/fonctions/notifierFavori.php';
+require_once __DIR__ . '/fonctions/notifierPalierVues.php';
 require_once __DIR__ . '/fonctions/formaterStacks.php';
 require_once __DIR__ . '/fonctions/nomBloc.php';
 require_once __DIR__ . '/fonctions/lienYoutubeIntegre.php';
@@ -53,9 +56,14 @@ if ($tuto && $_SERVER['REQUEST_METHOD'] === 'POST') {
     if (verifierJetonCsrf($_POST['csrf'] ?? null)) {
         $action = $_POST['action'] ?? '';
         if ($action === 'aime') {
-            basculerAime($pdo, $idUtilisateur, $idCreation);
+            // L'auteur est prévenu seulement quand on ajoute (pas quand on retire)
+            if (basculerAime($pdo, $idUtilisateur, $idCreation)) {
+                notifierAime($pdo, $idCreation, $idUtilisateur);
+            }
         } elseif ($action === 'favori') {
-            basculerFavori($pdo, $idUtilisateur, $idCreation);
+            if (basculerFavori($pdo, $idUtilisateur, $idCreation)) {
+                notifierFavori($pdo, $idCreation, $idUtilisateur);
+            }
         } elseif ($action === 'signaler' && $peutSignaler) {
             $resultat = signalerTutoriel($pdo, $idUtilisateur, $idCreation,
                 (string) ($_POST['motif'] ?? ''), (string) ($_POST['precision'] ?? ''));
@@ -78,7 +86,9 @@ if ($tuto) {
 
     // On ne compte pas les visites de l'auteur sur son propre tutoriel
     if (!$estAuteur && $tuto['statut'] === STATUT_PUBLIE) {
-        enregistrerVisite($pdo, $idCreation, $idUtilisateur);
+        if (enregistrerVisite($pdo, $idCreation, $idUtilisateur)) {
+            notifierPalierVues($pdo, $idCreation); // 10, 50, 100… vues : l'auteur est prévenu
+        }
     }
 
     $materiaux = chargerMateriaux($pdo, $idCreation);
