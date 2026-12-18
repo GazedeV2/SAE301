@@ -38,3 +38,6 @@ const ESSAIS_MAX_IP          = 20;   // échecs depuis une même adresse IP (plu
 const ATTENTE_APRES_ECHECS   = 60;   // secondes de blocage après le dernier échec
 const FENETRE_ECHECS         = 900;  // les échecs de plus de 15 minutes ne comptent plus
 const DUREE_INACTIVITE_ADMIN = 1800; // espace admin : déconnexion après 30 minutes sans activité
+
+// Notifications : nombres de vues qui préviennent l'auteur d'une création
+const PALIERS_VUES = [10, 50, 100, 250, 500, 1000, 2500, 5000, 10000];
