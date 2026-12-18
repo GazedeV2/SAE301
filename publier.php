@@ -3,7 +3,7 @@
  * Publier un nouveau tutoriel (publier.php)
  * ou modifier un tutoriel existant, brouillon ou publié (publier.php?id=12).
  * Admins : ajouter un preset officiel (publier.php?preset=1) ou modifier n'importe quel preset.
- * Un preset ne peut être publié qu'avec sa vidéo YouTube.
+ * La vidéo YouTube est facultative, pour les presets comme pour les tutoriels de la communauté.
  */
 require_once __DIR__ . '/fonctions/demarrerSession.php';
 require_once __DIR__ . '/fonctions/afficherLienEspaceAdmin.php';
@@ -144,9 +144,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         if ($valeurs['lienVideo'] !== '' && !estLienYoutube($valeurs['lienVideo'])) {
             $erreurs[] = 'Le lien vidéo doit être une adresse YouTube.';
-        }
-        if ($modePreset && $publier && $valeurs['lienVideo'] === '') {
-            $erreurs[] = 'Un preset officiel ne peut être publié qu\'avec sa vidéo YouTube. Enregistre-le en brouillon en attendant.';
         }
         if (!in_array($taille, $listes['tailles'], true)) {
             $taille = '';
@@ -304,7 +301,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title><?= $titrePage ?></title>
-        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="<?= e(urlVersionnee('css/style.css')) ?>">
     </head>
     <body>
         <?php afficherEnTete($pdo, $idUtilisateur); ?>
@@ -405,8 +402,8 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
       </div>
 
       <div class="champ">
-        <label for="lienVideo">Lien du tuto YouTube <?= $modePreset ? '* (obligatoire pour publier un preset)' : '(facultatif)' ?></label>
-        <input type="url" id="lienVideo" name="lienVideo" maxlength="500" <?= $modePreset ? 'required' : '' ?>
+        <label for="lienVideo">Lien du tuto YouTube (facultatif)</label>
+        <input type="url" id="lienVideo" name="lienVideo" maxlength="500"
                placeholder="https://youtube.com/watch?v=..." value="<?= e($valeurs['lienVideo']) ?>">
       </div>
 

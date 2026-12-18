@@ -16,7 +16,7 @@ function afficherEnTete(PDO $pdo, ?int $idUtilisateur, string $racine = ''): voi
     <a href="#contenu" class="site-lien-evitement">Aller au contenu</a>
     <header class="site-entete">
       <a href="<?= $racine ?>index.php" class="site-entete__logo">
-        <img src="<?= e(urlVersionnee('images/cube-accueil.webp', $racine)) ?>" alt="" class="site-entete__cube" width="32" height="32">
+        <img src="<?= e(urlVersionnee('images/cube-accueil.webp', $racine)) ?>" alt="" class="site-entete__cube" width="32" height="40">
         <span class="site-entete__nom">Cubarium</span>
       </a>
 

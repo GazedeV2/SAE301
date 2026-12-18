@@ -66,7 +66,7 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Presets officiels – Espace admin</title>
-        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="<?= e(urlVersionnee('css/style.css', '../')) ?>">
     </head>
     <body class="admin">
         <?php afficherEnTete($pdo, $idUtilisateur, '../'); ?>
@@ -78,7 +78,7 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
     <div class="admin__entete">
       <div>
         <h1 class="admin__titre">Presets officiels</h1>
-        <p class="admin__sous-titre">Structures du jeu ajoutées par l'équipe · vidéo tuto obligatoire</p>
+        <p class="admin__sous-titre">Structures du jeu ajoutées par l'équipe</p>
       </div>
       <a href="../publier.php?preset=1" class="btn btn--principal">+ Ajouter un preset</a>
     </div>
@@ -130,7 +130,7 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
                   <?php if ($p['lienVideo']): ?>
                     <span class="video video--oui">Oui</span>
                   <?php else: ?>
-                    <span class="video video--manquante">Manquante</span>
+                    <span class="video video--manquante">Aucune</span>
                   <?php endif; ?>
                 </td>
                 <td><?= $estPublie ? number_format((int) $p['nbVisites'], 0, ',', ' ') : '—' ?></td>
@@ -158,9 +158,6 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
       <p class="bloc-admin__vide">Aucun preset pour l'instant. <a href="../publier.php?preset=1">Ajouter le premier</a></p>
     <?php endif; ?>
 
-    <p class="admin__aide admin__aide--attention">
-      Un preset sans vidéo reste en brouillon : la vidéo YouTube est obligatoire pour les structures officielles.
-    </p>
   </main>
 </div>
 

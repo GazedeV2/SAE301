@@ -1512,9 +1512,13 @@ a.site-badge-admin:hover {
   color: var(--texte);
 }
 
-.site-entete__cube {
+/* Cube du logo : même taille sur toutes les pages (32 × 40, ses vraies proportions).
+   « .site-entete » en plus : plus précis que les règles « .page-xxx img » des pages */
+.site-entete .site-entete__cube {
+  flex-shrink: 0;
   width: 32px;
-  height: 32px;
+  height: 40px;
+  max-width: none;
   object-fit: contain;
 }
 

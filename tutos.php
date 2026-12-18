@@ -123,7 +123,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Tutoriels – Cubarium</title>
-        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="<?= e(urlVersionnee('css/style.css')) ?>">
     </head>
     <body class="page-tutos">
         <?php afficherEnTete($pdo, $idUtilisateur); ?>
