@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : ven. 18 déc. 2026 à 10:52
+-- Généré le : ven. 18 déc. 2026 à 11:42
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -95,7 +95,28 @@ INSERT INTO `bloc` (`idBloc`, `nom`, `texture`, `tailleStack`) VALUES
 (40, 'minecraft:ladder', NULL, 64),
 (41, 'minecraft:purpur_slab', NULL, 64),
 (43, 'minecraft:brewing_stand', NULL, 64),
-(44, 'minecraft:dragon_wall_head', NULL, 64);
+(44, 'minecraft:dragon_wall_head', NULL, 64),
+(45, 'minecraft:snow_block', NULL, 64),
+(46, 'minecraft:ice', NULL, 64),
+(47, 'minecraft:crafting_table', NULL, 64),
+(48, 'minecraft:oak_trapdoor', NULL, 64),
+(49, 'minecraft:redstone_torch', NULL, 64),
+(50, 'minecraft:white_carpet', NULL, 64),
+(51, 'minecraft:light_gray_carpet', NULL, 64),
+(52, 'minecraft:red_bed', NULL, 1),
+(53, 'minecraft:furnace', NULL, 64),
+(54, 'minecraft:dark_oak_log', NULL, 64),
+(55, 'minecraft:cobblestone', NULL, 64),
+(56, 'minecraft:birch_planks', NULL, 64),
+(57, 'minecraft:dark_oak_planks', NULL, 64),
+(58, 'minecraft:dark_oak_slab', NULL, 64),
+(59, 'minecraft:cobblestone_stairs', NULL, 64),
+(60, 'minecraft:dark_oak_fence', NULL, 64),
+(61, 'minecraft:dark_oak_stairs', NULL, 64),
+(62, 'minecraft:cobblestone_slab', NULL, 64),
+(63, 'minecraft:cobblestone_wall', NULL, 64),
+(64, 'minecraft:torch', NULL, 64),
+(65, 'minecraft:white_wall_banner', NULL, 64);
 
 -- --------------------------------------------------------
 
@@ -117,10 +138,15 @@ CREATE TABLE `capture` (
 
 INSERT INTO `capture` (`idCapture`, `url`, `texteAlt`, `vue`, `idCreation`) VALUES
 (1, 'uploads/captures/f9ced62f08de932df4578fea185f5f67.png', 'Crâne de squelette pirate – vue d\'ensemble', 'miniature', 1),
-(2, 'uploads/captures/19910bc249ab0899d7dc9faf7dc6bf05.webp', 'Portail en ruine – vue d\'ensemble', 'miniature', 2),
-(5, 'uploads/captures/85285d36218a37180874cda92c3af301.webp', 'Ruines des océans géante en sandstone – vue d\'ensemble', 'miniature', 3),
-(6, 'uploads/captures/b62d1c4dd67cef842beca99d151146d7.webp', 'Navire de l\'End – vue d\'ensemble', 'miniature', 4),
-(7, 'uploads/captures/b6e814ce56fe586d8b1919aa80df67cb.webp', 'Navire de l\'End – capture 1', NULL, 4);
+(12, 'uploads/captures/b62d1c4dd67cef842beca99d151146d7.webp', 'Navire de l\'End – vue d\'ensemble', 'miniature', 4),
+(13, 'uploads/captures/b6e814ce56fe586d8b1919aa80df67cb.webp', 'Navire de l\'End – capture 1', NULL, 4),
+(14, 'uploads/captures/6f74417e9ebd439a0f0fdbc4a6c8fb3a.webp', 'Avant-poste de pillards – vue d\'ensemble', 'miniature', 6),
+(15, 'uploads/captures/8ac9c1119596a86d56085d5b4bdc8d24.jpg', 'Avant-poste de pillards – capture 1', NULL, 6),
+(16, 'uploads/captures/9279d64cb1843f385cda24cb4c8a61a7.webp', 'Igloo – vue d\'ensemble', 'miniature', 5),
+(17, 'uploads/captures/5c50ec3232fb3e7c92c27ab9d670fd18.webp', 'Igloo – capture 1', NULL, 5),
+(19, 'uploads/captures/52d9a548ee12b45cb11f5cad179726cc.png', 'Ruines des océans géante en sandstone – vue d\'ensemble', 'miniature', 3),
+(20, 'uploads/captures/1750db23894a0cb3a169e00dac74c8be.png', 'Portail en ruine – vue d\'ensemble', 'miniature', 2),
+(21, 'uploads/captures/db32a114837049af9bac0037058dab92.webp', 'Portail en ruine – capture 1', NULL, 2);
 
 -- --------------------------------------------------------
 
@@ -208,7 +234,29 @@ INSERT INTO `contient` (`idCreation`, `idBloc`, `quantite`) VALUES
 (4, 40, 14),
 (4, 41, 7),
 (4, 43, 1),
-(4, 44, 1);
+(4, 44, 1),
+(5, 45, 94),
+(5, 46, 2),
+(5, 47, 1),
+(5, 48, 1),
+(5, 49, 1),
+(5, 50, 9),
+(5, 51, 3),
+(5, 52, 2),
+(5, 53, 1),
+(6, 25, 1),
+(6, 54, 144),
+(6, 55, 207),
+(6, 56, 290),
+(6, 57, 347),
+(6, 58, 45),
+(6, 59, 33),
+(6, 60, 48),
+(6, 61, 16),
+(6, 62, 4),
+(6, 63, 8),
+(6, 64, 4),
+(6, 65, 8);
 
 -- --------------------------------------------------------
 
@@ -240,8 +288,10 @@ CREATE TABLE `creation` (
 INSERT INTO `creation` (`idCreation`, `titre`, `description`, `fichierNbt`, `categorie`, `dimension`, `difficulte`, `taille`, `tempsEstime`, `lienVideo`, `estPreset`, `statut`, `dateCreation`, `idUtilisateur`) VALUES
 (1, 'Crâne de squelette pirate', 'Build d\'un crâne dans l\'univers des pirates', 'uploads/nbt/d0e224ae2e53397372eb894f14e13e88.nbt', 'Autre', 'Overworld', 'Difficile', 'Grande', 60, NULL, 0, 'publie', '2026-12-17 14:29:39', 3),
 (2, 'Portail en ruine', 'Des portails en ruine se génèrent dans tous les biomes du Nether et de la Surface, sauf les abîmes. Ils peuvent se générer sous terre, sous l\'eau ou exposés à l\'air. S\'ils se génèrent sous terre, ils auront des poches d\'air autour d\'eux. Le terrain naturel autour des portails en ruine est fait en netherrack. Ils généreront également une couche de netherrack en dessous d\'eux.', 'uploads/nbt/77d0de018616de24237f16aa28643bf9.nbt', 'Autre', 'Overworld', 'Facile', 'Petite', 15, 'https://www.youtube.com/watch?reload=9&v=b72iKhiOjfo', 1, 'publie', '2026-12-18 08:53:47', 2),
-(3, 'Ruines des océans géante en sandstone', 'Les “ruines océaniques” chaudes sont les structures générées dans les océans chauds, tièdes et profonds tièdes, composées principalement de grès (sandstone) et de pierre, et qui peuvent atteindre la taille d’un village en ruine', 'uploads/nbt/8c9f6ae99161f51f1ac505cefc3db52e.nbt', 'Monument', 'Overworld', 'Moyen', 'Petite', 120, NULL, 1, 'publie', '2026-12-18 10:15:07', 2),
-(4, 'Navire de l\'End', 'Le navire de l\'End est une structure flottante générée dans les airs face aux quais de certaines cités de l\'End, composée principalement de blocs de purpur et de pierre taillée de l\'End, qui abrite des coffres de butin, une tête de dragon à sa proue et une paire d\'élytres gardée par un Shulker dans sa cale.', 'uploads/nbt/a9c390b6abe2db97fc6cffbce1bb131e.nbt', 'Autre', 'End', 'Difficile', 'Petite', 120, 'https://youtu.be/AFRGoqy6jaY?si=JKBMsZNmGNDUZ4gf', 1, 'publie', '2026-12-18 10:49:34', 2);
+(3, 'Ruines des océans géante en sandstone', 'Les “ruines océaniques” chaudes sont les structures générées dans les océans chauds, tièdes et profonds tièdes, composées principalement de grès (sandstone) et de pierre, et qui peuvent atteindre la taille d’un village en ruine', 'uploads/nbt/8c9f6ae99161f51f1ac505cefc3db52e.nbt', 'Monument', 'Overworld', 'Moyen', 'Petite', 30, NULL, 1, 'publie', '2026-12-18 10:15:07', 2),
+(4, 'Navire de l\'End', 'Le navire de l\'End est une structure flottante générée dans les airs face aux quais de certaines cités de l\'End, composée principalement de blocs de purpur et de pierre taillée de l\'End, qui abrite des coffres de butin, une tête de dragon à sa proue et une paire d\'élytres gardée par un Shulker dans sa cale.', 'uploads/nbt/a9c390b6abe2db97fc6cffbce1bb131e.nbt', 'Autre', 'End', 'Expert', 'Petite', 60, 'https://youtu.be/AFRGoqy6jaY?si=JKBMsZNmGNDUZ4gf', 1, 'publie', '2026-12-18 10:49:34', 2),
+(5, 'Igloo', 'L\'igloo est une petite structure en forme de dôme générée dans les biomes enneigés comme les plaines, les taïgas et les pentes enneigées, composée principalement de blocs de neige et de glace, qui abrite un espace de vie basique et cache parfois un sous-sol secret en pierre taillée renfermant un coffre, un alambic ainsi qu\'un villageois et un zombie-villageois.', 'uploads/nbt/8cdf38a9597c3cedce6dca4a25056e4c.nbt', 'Maison', 'Overworld', 'Facile', 'Petite', 15, 'https://youtu.be/RrFmljVg8bQ?si=XVPKtFx13tCnB65J', 1, 'publie', '2026-12-18 11:09:07', 2),
+(6, 'Avant-poste de pillards', 'L\'avant-poste de pillards est une tour de guet générée dans de nombreux biomes comme les plaines, les déserts, les savanes, les taïgas ou les sommets montagneux, composée principalement de bois de chêne noir et de pierres taillées, qui est gardée par des pillards et abrite un coffre de butin au sommet ainsi que des structures annexes comme des tentes, des cibles et des cages enfermant parfois un golem de fer ou des allays.', 'uploads/nbt/a7c6eb53c3d05c7685a56800142c5ed6.nbt', 'Autre', 'Overworld', 'Difficile', 'Petite', 60, 'https://youtu.be/uq6kRPpLYC4?si=wgiaiB1tj4SW_zCL', 1, 'publie', '2026-12-18 11:24:49', 2);
 
 -- --------------------------------------------------------
 
@@ -259,6 +309,13 @@ CREATE TABLE `decision` (
   `dateDecision` datetime NOT NULL DEFAULT current_timestamp(),
   `idAdmin` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `decision`
+--
+
+INSERT INTO `decision` (`idDecision`, `action`, `typeCible`, `cible`, `nbSignalements`, `motifs`, `dateDecision`, `idAdmin`) VALUES
+(1, 'ignorer', 'creation', 'Crâne de squelette pirate · par BriocheCompote', 1, 'Contenu inapproprié ou choquant', '2026-12-18 11:39:04', 2);
 
 -- --------------------------------------------------------
 
@@ -428,7 +485,8 @@ INSERT INTO `visite` (`idVisite`, `idSession`, `dateVisite`, `idUtilisateur`, `i
 (15, 'k70k56v484cdv1uk2scn2ajgds', '2026-12-17 18:26:23', 2, 1),
 (16, 'idekeiro22lgc7pr166gg9f7k2', '2026-12-18 08:32:20', NULL, 1),
 (17, 'eaigecb8hvciig32flifcaiqlc', '2026-12-18 08:32:53', 2, 1),
-(19, 'm8du39c2teuj0m69mg3i2mo485', '2026-12-18 09:40:31', NULL, 2);
+(19, 'm8du39c2teuj0m69mg3i2mo485', '2026-12-18 09:40:31', NULL, 2),
+(25, 'a2u7pdao3mosg4f9vcccetnv22', '2026-12-18 11:36:46', 2, 1);
 
 --
 -- Index pour les tables déchargées
@@ -553,13 +611,13 @@ ALTER TABLE `visite`
 -- AUTO_INCREMENT pour la table `bloc`
 --
 ALTER TABLE `bloc`
-  MODIFY `idBloc` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+  MODIFY `idBloc` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=67;
 
 --
 -- AUTO_INCREMENT pour la table `capture`
 --
 ALTER TABLE `capture`
-  MODIFY `idCapture` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `idCapture` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT pour la table `categorie`
@@ -571,13 +629,13 @@ ALTER TABLE `categorie`
 -- AUTO_INCREMENT pour la table `creation`
 --
 ALTER TABLE `creation`
-  MODIFY `idCreation` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `idCreation` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT pour la table `decision`
 --
 ALTER TABLE `decision`
-  MODIFY `idDecision` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `idDecision` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT pour la table `notification`
@@ -589,7 +647,7 @@ ALTER TABLE `notification`
 -- AUTO_INCREMENT pour la table `signalement`
 --
 ALTER TABLE `signalement`
-  MODIFY `idSignalement` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `idSignalement` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT pour la table `tentative_connexion`
@@ -607,7 +665,7 @@ ALTER TABLE `utilisateur`
 -- AUTO_INCREMENT pour la table `visite`
 --
 ALTER TABLE `visite`
-  MODIFY `idVisite` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `idVisite` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
 -- Contraintes pour les tables déchargées
