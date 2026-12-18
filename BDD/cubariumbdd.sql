@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : ven. 18 déc. 2026 à 10:21
+-- Généré le : ven. 18 déc. 2026 à 10:52
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -86,7 +86,16 @@ INSERT INTO `bloc` (`idBloc`, `nom`, `texture`, `tailleStack`) VALUES
 (28, 'minecraft:polished_granite', NULL, 64),
 (29, 'minecraft:cut_sandstone', NULL, 64),
 (30, 'minecraft:chiseled_sandstone', NULL, 64),
-(31, 'minecraft:sea_lantern', NULL, 64);
+(31, 'minecraft:sea_lantern', NULL, 64),
+(33, 'minecraft:purpur_pillar', NULL, 64),
+(34, 'minecraft:purpur_block', NULL, 64),
+(36, 'minecraft:end_stone_bricks', NULL, 64),
+(37, 'minecraft:magenta_stained_glass', NULL, 64),
+(38, 'minecraft:purpur_stairs', NULL, 64),
+(40, 'minecraft:ladder', NULL, 64),
+(41, 'minecraft:purpur_slab', NULL, 64),
+(43, 'minecraft:brewing_stand', NULL, 64),
+(44, 'minecraft:dragon_wall_head', NULL, 64);
 
 -- --------------------------------------------------------
 
@@ -109,7 +118,9 @@ CREATE TABLE `capture` (
 INSERT INTO `capture` (`idCapture`, `url`, `texteAlt`, `vue`, `idCreation`) VALUES
 (1, 'uploads/captures/f9ced62f08de932df4578fea185f5f67.png', 'Crâne de squelette pirate – vue d\'ensemble', 'miniature', 1),
 (2, 'uploads/captures/19910bc249ab0899d7dc9faf7dc6bf05.webp', 'Portail en ruine – vue d\'ensemble', 'miniature', 2),
-(3, 'uploads/captures/85285d36218a37180874cda92c3af301.webp', 'Ruines des océans géante en sandstone – vue d\'ensemble', 'miniature', 3);
+(5, 'uploads/captures/85285d36218a37180874cda92c3af301.webp', 'Ruines des océans géante en sandstone – vue d\'ensemble', 'miniature', 3),
+(6, 'uploads/captures/b62d1c4dd67cef842beca99d151146d7.webp', 'Navire de l\'End – vue d\'ensemble', 'miniature', 4),
+(7, 'uploads/captures/b6e814ce56fe586d8b1919aa80df67cb.webp', 'Navire de l\'End – capture 1', NULL, 4);
 
 -- --------------------------------------------------------
 
@@ -185,7 +196,19 @@ INSERT INTO `contient` (`idCreation`, `idBloc`, `quantite`) VALUES
 (3, 28, 24),
 (3, 29, 152),
 (3, 30, 18),
-(3, 31, 4);
+(3, 31, 4),
+(4, 2, 6),
+(4, 12, 26),
+(4, 25, 2),
+(4, 33, 97),
+(4, 34, 557),
+(4, 36, 36),
+(4, 37, 7),
+(4, 38, 175),
+(4, 40, 14),
+(4, 41, 7),
+(4, 43, 1),
+(4, 44, 1);
 
 -- --------------------------------------------------------
 
@@ -217,7 +240,8 @@ CREATE TABLE `creation` (
 INSERT INTO `creation` (`idCreation`, `titre`, `description`, `fichierNbt`, `categorie`, `dimension`, `difficulte`, `taille`, `tempsEstime`, `lienVideo`, `estPreset`, `statut`, `dateCreation`, `idUtilisateur`) VALUES
 (1, 'Crâne de squelette pirate', 'Build d\'un crâne dans l\'univers des pirates', 'uploads/nbt/d0e224ae2e53397372eb894f14e13e88.nbt', 'Autre', 'Overworld', 'Difficile', 'Grande', 60, NULL, 0, 'publie', '2026-12-17 14:29:39', 3),
 (2, 'Portail en ruine', 'Des portails en ruine se génèrent dans tous les biomes du Nether et de la Surface, sauf les abîmes. Ils peuvent se générer sous terre, sous l\'eau ou exposés à l\'air. S\'ils se génèrent sous terre, ils auront des poches d\'air autour d\'eux. Le terrain naturel autour des portails en ruine est fait en netherrack. Ils généreront également une couche de netherrack en dessous d\'eux.', 'uploads/nbt/77d0de018616de24237f16aa28643bf9.nbt', 'Autre', 'Overworld', 'Facile', 'Petite', 15, 'https://www.youtube.com/watch?reload=9&v=b72iKhiOjfo', 1, 'publie', '2026-12-18 08:53:47', 2),
-(3, 'Ruines des océans géante en sandstone', 'AI Overview\r\n\r\nJ’aime\r\n\r\nJe n’aime pas\r\nRuines océaniques en grès (sandstone) dans Minecraft\r\nLes “ruines océaniques” chaudes sont les structures générées dans les océans chauds, tièdes et profonds tièdes, composées principalement de grès (sandstone) et de pierre, et qui peuvent atteindre la taille d’un village en ruine', 'uploads/nbt/8c9f6ae99161f51f1ac505cefc3db52e.nbt', 'Monument', 'Overworld', 'Difficile', 'Petite', 180, NULL, 1, 'publie', '2026-12-18 10:15:07', 2);
+(3, 'Ruines des océans géante en sandstone', 'Les “ruines océaniques” chaudes sont les structures générées dans les océans chauds, tièdes et profonds tièdes, composées principalement de grès (sandstone) et de pierre, et qui peuvent atteindre la taille d’un village en ruine', 'uploads/nbt/8c9f6ae99161f51f1ac505cefc3db52e.nbt', 'Monument', 'Overworld', 'Moyen', 'Petite', 120, NULL, 1, 'publie', '2026-12-18 10:15:07', 2),
+(4, 'Navire de l\'End', 'Le navire de l\'End est une structure flottante générée dans les airs face aux quais de certaines cités de l\'End, composée principalement de blocs de purpur et de pierre taillée de l\'End, qui abrite des coffres de butin, une tête de dragon à sa proue et une paire d\'élytres gardée par un Shulker dans sa cale.', 'uploads/nbt/a9c390b6abe2db97fc6cffbce1bb131e.nbt', 'Autre', 'End', 'Difficile', 'Petite', 120, 'https://youtu.be/AFRGoqy6jaY?si=JKBMsZNmGNDUZ4gf', 1, 'publie', '2026-12-18 10:49:34', 2);
 
 -- --------------------------------------------------------
 
@@ -529,13 +553,13 @@ ALTER TABLE `visite`
 -- AUTO_INCREMENT pour la table `bloc`
 --
 ALTER TABLE `bloc`
-  MODIFY `idBloc` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
+  MODIFY `idBloc` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
 
 --
 -- AUTO_INCREMENT pour la table `capture`
 --
 ALTER TABLE `capture`
-  MODIFY `idCapture` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `idCapture` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT pour la table `categorie`
@@ -547,7 +571,7 @@ ALTER TABLE `categorie`
 -- AUTO_INCREMENT pour la table `creation`
 --
 ALTER TABLE `creation`
-  MODIFY `idCreation` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `idCreation` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT pour la table `decision`
