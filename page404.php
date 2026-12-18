@@ -6,7 +6,7 @@ require_once __DIR__ . '/fonctions/afficherEnTete.php';
 require_once __DIR__ . '/fonctions/afficherPiedDePage.php';
 demarrerSession();
 require_once __DIR__ . '/config/config.php';
-require_once __DIR__ . '/constantes.php';
+require_once __DIR__ . '/config/constantes.php';
 require_once __DIR__ . '/fonctions/chargerPreferences.php';
 require_once __DIR__ . '/fonctions/attributsPreferences.php';
 require_once __DIR__ . '/fonctions/e.php';

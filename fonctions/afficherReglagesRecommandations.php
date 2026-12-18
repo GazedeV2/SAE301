@@ -4,7 +4,7 @@ require_once __DIR__ . '/e.php';
 /**
  * Rappel des préférences qui servent aux recommandations (niveau et thèmes favoris),
  * avec un formulaire repliable pour les modifier sans quitter la page tutoriels.
- * Ce sont les mêmes réglages que dans parametres-compte.php.
+ * Ce sont les mêmes réglages que dans parametresCompte.php.
  *
  * $action      : adresse du formulaire (garde les filtres de la page)
  * $enregistre  : true juste après un enregistrement (affiche un message de confirmation)

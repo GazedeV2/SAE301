@@ -3,10 +3,9 @@
  * Espace admin : signalements à traiter (et historique des décisions avec ?vue=historique).
  */
 require_once __DIR__ . '/../fonctions/demarrerSession.php';
-require_once __DIR__ . '/../fonctions/afficherLienEspaceAdmin.php';
 demarrerSession();
 require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../constantes.php';
+require_once __DIR__ . '/../config/constantes.php';
 require_once __DIR__ . '/../fonctions/chargerPreferences.php';
 require_once __DIR__ . '/../fonctions/attributsPreferences.php';
 
@@ -276,6 +275,6 @@ $date = fn(string $d) => date('d/m/Y à H:i', strtotime($d));
 </div>
 
 
-        <script src="<?= e(urlVersionnee('js/admin-signalements.js', '../')) ?>"></script>
+        <script src="<?= e(urlVersionnee('js/adminSignalements.js', '../')) ?>"></script>
     </body>
 </html>

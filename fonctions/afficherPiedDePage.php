@@ -10,7 +10,7 @@ function afficherPiedDePage(string $racine = '', bool $compact = false): void
         ?>
         <footer class="site-pied site-pied--compact">
           <ul class="site-pied__ligne">
-            <li><a href="<?= $racine ?>mentions-legales.php">Mentions légales</a></li>
+            <li><a href="<?= $racine ?>mentionsLegales.php">Mentions légales</a></li>
             <li><a href="<?= $racine ?>cgu.php"><abbr title="Conditions générales d'utilisation">CGU</abbr></a></li>
             <li><a href="<?= $racine ?>confidentialite.php">Confidentialité</a></li>
             <li>Cubarium · projet étudiant non commercial</li>
@@ -33,7 +33,7 @@ function afficherPiedDePage(string $racine = '', bool $compact = false): void
         <section class="site-pied__colonne" aria-labelledby="piedLegal">
           <h2 class="site-pied__titre" id="piedLegal">Informations légales</h2>
           <ul class="site-pied__liens">
-            <li><a href="<?= $racine ?>mentions-legales.php">Mentions légales</a></li>
+            <li><a href="<?= $racine ?>mentionsLegales.php">Mentions légales</a></li>
             <li><a href="<?= $racine ?>cgu.php">Conditions générales d'utilisation</a></li>
             <li><a href="<?= $racine ?>confidentialite.php">Politique de confidentialité</a></li>
           </ul>
@@ -42,7 +42,7 @@ function afficherPiedDePage(string $racine = '', bool $compact = false): void
         <section class="site-pied__colonne" aria-labelledby="piedPropos">
           <h2 class="site-pied__titre" id="piedPropos">À propos</h2>
           <ul class="site-pied__liens">
-            <li><a href="<?= $racine ?>a-propos.php">En savoir plus</a></li>
+            <li><a href="<?= $racine ?>aPropos.php">En savoir plus</a></li>
             <li><a href="<?= $racine ?>contact.php">Contact</a></li>
           </ul>
         </section>

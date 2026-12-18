@@ -3,13 +3,13 @@
  * Déconnexion. Elle passe par un formulaire POST avec jeton anti-CSRF
  * (un simple lien pourrait déconnecter quelqu'un à son insu). Exemple dans l'en-tête :
  *
- * <form method="post" action="deconnexion.php">
+ * <form method="post" action="actions/deconnexion.php">
  *   <input type="hidden" name="csrf" value="<?= e(jetonCsrf()) ?>">
  *   <button type="submit">Se déconnecter</button>
  * </form>
  */
-require_once __DIR__ . '/fonctions/demarrerSession.php';
-require_once __DIR__ . '/fonctions/verifierJetonCsrf.php';
+require_once __DIR__ . '/../fonctions/demarrerSession.php';
+require_once __DIR__ . '/../fonctions/verifierJetonCsrf.php';
 demarrerSession();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifierJetonCsrf($_POST['csrf'] ?? null)) {
@@ -23,5 +23,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifierJetonCsrf($_POST['csrf'] ??
     session_destroy();
 }
 
-header('Location: index.php');
+header('Location: ../index.php');
 exit;

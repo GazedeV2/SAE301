@@ -24,8 +24,8 @@ function afficherEnTete(PDO $pdo, ?int $idUtilisateur, string $racine = ''): voi
         <?php afficherLienEspaceAdmin($pdo, $idUtilisateur, $racine); ?>
         <?php if ($idUtilisateur !== null): ?>
           <a href="<?= $racine ?>compte.php" class="site-bouton site-bouton--contour">Mon compte</a>
-          <!-- Déconnexion en POST avec jeton anti-CSRF (voir deconnexion.php) -->
-          <form method="post" action="<?= $racine ?>deconnexion.php" class="site-entete__deconnexion">
+          <!-- Déconnexion en POST avec jeton anti-CSRF (voir actions/deconnexion.php) -->
+          <form method="post" action="<?= $racine ?>actions/deconnexion.php" class="site-entete__deconnexion">
             <input type="hidden" name="csrf" value="<?= e(jetonCsrf()) ?>">
             <button type="submit" class="site-bouton site-bouton--contour">Se déconnecter</button>
           </form>

@@ -9,7 +9,7 @@
 require_once __DIR__ . '/../fonctions/demarrerSession.php';
 demarrerSession();
 require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../constantes.php';
+require_once __DIR__ . '/../config/constantes.php';
 require_once __DIR__ . '/../fonctions/chargerPreferences.php';
 require_once __DIR__ . '/../fonctions/attributsPreferences.php';
 
@@ -136,6 +136,6 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
 </div>
 
 
-        <script src="<?= e(urlVersionnee('js/admin-presets.js', '../')) ?>"></script>
+        <script src="<?= e(urlVersionnee('js/adminPresets.js', '../')) ?>"></script>
     </body>
 </html>

@@ -1,4 +1,5 @@
-import { BlockDefinition, BlockModel, Identifier, TextureAtlas } from './bibliotheques3d.js';
+// ?v= sur les imports : augmenter le numéro quand le fichier importé change (cache), le même partout où il est importé
+import { BlockDefinition, BlockModel, Identifier, TextureAtlas } from './bibliotheques3d.js?v=1';
 
 /**
  * Charge les textures et modèles des blocs de Minecraft (dépôt misode/mcmeta)

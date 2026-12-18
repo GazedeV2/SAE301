@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../constantes.php';
+require_once __DIR__ . '/../config/constantes.php';
 require_once __DIR__ . '/ajouterNotification.php';
 require_once __DIR__ . '/destinataireNotification.php';
 

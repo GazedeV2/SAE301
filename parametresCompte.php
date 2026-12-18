@@ -1,10 +1,9 @@
 <?php
 require_once __DIR__ . '/fonctions/demarrerSession.php';
-require_once __DIR__ . '/fonctions/afficherLienEspaceAdmin.php';
 require_once __DIR__ . '/fonctions/afficherIconePoubelle.php';
 demarrerSession();
 require_once __DIR__ . '/config/config.php';
-require_once __DIR__ . '/constantes.php';
+require_once __DIR__ . '/config/constantes.php';
 require_once __DIR__ . '/fonctions/chargerPreferences.php';
 require_once __DIR__ . '/fonctions/attributsPreferences.php';
 
@@ -39,7 +38,7 @@ require_once __DIR__ . '/fonctions/urlVersionnee.php';
 
 
 if (!isset($_SESSION['idUtilisateur'])) {
-    header('Location: connexion.php?retour=parametres-compte.php');
+    header('Location: connexion.php?retour=parametresCompte.php');
     exit;
 }
 
@@ -176,7 +175,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($message) {
-        header('Location: parametres-compte.php?message=' . $message);
+        header('Location: parametresCompte.php?message=' . $message);
         exit;
     }
     $ouvert = $action;
@@ -256,7 +255,7 @@ $aria = fn(string $champ, string $idErreur) =>
                             <button type="button" class="pc-ligne__modifier" aria-controls="form-pseudo"
                                     aria-expanded="<?= $ouvert === 'pseudo' ? 'true' : 'false' ?>" aria-label="Modifier le pseudo">Modifier</button>
                         </div>
-                        <form class="pc-formulaire" id="form-pseudo" method="post" action="parametres-compte.php" <?= $cache('pseudo') ?>>
+                        <form class="pc-formulaire" id="form-pseudo" method="post" action="parametresCompte.php" <?= $cache('pseudo') ?>>
                             <input type="hidden" name="csrf" value="<?= e($jeton) ?>">
                             <input type="hidden" name="action" value="pseudo">
                             <div class="pc-champ">
@@ -278,7 +277,7 @@ $aria = fn(string $champ, string $idErreur) =>
                             <button type="button" class="pc-ligne__modifier" aria-controls="form-email"
                                     aria-expanded="<?= $ouvert === 'email' ? 'true' : 'false' ?>" aria-label="Modifier l'e-mail">Modifier</button>
                         </div>
-                        <form class="pc-formulaire" id="form-email" method="post" action="parametres-compte.php" <?= $cache('email') ?>>
+                        <form class="pc-formulaire" id="form-email" method="post" action="parametresCompte.php" <?= $cache('email') ?>>
                             <input type="hidden" name="csrf" value="<?= e($jeton) ?>">
                             <input type="hidden" name="action" value="email">
                             <div class="pc-champ">
@@ -305,7 +304,7 @@ $aria = fn(string $champ, string $idErreur) =>
                             <button type="button" class="pc-ligne__modifier" aria-controls="form-mdp"
                                     aria-expanded="<?= $ouvert === 'motDePasse' ? 'true' : 'false' ?>" aria-label="Modifier le mot de passe">Modifier</button>
                         </div>
-                        <form class="pc-formulaire" id="form-mdp" method="post" action="parametres-compte.php" <?= $cache('motDePasse') ?>>
+                        <form class="pc-formulaire" id="form-mdp" method="post" action="parametresCompte.php" <?= $cache('motDePasse') ?>>
                             <input type="hidden" name="csrf" value="<?= e($jeton) ?>">
                             <input type="hidden" name="action" value="motDePasse">
                             <div class="pc-champ">
@@ -345,7 +344,7 @@ $aria = fn(string $champ, string $idErreur) =>
                             <button type="button" class="pc-ligne__modifier" aria-controls="form-niveau"
                                     aria-expanded="<?= $ouvert === 'niveau' ? 'true' : 'false' ?>" aria-label="Modifier le niveau">Modifier</button>
                         </div>
-                        <form class="pc-formulaire" id="form-niveau" method="post" action="parametres-compte.php" <?= $cache('niveau') ?>>
+                        <form class="pc-formulaire" id="form-niveau" method="post" action="parametresCompte.php" <?= $cache('niveau') ?>>
                             <input type="hidden" name="csrf" value="<?= e($jeton) ?>">
                             <input type="hidden" name="action" value="niveau">
                             <div class="pc-champ">
@@ -371,7 +370,7 @@ $aria = fn(string $champ, string $idErreur) =>
                             <button type="button" class="pc-ligne__modifier" aria-controls="form-themes"
                                     aria-expanded="<?= $ouvert === 'themes' ? 'true' : 'false' ?>" aria-label="Modifier les thèmes favoris">Modifier</button>
                         </div>
-                        <form class="pc-formulaire" id="form-themes" method="post" action="parametres-compte.php" <?= $cache('themes') ?>>
+                        <form class="pc-formulaire" id="form-themes" method="post" action="parametresCompte.php" <?= $cache('themes') ?>>
                             <input type="hidden" name="csrf" value="<?= e($jeton) ?>">
                             <input type="hidden" name="action" value="themes">
                             <fieldset class="pc-champ">
@@ -397,7 +396,7 @@ $aria = fn(string $champ, string $idErreur) =>
                 <section class="pc-photo" aria-labelledby="titrePhoto">
                     <h2 class="pc-sr-only" id="titrePhoto">Image de profil</h2>
 
-                    <form method="post" action="parametres-compte.php" enctype="multipart/form-data" id="formPhoto" class="pc-photo__form">
+                    <form method="post" action="parametresCompte.php" enctype="multipart/form-data" id="formPhoto" class="pc-photo__form">
                         <input type="hidden" name="csrf" value="<?= e($jeton) ?>">
                         <input type="hidden" name="action" value="photo">
 
@@ -417,7 +416,7 @@ $aria = fn(string $champ, string $idErreur) =>
                     </form>
 
                     <?php if (!empty($utilisateur['photoProfil'])): ?>
-                        <form method="post" action="parametres-compte.php" class="pc-photo__retirer">
+                        <form method="post" action="parametresCompte.php" class="pc-photo__retirer">
                             <input type="hidden" name="csrf" value="<?= e($jeton) ?>">
                             <button type="submit" name="action" value="retirerPhoto" class="pc-lien-bouton">Retirer l'image</button>
                         </form>
@@ -433,7 +432,7 @@ $aria = fn(string $champ, string $idErreur) =>
                         <span>Supprimer mon compte</span>
                     </button>
 
-                    <form class="pc-formulaire pc-formulaire--danger" id="form-supprimer" method="post" action="parametres-compte.php" <?= $cache('supprimer') ?>>
+                    <form class="pc-formulaire pc-formulaire--danger" id="form-supprimer" method="post" action="parametresCompte.php" <?= $cache('supprimer') ?>>
                         <input type="hidden" name="csrf" value="<?= e($jeton) ?>">
                         <input type="hidden" name="action" value="supprimer">
                         <p class="pc-suppression__texte">
@@ -460,6 +459,6 @@ $aria = fn(string $champ, string $idErreur) =>
 
     <?php afficherPiedDePage(); ?>
 
-    <script src="<?= e(urlVersionnee('js/parametres-compte.js')) ?>"></script>
+    <script src="<?= e(urlVersionnee('js/parametresCompte.js')) ?>"></script>
 </body>
 </html>

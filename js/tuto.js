@@ -1,14 +1,15 @@
-import { NbtFile, Structure, StructureRenderer } from './bibliotheques3d.js';
+// ?v= sur les imports : augmenter le numéro quand le fichier importé change (cache), le même partout où il est importé
+import { NbtFile, Structure, StructureRenderer } from './bibliotheques3d.js?v=1';
 import { chargerRessources } from './chargerRessources.js?v=2'; // ?v= : changer le numéro à chaque modification du fichier (cache)
-import { creerMatriceVue } from './creerMatriceVue.js';
-import { structureJusquA } from './structureJusquA.js';
-import { compterBlocsCouche } from './compterBlocsCouche.js';
+import { creerMatriceVue } from './creerMatriceVue.js?v=1';
+import { structureJusquA } from './structureJusquA.js?v=1';
+import { compterBlocsCouche } from './compterBlocsCouche.js?v=1';
 import { formaterStacks } from './formaterStacks.js?v=2'; // ?v= : changer le numéro à chaque modification du fichier (cache)
-import { creerMatriceVuePremierePersonne } from './creerMatriceVuePremierePersonne.js';
-import { creerGrilleCollision } from './creerGrilleCollision.js';
-import { deplacerJoueur, degagerJoueur } from './deplacerJoueur.js';
-import { normaliserStructureDeepslate } from './normaliserStructure.js';
-import { limiterEloignement } from './limiterEloignement.js';
+import { creerMatriceVuePremierePersonne } from './creerMatriceVuePremierePersonne.js?v=1';
+import { creerGrilleCollision } from './creerGrilleCollision.js?v=1';
+import { deplacerJoueur, degagerJoueur } from './deplacerJoueur.js?v=1';
+import { normaliserStructureDeepslate } from './normaliserStructure.js?v=1';
+import { limiterEloignement } from './limiterEloignement.js?v=1';
 
 /* =========================================================
    Réglages
@@ -19,8 +20,7 @@ const FACTEUR_ZOOM     = 1.2;                // zoom des boutons, du clavier et 
 const INCLINAISON_MAX  = Math.PI / 2 - 0.05; // évite de passer sous la structure
 const SENSIBILITE_SOURIS = 0.0025;           // vue Minecraft : radians par pixel
 const DELAI_DOUBLE_ESPACE = 300;             // ms entre deux appuis pour basculer le vol
-const MARGE_ELOIGNEMENT = 16;                // vue Minecraft : blocs autorisés autour de la structure
-const DUREE_MESSAGE_LIMITE = 2000;           // ms d'affichage du message « Limite atteinte »
+const MARGE_ELOIGNEMENT = 32;                // vue Minecraft : blocs autorisés autour de la structure
 const TOUCHES_JEU = new Set([
   'KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'ShiftRight',
   'ControlLeft', 'ControlRight', 'KeyF', 'KeyN', 'F3',
@@ -52,7 +52,6 @@ const touches = new Set();      // touches enfoncées (e.code)
 let idBoucle = null;
 let dernierTemps = 0;
 let dernierEspace = 0;
-let minuteurLimite = null;      // cache le message « Limite atteinte »
 
 // Easter egg : écran de débogage F3, comme dans Minecraft
 let panneauF3 = null;
@@ -227,20 +226,12 @@ function basculerNoClip() {
   afficherModeDeplacement();
 }
 
-// Message affiché quelques secondes quand le joueur touche la limite d'éloignement
-function afficherMessageLimite() {
-  const message = document.getElementById('limiteMinecraft');
-  message.hidden = false;
-  clearTimeout(minuteurLimite);
-  minuteurLimite = setTimeout(() => { message.hidden = true; }, DUREE_MESSAGE_LIMITE);
-}
-
 function boucleMinecraft(temps) {
   const duree = Math.min((temps - dernierTemps) / 1000, 0.05); // au plus 50 ms par image
   dernierTemps = temps;
 
   deplacerJoueur(joueur, touches, duree, estSolide, noClip);
-  if (limiterEloignement(joueur, taille, MARGE_ELOIGNEMENT)) afficherMessageLimite();
+  limiterEloignement(joueur, taille, MARGE_ELOIGNEMENT); // mur invisible autour de la structure
   dessiner();
   if (panneauF3) mettreAJourF3(temps);
 
@@ -329,8 +320,6 @@ function sortirModeMinecraft() {
   document.getElementById('visionneuse').classList.remove('tuto3d-visionneuse--minecraft');
   document.getElementById('hudMinecraft').hidden = true;
   if (panneauF3) basculerF3(); // on referme l'écran F3
-  clearTimeout(minuteurLimite);
-  document.getElementById('limiteMinecraft').hidden = true;
   demanderDessin(); // retour à la vue orbitale
 }
 

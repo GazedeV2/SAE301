@@ -1,7 +1,8 @@
-import { NbtFile, Structure, StructureRenderer } from './bibliotheques3d.js';
+// ?v= sur les imports : augmenter le numéro quand le fichier importé change (cache), le même partout où il est importé
+import { NbtFile, Structure, StructureRenderer } from './bibliotheques3d.js?v=1';
 import { chargerRessources } from './chargerRessources.js?v=2'; // ?v= : changer le numéro à chaque modification du fichier (cache)
-import { creerMatriceVue } from './creerMatriceVue.js';
-import { normaliserStructureDeepslate } from './normaliserStructure.js';
+import { creerMatriceVue } from './creerMatriceVue.js?v=1';
+import { normaliserStructureDeepslate } from './normaliserStructure.js?v=1';
 
 /* =========================================================
    Aperçu 3D d'un fichier .nbt (page publier.php)

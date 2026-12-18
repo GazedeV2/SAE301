@@ -1,9 +1,8 @@
 <?php
 require_once __DIR__ . '/fonctions/demarrerSession.php';
-require_once __DIR__ . '/fonctions/afficherLienEspaceAdmin.php';
 demarrerSession();
 require_once __DIR__ . '/config/config.php';
-require_once __DIR__ . '/constantes.php';
+require_once __DIR__ . '/config/constantes.php';
 require_once __DIR__ . '/fonctions/chargerPreferences.php';
 require_once __DIR__ . '/fonctions/attributsPreferences.php';
 
@@ -112,7 +111,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
       <div class="profil__texte">
         <h1 class="profil__pseudo">
           <?= e($utilisateur['pseudo']) ?>
-          <a href="parametres-compte.php" class="profil__parametres" aria-label="Paramètres du compte"></a>
+          <a href="parametresCompte.php" class="profil__parametres" aria-label="Paramètres du compte"></a>
         </h1>
         <p class="profil__infos"><?= e(implode(' · ', $infos)) ?></p>
       </div>

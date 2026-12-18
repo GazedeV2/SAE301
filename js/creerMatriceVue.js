@@ -1,4 +1,5 @@
-import { mat4 } from './bibliotheques3d.js';
+// ?v= sur les imports : augmenter le numéro quand le fichier importé change (cache), le même partout où il est importé
+import { mat4 } from './bibliotheques3d.js?v=1';
 
 /**
  * Calcule la matrice de vue d'une caméra qui tourne autour du centre de la structure.

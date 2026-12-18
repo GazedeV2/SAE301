@@ -23,7 +23,7 @@ Projet étudiant non commercial, non affilié à Mojang ni à Microsoft.
 - **Compte** :
   - `connexion.php` : connexion et inscription ;
   - `compte.php` : mes tutoriels publiés et mes brouillons ;
-  - `parametres-compte.php` : pseudo, e-mail, mot de passe, image de profil, niveau, thèmes favoris, suppression du compte ;
+  - `parametresCompte.php` : pseudo, e-mail, mot de passe, image de profil, niveau, thèmes favoris, suppression du compte ;
   - `parametres.php` : accessibilité et affichage (mode nuit, contraste élevé, police pour la dyslexie, taille du texte, animations réduites…), notifications et confidentialité.
 - **Notifications** : cloche dans l'en-tête de toutes les pages.
 - **Espace admin** (`admin/`) : tableau de bord et statistiques, signalements et historique des décisions, tutoriels (presets officiels et tutoriels de la communauté, modifiables par l'admin), utilisateurs (suspension), catégories.
@@ -51,11 +51,11 @@ Une connexion Internet est nécessaire : les bibliothèques JavaScript et les te
 ```
 ├── index.php, tutos.php, tuto3D.php, publier.php…   Pages du site
 ├── admin/          Pages de l'espace admin
+├── actions/        Adresses sans page : déconnexion, appels du JavaScript (pseudo disponible, notifications lues)
 ├── fonctions/      Une fonction PHP par fichier (requêtes, affichage, validation…)
 ├── js/             Scripts des pages (un fichier par page, plus des modules pour la 3D)
 ├── css/style.css   La feuille de style unique du site
-├── config/         Connexion à la base de données ($pdo)
-├── constantes.php  Constantes partagées (tailles maximales, rôles…)
+├── config/         Connexion à la base ($pdo, config.php) et constantes partagées (constantes.php)
 ├── BDD/            Script SQL de la base
 ├── donnees/        Données des blocs Minecraft (noms, piles)
 ├── fonts/          Polices (Poppins, Pixelify Sans, OpenDyslexic) et leurs licences
@@ -89,8 +89,8 @@ Fichiers `.nbt` acceptés : blocs de structure Java Edition, à l'ancien format 
 - **PHP** : une fonction par fichier dans `fonctions/`, et chaque texte affiché passe par `e()` (échappement HTML).
 - **CSS** : un seul fichier, `css/style.css`, découpé en parties par page.
 - **JavaScript** : camelCase et programmation événementielle. Les écouteurs sont posés dans une fonction `setupListeners`, lancée après le chargement de la page.
-- **Cache** : charger les CSS et JS avec `urlVersionnee()` pour que les navigateurs prennent toujours la dernière version.
+- **Cache** : charger les CSS et JS avec `urlVersionnee()` pour que les navigateurs prennent toujours la dernière version. Pour les modules JS importés (`import … from './x.js?v=1'`), augmenter le numéro `?v=` quand le fichier change, avec le même numéro dans tous les fichiers qui l'importent.
 - **Accessibilité** : textes alternatifs en français pour les images, navigation au clavier, réglages d'accessibilité respectés (mode nuit, contraste, dyslexie, animations réduites).
 - **Responsive** : flexbox ou grid d'abord, puis media queries.
 - **Médias** : images en `.webp`, vidéos en liens YouTube.
-- **Design** : suivre la maquette. Les marges, boutons, cartes et couleurs communs sont définis par des variables CSS (`--marge-cote`, `--bouton-rayon`, `--titre-1`…), à partir de la page `parametres-compte.php`.
+- **Design** : suivre la maquette. Les marges, boutons, cartes et couleurs communs sont définis par des variables CSS (`--marge-cote`, `--bouton-rayon`, `--titre-1`…), à partir de la page `parametresCompte.php`.

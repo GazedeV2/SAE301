@@ -33,7 +33,7 @@ function afficherNotifications(PDO $pdo, ?int $idUtilisateur, string $racine = '
 
       <section class="site-notifications__fenetre" id="fenetreNotifications" hidden
                aria-labelledby="titreNotifications"
-               data-url="<?= $racine ?>notifications-lues.php"
+               data-url="<?= $racine ?>actions/marquerLues.php"
                data-jeton="<?= e(jetonCsrf()) ?>"
                data-non-lues="<?= $nbNonLues ?>">
         <div class="site-notifications__haut">

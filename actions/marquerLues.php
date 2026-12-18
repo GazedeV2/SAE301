@@ -4,11 +4,11 @@
  * marque toutes les notifications de l'utilisateur comme lues.
  * Requête POST avec le champ « jeton ». Réponse JSON : {"ok": true}
  */
-require_once __DIR__ . '/fonctions/demarrerSession.php';
+require_once __DIR__ . '/../fonctions/demarrerSession.php';
 demarrerSession();
-require_once __DIR__ . '/config/config.php';
-require_once __DIR__ . '/fonctions/verifierJetonCsrf.php';
-require_once __DIR__ . '/fonctions/marquerNotificationsLues.php';
+require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../fonctions/verifierJetonCsrf.php';
+require_once __DIR__ . '/../fonctions/marquerNotificationsLues.php';
 
 header('Content-Type: application/json; charset=utf-8');
 

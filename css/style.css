@@ -93,7 +93,7 @@ html[data-animations="reduites"] *::after {
 /* ----- Variables de la charte graphique ----- */
 :root {
   /* Couleurs de la charte */
-  --vert-herbe: #4a8a2a;          /* vert foncé unique du site (parametres-compte.php) */
+  --vert-herbe: #4a8a2a;          /* vert foncé unique du site (parametresCompte.php) */
   --vert-foret: #4a8a2a;
   --marron-terre: #8B5A2B;
   --parchemin: #F3E3B8;
@@ -1348,7 +1348,7 @@ html[data-mode="nuit"] .publier .apercu-nbt {
 
   --largeur-max: 1080px;
 
-  /* Boutons et cartes : mêmes coins, contours et texte partout (repris de parametres-compte.php) */
+  /* Boutons et cartes : mêmes coins, contours et texte partout (repris de parametresCompte.php) */
   --bouton-rayon: 10px;
   --bouton-bord: 2px;
   --bouton-taille: 0.88rem;
@@ -1361,7 +1361,7 @@ html[data-mode="nuit"] .publier .apercu-nbt {
   --titre-2: 1.5rem;
   --titre-3: 1.125rem;
 
-  /* Marges communes à toutes les pages (reprises de parametres-compte.php) */
+  /* Marges communes à toutes les pages (reprises de parametresCompte.php) */
   --marge-cote: clamp(1.25rem, 3.2vw, 3rem);   /* bords de l'écran → contenu */
   --largeur-contenu: 1420px;
   --marge-haut-contenu: 3rem;                  /* en-tête → contenu */
@@ -3289,26 +3289,6 @@ html[data-mode="nuit"] .tuto3d-zone-molette--active {
   background: rgba(0, 0, 0, 0.45);
 }
 
-/* Message quand on touche la limite d'éloignement autour de la structure */
-.tuto3d-hud__limite {
-  position: absolute;
-  top: 25%;
-  left: 50%;
-  width: max-content;
-  max-width: calc(100% - 2rem);
-  margin: 0;
-  padding: 0.4rem 0.8rem;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #ffdd55;
-  text-align: center;
-  transform: translateX(-50%);
-}
-
-.tuto3d-hud__limite[hidden] {
-  display: none;
-}
-
 .tuto3d-hud__aide {
   position: absolute;
   bottom: 0.75rem;
@@ -3562,7 +3542,7 @@ html[data-mode="nuit"] .tuto3d-zone-molette--active {
    PAGE « PERSONNALISER MON EXPÉRIENCE » (parametres.php)
 
    Toutes les règles commencent par .parametres (la classe du <main>).
-   La page « Paramètres du compte » (parametres-compte.php) a aussi
+   La page « Paramètres du compte » (parametresCompte.php) a aussi
    cette classe et les mêmes composants : c'est voulu, les deux pages
    ont le même style sur la maquette.
    ========================================================= */
@@ -3625,7 +3605,7 @@ html[data-mode="nuit"] .tuto3d-zone-molette--active {
   gap: var(--espace-3);
 }
 
-/* ----- Illustration : la tour, comme sur parametres-compte.php ----- */
+/* ----- Illustration : la tour, comme sur parametresCompte.php ----- */
 /* La colonne prend toute la hauteur des réglages : la tour est posée en bas */
 .parametres__illustration {
   position: relative;
@@ -4536,7 +4516,7 @@ html[data-contraste="eleve"] {
 
 /* =========================================================
    PARTIE : PAGES DE TEXTE DU PIED DE PAGE
-   (reglement.php, mentions-legales.php, cgu.php, confidentialite.php, a-propos.php, contact.php)
+   (reglement.php, mentionsLegales.php, cgu.php, confidentialite.php, aPropos.php, contact.php)
    Wireframe : texte à gauche avec titre + logo, grand build à droite.
    Fond terracotta du body (règle commune). Toutes les règles sont limitées à .page-texte.
    ========================================================= */
@@ -4633,15 +4613,6 @@ html[data-mode="nuit"] .page-texte .texte__contenu a {
   border-radius: 4px;
   background: rgba(0, 0, 0, 0.08);
   font-size: 0.9em;
-}
-
-/* Informations que seule l'équipe peut remplir */
-.page-texte .a-completer {
-  padding: 0.1rem 0.35rem;
-  border-radius: 4px;
-  background: var(--or);
-  color: #1b1b1f;
-  font-style: italic;
 }
 
 /* ----- Grand build (décoratif), fixe en haut à droite : il défile avec la page ----- */
@@ -5068,13 +5039,6 @@ html[data-mode="nuit"] .page-texte .texte__contenu a {
 
 .admin .admin__aide a:hover {
   color: var(--vert-survol);
-}
-
-/* Variante « attention » : triangle jaune */
-.admin .admin__aide--attention::before {
-  content: "";
-  border-radius: 0;
-  background: url("../images/icone_attention.webp") center / contain no-repeat;
 }
 
 /* Lien souligné en vert foncé (« Voir l'historique des décisions ») */
@@ -5611,7 +5575,7 @@ html[data-mode="nuit"] .page-texte .texte__contenu a {
    D'après le travail de Lilou (ancien css/stylesignalement)
    ========================================================= */
 
-/* Ligne cliquable : elle ouvre le contenu signalé (js/admin-signalements.js) */
+/* Ligne cliquable : elle ouvre le contenu signalé (js/adminSignalements.js) */
 .admin .signalements tr[data-href] {
   cursor: pointer;
 }
@@ -5717,7 +5681,7 @@ html[data-mode="nuit"] .page-texte .texte__contenu a {
 }
 
 /* =========================================================
-   PARTIE : PAGE PARAMÈTRES DU COMPTE (parametres-compte.php)
+   PARTIE : PAGE PARAMÈTRES DU COMPTE (parametresCompte.php)
    Toutes les règles sont limitées à .page-parametres-compte.
    ========================================================= */
 .page-parametres-compte {

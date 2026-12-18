@@ -42,7 +42,7 @@ async function verifierPseudo(champ) {
   requeteEnCours?.abort();
   requeteEnCours = new AbortController();
   try {
-    const reponse = await fetch(`pseudo-disponible.php?pseudo=${encodeURIComponent(pseudo)}`,
+    const reponse = await fetch(`actions/verifierPseudo.php?pseudo=${encodeURIComponent(pseudo)}`,
                                 { signal: requeteEnCours.signal });
     const resultat = await reponse.json();
     pseudoPris = !resultat.disponible;

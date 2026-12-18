@@ -1,9 +1,8 @@
 <?php
 require_once __DIR__ . '/fonctions/demarrerSession.php';
-require_once __DIR__ . '/fonctions/afficherLienEspaceAdmin.php';
 demarrerSession();
 require_once __DIR__ . '/config/config.php';
-require_once __DIR__ . '/constantes.php';
+require_once __DIR__ . '/config/constantes.php';
 require_once __DIR__ . '/fonctions/chargerPreferences.php';
 require_once __DIR__ . '/fonctions/attributsPreferences.php';
 
@@ -89,7 +88,7 @@ $adressePage = 'tutos.php' . ($parametresPage ? '?' . http_build_query($parametr
 
 /* =========================================================
    2 bis. Préférences des recommandations (niveau et thèmes favoris)
-   Les mêmes que dans parametres-compte.php, modifiables aussi ici.
+   Les mêmes que dans parametresCompte.php, modifiables aussi ici.
    ========================================================= */
 $difficultes = listesChoix()['difficultes'];
 $categories  = chargerNomsCategories($pdo);

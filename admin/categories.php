@@ -5,11 +5,10 @@
  * viennent directement des données de Minecraft (voir fonctions/infosBloc.php).
  */
 require_once __DIR__ . '/../fonctions/demarrerSession.php';
-require_once __DIR__ . '/../fonctions/afficherLienEspaceAdmin.php';
 require_once __DIR__ . '/../fonctions/afficherIconePoubelle.php';
 demarrerSession();
 require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../constantes.php';
+require_once __DIR__ . '/../config/constantes.php';
 require_once __DIR__ . '/../fonctions/chargerPreferences.php';
 require_once __DIR__ . '/../fonctions/attributsPreferences.php';
 
@@ -202,6 +201,6 @@ $message = $messages[$_GET['message'] ?? ''] ?? null;
 </div>
 
 
-        <script src="<?= e(urlVersionnee('js/admin-categories.js', '../')) ?>"></script>
+        <script src="<?= e(urlVersionnee('js/adminCategories.js', '../')) ?>"></script>
     </body>
 </html>

@@ -3,10 +3,9 @@
  * Espace admin : tableau de bord.
  */
 require_once __DIR__ . '/../fonctions/demarrerSession.php';
-require_once __DIR__ . '/../fonctions/afficherLienEspaceAdmin.php';
 demarrerSession();
 require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../constantes.php';
+require_once __DIR__ . '/../config/constantes.php';
 require_once __DIR__ . '/../fonctions/chargerPreferences.php';
 require_once __DIR__ . '/../fonctions/attributsPreferences.php';
 

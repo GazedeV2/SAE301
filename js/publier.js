@@ -1,7 +1,8 @@
 // Bibliothèque de lecture NBT (gère seule les fichiers compressés en gzip)
 import { read } from 'https://cdn.jsdelivr.net/npm/nbtify@2.2.0/+esm';
-import { analyserStructure } from './analyserStructure.js';
-import { normaliserStructure } from './normaliserStructure.js';
+// ?v= sur les imports : augmenter le numéro quand le fichier importé change (cache), le même partout où il est importé
+import { analyserStructure } from './analyserStructure.js?v=1';
+import { normaliserStructure } from './normaliserStructure.js?v=1';
 
 /* =========================================================
    Données partagées entre les gestionnaires
