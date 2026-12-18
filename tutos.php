@@ -39,9 +39,9 @@ $libellesTailles = [
 
 // Tranches de temps (tempsEstime est supposé en minutes)
 $tranchesTemps = [
-    'court' => ['libelle' => 'Moins d\'1 h', 'sql' => 'c.tempsEstime < 60'],
-    'moyen' => ['libelle' => '1 h à 3 h',    'sql' => 'c.tempsEstime BETWEEN 60 AND 180'],
-    'long'  => ['libelle' => 'Plus de 3 h',  'sql' => 'c.tempsEstime > 180'],
+    'court' => ['libelle' => '-1 heure',      'sql' => 'c.tempsEstime < 60'],
+    'moyen' => ['libelle' => '1 à 3 heures',  'sql' => 'c.tempsEstime BETWEEN 60 AND 180'],
+    'long'  => ['libelle' => '+3 heures',     'sql' => 'c.tempsEstime > 180'],
 ];
 
 /* =========================================================
@@ -137,7 +137,7 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
   <form class="filtres" method="get" action="tutos.php">
     <input type="search" name="q" class="filtres__recherche" placeholder="Recherche..."
            aria-label="Rechercher un tutoriel" value="<?= e($recherche) ?>">
-    <a href="tutos.php" class="filtre<?= $aucunFiltre ? ' filtre--actif' : '' ?>">Tout</a>
+    <a href="tutos.php" class="filtre filtres__reinitialiser"<?= $aucunFiltre ? ' aria-disabled="true"' : '' ?>>Réinitialiser</a>
     <?php
       afficherSelect('dimension',  'Dimension',  $listeSimple($options['dimension']),  $filtres['dimension']);
       afficherSelect('difficulte', 'Difficulté', $listeSimple($options['difficulte']), $filtres['difficulte']);

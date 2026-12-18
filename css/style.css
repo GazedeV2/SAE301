@@ -4158,7 +4158,7 @@ html[data-contraste="eleve"] {
   color: var(--gris-texte);
 }
 
-/* Lien « Tout » et listes déroulantes : pastilles arrondies */
+/* Lien « Réinitialiser » et listes déroulantes : pastilles arrondies */
 .tutos .filtre {
   display: inline-flex;
   align-items: center;
@@ -4186,6 +4186,23 @@ html[data-contraste="eleve"] {
   background-color: var(--vert-foret);
   border-color: var(--vert-foret);
   color: var(--blanc);
+}
+
+/* Nom du filtre à gauche de sa liste (la liste commence par « Tout ») */
+.tutos .filtres__champ {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-1);
+}
+
+.tutos .filtres__nom {
+  font-weight: var(--bouton-gras);
+}
+
+/* « Réinitialiser » sans filtre en cours : rien à effacer, bouton estompé */
+.tutos .filtres__reinitialiser[aria-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
 }
 
 /* Les options de la liste restent noires sur blanc, même si le filtre est actif */
@@ -4382,9 +4399,17 @@ html[data-contraste="eleve"] {
     flex-basis: 100%;
   }
 
-  .tutos .filtre {
+  .tutos .filtre,
+  .tutos .filtres__champ {
     flex: 1 1 auto;
     justify-content: center;
+  }
+
+  /* Le nom au-dessus de sa liste, deux filtres par ligne */
+  .tutos .filtres__champ {
+    flex-basis: 40%;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .tutos .grille {
