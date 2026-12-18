@@ -18,6 +18,9 @@ html[data-mode="nuit"] { --fond: #1e1e24; --texte: #f2ede0; }
 /* Contraste élevé */
 html[data-contraste="eleve"] { --texte: #000; --fond: #fff; }
 
+/* Nuit + contraste élevé : les deux réglages se combinent en « noir pur, texte blanc » */
+html[data-contraste="eleve"][data-mode="nuit"] { --texte: #fff; --fond: #000; }
+
 /* Police dyslexie : OpenDyslexic (licence libre SIL OFL, voir fonts/LICENCE-OpenDyslexic.txt) */
 @font-face {
   font-family: "OpenDyslexic";
@@ -1426,6 +1429,10 @@ html[data-contraste="eleve"] {
   --texte-doux: #000000;
   --surface: #ffffff;
   --vert: #1f5a0a;
+  /* Boutons pleins : vert plus foncé pour que leur texte blanc reste lisible */
+  --vert-herbe: #1f5a0a;
+  --vert-foret: #1f5a0a;
+  --vert-emeraude: #1f5a0a;
   --vert-survol: #143f05;
   --vert-bord: #000000;
   --encadre-fond: #000000;
@@ -1439,6 +1446,35 @@ html[data-contraste="eleve"][data-mode="nuit"] {
   --surface: #000000;
   --surface-entete: #000000;
   --vert-bord: #ffffff;
+}
+
+/* Nuit + contraste élevé : les textes verts ou foncés posés directement sur le fond noir
+   passent en blanc (le vert foncé du contraste élevé y serait illisible) */
+html[data-contraste="eleve"][data-mode="nuit"] .page-connexion .rejoindre__titre,
+html[data-contraste="eleve"][data-mode="nuit"] .tuto3d-panneau__copier,
+html[data-contraste="eleve"][data-mode="nuit"] .tuto3d-panneau__voir-plus,
+html[data-contraste="eleve"][data-mode="nuit"] .page-404 .p404-code {
+  color: #ffffff;
+}
+
+html[data-contraste="eleve"][data-mode="nuit"] .tuto3d-action {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+html[data-contraste="eleve"][data-mode="nuit"] .page-parametres-compte .pc-ligne__modifier,
+html[data-contraste="eleve"][data-mode="nuit"] .admin .admin__aide a,
+html[data-contraste="eleve"][data-mode="nuit"] .admin .lien-aide,
+html[data-contraste="eleve"][data-mode="nuit"] .publier label a {
+  color: #ffffff;
+}
+
+/* Contraste élevé : texte blanc sur le vert plus foncé (lien « Aller au contenu »,
+   pastilles « Publié » / « Actif ») */
+html[data-contraste="eleve"] .site-lien-evitement,
+html[data-contraste="eleve"] .compte .badge--publie,
+html[data-contraste="eleve"] .admin .etat--visible {
+  color: #ffffff;
 }
 
 html[data-contraste="eleve"] a {
@@ -2596,8 +2632,8 @@ html[data-contraste="eleve"] .page-tuto3d {
 
 .tuto3d-onglet--actif,
 .tuto3d-onglet--actif:hover {
-  background: #4a8a2a;
-  border-color: #4a8a2a;
+  background: var(--vert-herbe);   /* #4a8a2a ; plus foncé en contraste élevé */
+  border-color: var(--vert-herbe);
   color: #ffffff;
 }
 
@@ -5597,6 +5633,12 @@ html[data-contraste="eleve"][data-mode="nuit"] .page-parametres-compte {
   --pc-surface: #000000;
   --pc-surface-entete: #000000;
   --pc-vert-bord: #ffffff;
+  --pc-danger: #ff7b7b;   /* rouge éclairci : le rouge habituel est trop sombre sur le noir */
+}
+
+/* Bouton rouge plein (confirmation de suppression) : texte noir sur le rouge éclairci */
+html[data-contraste="eleve"][data-mode="nuit"] .page-parametres-compte .pc-btn--danger {
+  color: #000000;
 }
 
 html[data-police="dyslexie"] .page-parametres-compte {
