@@ -10,7 +10,7 @@ function afficherMenuAdmin(string $pageActive, int $nbSignalements): void
     $liens = [
         'index.php'        => ['Tableau de bord', 'tableau'],
         'signalements.php' => ['Signalements', 'signalements'],
-        'presets.php'      => ['Presets officiels', 'presets'],
+        'presets.php'      => ['Tutoriels', 'presets'],
         'utilisateurs.php' => ['Utilisateurs', 'utilisateurs'],
         'categories.php'   => ['Catégories', 'categories'],
     ];

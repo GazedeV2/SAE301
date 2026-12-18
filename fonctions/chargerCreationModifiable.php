@@ -2,13 +2,13 @@
 /**
  * Charge une création pour la modifier, avec ses captures
  * (miniature d'abord) et son nombre de types de blocs déjà enregistrés.
- * On peut modifier ses propres créations ; un admin ($estAdmin) peut aussi
- * modifier tous les presets officiels, quel que soit l'admin qui les a créés.
+ * On peut modifier ses propres créations ; un admin ($estAdmin) peut modifier
+ * toutes les créations (presets officiels et tutoriels de la communauté).
  * Renvoie null si elle n'existe pas ou n'est pas modifiable par l'utilisateur.
  */
 function chargerCreationModifiable(PDO $pdo, int $idCreation, int $idUtilisateur, bool $estAdmin = false): ?array
 {
-    $droits = $estAdmin ? '(c.idUtilisateur = ? OR c.estPreset = 1)' : 'c.idUtilisateur = ?';
+    $droits = $estAdmin ? '(c.idUtilisateur = ? OR 1 = 1)' : 'c.idUtilisateur = ?';
 
     $req = $pdo->prepare('
         SELECT c.*,

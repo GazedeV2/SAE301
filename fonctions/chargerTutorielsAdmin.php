@@ -1,25 +1,28 @@
 <?php
 /**
- * Presets officiels pour l'espace admin (tous statuts), avec leur miniature
- * et leur nombre de visites. $recherche filtre sur le titre.
+ * Tutoriels pour la page « Tutoriels » de l'espace admin (tous statuts), avec leur
+ * auteur, leur miniature et leur nombre de visites.
+ * $presets : true pour les presets officiels, false pour les tutoriels de la communauté.
+ * $recherche filtre sur le titre.
  */
-function chargerPresets(PDO $pdo, string $recherche = ''): array
+function chargerTutorielsAdmin(PDO $pdo, bool $presets, string $recherche = ''): array
 {
+    $parametres = [$presets ? 1 : 0];
     $filtre = '';
-    $parametres = [];
     if ($recherche !== '') {
         $filtre = 'AND c.titre LIKE ?';
         $parametres[] = '%' . addcslashes($recherche, '%_\\') . '%';
     }
 
     $req = $pdo->prepare('
-        SELECT c.idCreation, c.titre, c.dimension, c.difficulte, c.lienVideo, c.statut,
+        SELECT c.idCreation, c.titre, c.dimension, c.difficulte, c.lienVideo, c.statut, u.pseudo,
                (SELECT cap.url FROM capture cap
                  WHERE cap.idCreation = c.idCreation
                  ORDER BY cap.idCapture LIMIT 1)                                 AS apercuUrl,
                (SELECT COUNT(*) FROM visite v WHERE v.idCreation = c.idCreation) AS nbVisites
         FROM creation c
-        WHERE c.estPreset = 1 ' . $filtre . '
+        JOIN utilisateur u ON u.idUtilisateur = c.idUtilisateur
+        WHERE c.estPreset = ? ' . $filtre . '
         ORDER BY c.titre ASC
     ');
     $req->execute($parametres);

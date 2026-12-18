@@ -61,6 +61,9 @@ $modification = $existante !== null;
 $modePreset   = $modification ? (bool) $existante['estPreset'] : ($presetDemande && $estAdmin);
 $dejaPublie   = $modification && in_array($existante['statut'], [STATUT_PUBLIE, STATUT_MASQUE], true);
 $estMasque    = $modification && $existante['statut'] === STATUT_MASQUE;
+// Un admin modifie le tutoriel d'un membre (page « Tutoriels » de l'espace admin)
+$editionAdmin = $modification && !$modePreset && $estAdmin
+    && (int) $existante['idUtilisateur'] !== $idUtilisateur;
 
 // Captures déjà enregistrées : la miniature d'un côté, les autres de l'autre
 $miniatureExistante = null;
@@ -148,7 +151,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!in_array($taille, $listes['tailles'], true)) {
             $taille = '';
         }
-        if ($publier && !$valeurs['cgu']) {
+        // L'admin qui corrige le tutoriel d'un membre ne certifie pas des captures qui ne sont pas à lui
+        if ($publier && !$valeurs['cgu'] && !$editionAdmin) {
             $erreurs[] = 'Tu dois certifier que les captures sont à toi et accepter les CGU.';
         }
 
@@ -265,7 +269,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
 
                 // Redirection pour éviter un double envoi en cas d'actualisation
-                if ($modePreset) {
+                if ($modePreset || $editionAdmin) {
                     header('Location: admin/presets.php?message=' . ($publier ? 'publie' : 'brouillon'));
                 } else {
                     header('Location: tuto3D.php?id=' . $idCreation . ($publier ? '&publie=1' : '&brouillon=1'));
@@ -288,6 +292,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 if ($modePreset) {
     $titrePage = $modification ? 'Modifier le preset officiel' : 'Ajouter un preset officiel';
+} elseif ($editionAdmin) {
+    $titrePage = 'Modifier un tutoriel de la communauté';
 } else {
     $titrePage = $dejaPublie ? 'Modifier mon tutoriel' : 'Publier mon tutoriel';
 }
@@ -309,8 +315,8 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
 
   <div class="publier__entete">
     <h1 class="publier__titre"><?= $titrePage ?></h1>
-    <?php if ($modePreset): ?>
-      <a href="admin/presets.php" class="lien-aide">← Retour aux presets officiels</a>
+    <?php if ($modePreset || $editionAdmin): ?>
+      <a href="admin/presets.php" class="lien-aide">← Retour aux tutoriels de l'espace admin</a>
     <?php endif; ?>
     <!-- Relance le guide en 6 étapes (js/tutoPublier.js) -->
     <button type="button" class="lien-aide" data-tuto="relancer" aria-haspopup="dialog">Comment publier mon tutoriel ?</button>
@@ -468,10 +474,12 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
         </div>
       </div>
 
+      <?php if (!$editionAdmin): ?>
       <div class="champ champ--case">
         <input type="checkbox" id="cgu" name="cgu" required <?= $valeurs['cgu'] ? 'checked' : '' ?>>
         <label for="cgu">Je certifie que les captures sont à moi et j'accepte les <a href="cgu.php">CGU</a> *</label>
       </div>
+      <?php endif; ?>
 
       <div class="publier__actions">
         <!-- formnovalidate : un brouillon n'a besoin que du titre et du fichier .nbt -->

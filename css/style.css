@@ -4976,6 +4976,18 @@ html[data-mode="nuit"] .page-texte .texte__contenu a {
 }
 
 /* Miniature de la construction (fond bleu ciel si pas d'image) */
+/* Page « Tutoriels » : une section par type (presets officiels, communauté) */
+.admin .presets__section + .presets__section {
+  margin-top: var(--espace-6);
+}
+
+.admin .presets__section-titre {
+  margin: 0 0 var(--espace-2);
+  font-family: var(--police-texte);
+  font-size: var(--titre-2);
+  font-weight: 700;
+}
+
 .admin .presets__miniature {
   display: inline-block;
   width: 64px;
