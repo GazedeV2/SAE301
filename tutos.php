@@ -16,6 +16,14 @@ require_once __DIR__ . '/fonctions/afficherSection.php';
 require_once __DIR__ . '/fonctions/afficherSelect.php';
 require_once __DIR__ . '/fonctions/afficherEnTete.php';
 require_once __DIR__ . '/fonctions/afficherPiedDePage.php';
+require_once __DIR__ . '/fonctions/jetonCsrf.php';
+require_once __DIR__ . '/fonctions/verifierJetonCsrf.php';
+require_once __DIR__ . '/fonctions/listesChoix.php';
+require_once __DIR__ . '/fonctions/chargerNomsCategories.php';
+require_once __DIR__ . '/fonctions/chargerThemesFavoris.php';
+require_once __DIR__ . '/fonctions/enregistrerThemesFavoris.php';
+require_once __DIR__ . '/fonctions/enregistrerPreferences.php';
+require_once __DIR__ . '/fonctions/afficherReglagesRecommandations.php';
 
 // Utilisateur connecté (null si visiteur)
 $idUtilisateur = isset($_SESSION['idUtilisateur']) ? (int) $_SESSION['idUtilisateur'] : null;
@@ -75,6 +83,43 @@ if ($easterEgg) {
 
 $aucunFiltre = !array_filter($filtres);
 
+// Adresse de la page avec les filtres en cours (pour y revenir après un enregistrement)
+$parametresPage = array_filter(['q' => $recherche] + $filtres, fn($v) => $v !== '');
+$adressePage = 'tutos.php' . ($parametresPage ? '?' . http_build_query($parametresPage) : '');
+
+/* =========================================================
+   2 bis. Préférences des recommandations (niveau et thèmes favoris)
+   Les mêmes que dans parametres-compte.php, modifiables aussi ici.
+   ========================================================= */
+$difficultes = listesChoix()['difficultes'];
+$categories  = chargerNomsCategories($pdo);
+$niveau = null;
+$themes = [];
+
+if ($idUtilisateur !== null) {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST'
+        && ($_POST['action'] ?? '') === 'preferences'
+        && verifierJetonCsrf($_POST['csrf'] ?? null)
+    ) {
+        $choixNiveau = (string) ($_POST['niveau'] ?? '');
+        $preferencesCompte = chargerPreferences($pdo, $idUtilisateur);
+        $preferencesCompte['niveau'] = in_array($choixNiveau, $difficultes, true) ? $choixNiveau : null;
+        enregistrerPreferences($pdo, $idUtilisateur, $preferencesCompte);
+
+        $choixThemes = array_values(array_intersect((array) ($_POST['themes'] ?? []), $categories));
+        enregistrerThemesFavoris($pdo, $idUtilisateur, $choixThemes);
+
+        // Redirection : un rechargement de la page ne renvoie pas le formulaire
+        $separateur = $parametresPage ? '&' : '?';
+        header('Location: ' . $adressePage . $separateur . 'preferences=ok#recommandations');
+        exit;
+    }
+
+    $niveau = chargerPreferences($pdo, $idUtilisateur)['niveau'] ?: null;
+    $themes = chargerThemesFavoris($pdo, $idUtilisateur);
+}
+$preferencesEnregistrees = ($_GET['preferences'] ?? '') === 'ok';
+
 /* =========================================================
    3. Contenu de chaque section
    ========================================================= */
@@ -90,16 +135,29 @@ $favoris = [];
 
 if ($idUtilisateur !== null) {
     // Mes recommandations : thèmes favoris ou niveau de l'utilisateur,
-    // hors de ses propres créations et de ses favoris
+    // hors de ses propres créations et de ses favoris.
+    // Tri : d'abord les tutos qui correspondent au thème ET au niveau, puis les plus aimés.
+    // (les deux derniers paramètres sont ceux du ORDER BY, qui vient après le WHERE)
     $recommandations = chargerCreations(
         $pdo, $filtres, $tranchesTemps,
         'c.idUtilisateur <> ?
          AND (c.categorie IN (SELECT tf.theme FROM themefavori tf WHERE tf.idUtilisateur = ?)
               OR c.difficulte = (SELECT p.niveau FROM preference p WHERE p.idUtilisateur = ?))
          AND c.idCreation NOT IN (SELECT f.idCreation FROM favori f WHERE f.idUtilisateur = ?)',
-        [$idUtilisateur, $idUtilisateur, $idUtilisateur, $idUtilisateur],
-        'nbAimes DESC, c.dateCreation DESC'
+        [$idUtilisateur, $idUtilisateur, $idUtilisateur, $idUtilisateur, $idUtilisateur, $idUtilisateur],
+        'COALESCE(c.categorie IN (SELECT tf.theme FROM themefavori tf WHERE tf.idUtilisateur = ?), 0)
+         + COALESCE(c.difficulte = (SELECT p.niveau FROM preference p WHERE p.idUtilisateur = ?), 0) DESC,
+         nbAimes DESC, c.dateCreation DESC'
     );
+
+    // Message de la section vide, selon la situation
+    if ($niveau === null && !$themes) {
+        $messageRecommandations = 'Choisis ton niveau ou tes thèmes favoris pour recevoir des recommandations.';
+    } elseif (!$aucunFiltre) {
+        $messageRecommandations = 'Aucune recommandation ne correspond à ta recherche.';
+    } else {
+        $messageRecommandations = 'Aucun tutoriel ne correspond à tes préférences pour l\'instant.';
+    }
 
     // Favoris : les plus récemment ajoutés d'abord
     $favoris = chargerCreations(
@@ -155,7 +213,13 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
 
   <?php if ($idUtilisateur !== null): ?>
     <!-- ===== Mes recommandations ===== -->
-    <?php afficherSection('Mes recommandations', $recommandations, 'Ajoute des thèmes favoris dans ton profil pour recevoir des recommandations.'); ?>
+    <?php
+      afficherSection('Mes recommandations', $recommandations, $messageRecommandations, 'recommandations',
+          fn() => afficherReglagesRecommandations(
+              $niveau, $themes, $difficultes, $categories, jetonCsrf(), $adressePage . '#recommandations', $preferencesEnregistrees
+          )
+      );
+    ?>
 
     <!-- ===== Favoris ===== -->
     <?php afficherSection('Favoris', $favoris, 'Tu n\'as encore aucun tutoriel en favori.'); ?>

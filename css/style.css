@@ -4236,6 +4236,101 @@ html[data-contraste="eleve"] {
   font-weight: 600;
 }
 
+/* ----- Rappel et réglage des préférences (section « Mes recommandations ») ----- */
+.tutos .prefs {
+  margin-bottom: var(--espace-3);
+  padding: var(--espace-2);
+  background-color: var(--blanc);
+  border: 2px solid var(--vert);
+  border-radius: var(--arrondi-carte);
+}
+
+.tutos .prefs__rappel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-1) var(--espace-3);
+  margin: 0;
+}
+
+.tutos .prefs__message {
+  margin: var(--espace-1) 0 0;
+  color: var(--vert-foret);
+  font-weight: var(--bouton-gras);
+}
+
+.tutos .prefs__details {
+  margin-top: var(--espace-2);
+}
+
+/* Le bouton « Modifier mes préférences » : même pastille que les filtres, sans triangle */
+.tutos .prefs__details > summary {
+  width: fit-content;
+  list-style: none;
+}
+
+.tutos .prefs__details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tutos .prefs__details[open] > summary {
+  background-color: var(--vert-foret);
+  border-color: var(--vert-foret);
+  color: var(--blanc);
+}
+
+.tutos .prefs__formulaire {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-2);
+  margin-top: var(--espace-2);
+}
+
+.tutos .prefs__champ {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tutos .prefs__nom {
+  margin-bottom: var(--espace-1);
+  padding: 0;
+  font-weight: var(--bouton-gras);
+}
+
+.tutos .prefs__cases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-1);
+}
+
+/* Une case par thème : pastille cliquable en entier */
+.tutos .prefs__case {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--espace-2);
+  border: 2px solid var(--gris-pierre);
+  border-radius: var(--bouton-rayon);
+  cursor: pointer;
+}
+
+.tutos .prefs__case:has(input:checked) {
+  border-color: var(--vert-foret);
+  font-weight: var(--bouton-gras);
+}
+
+.tutos .prefs__case input {
+  margin: 0;
+  accent-color: var(--vert-foret);
+}
+
 /* ----- Grille de cartes : 4 par ligne, 24px d'écart ----- */
 .tutos .grille {
   display: grid;
@@ -4371,6 +4466,7 @@ html[data-contraste="eleve"] {
    :where() garde la priorité à zéro pour ne pas écraser les couleurs prévues */
 :where(
   .tutos .filtres,
+  .tutos .prefs,
   .tutos .carte,
   .tutos .section__vide
 ) {
