@@ -3,7 +3,7 @@ import { chargerRessources } from './chargerRessources.js';
 import { creerMatriceVue } from './creerMatriceVue.js';
 import { structureJusquA } from './structureJusquA.js';
 import { compterBlocsCouche } from './compterBlocsCouche.js';
-import { formaterStacks } from './formaterStacks.js';
+import { formaterStacks } from './formaterStacks.js?v=2'; // ?v= : changer le numéro à chaque modification du fichier (cache)
 import { creerMatriceVuePremierePersonne } from './creerMatriceVuePremierePersonne.js';
 import { creerGrilleCollision } from './creerGrilleCollision.js';
 import { deplacerJoueur, degagerJoueur } from './deplacerJoueur.js';
@@ -427,6 +427,7 @@ async function surClicCopier(e) {
 // --- Souris et clavier sur la vue 3D ---
 function surPointeurBas(e) {
   if (e.button !== 0 || modeMinecraft) return;
+  if (!estDansZoneMolette(e)) return; // hors de la zone en pointillés : on ne tourne pas le modèle
   glissement = { x: e.clientX, y: e.clientY };
   e.currentTarget.setPointerCapture(e.pointerId);
 }
@@ -444,14 +445,34 @@ function surPointeurHaut(e) {
   }
 }
 
+// Vrai si la souris est dans la zone en pointillés (#zoneMolette) : seule cette zone
+// fait tourner (glisser), zoomer (molette) et avancer (double-clic) le modèle.
+// Zone cachée (plein écran, vue Minecraft, écran tactile) : toute la vue 3D compte.
+function estDansZoneMolette(e) {
+  const zone = document.getElementById('zoneMolette');
+  if (!zone || getComputedStyle(zone).display === 'none') return true;
+  const r = zone.getBoundingClientRect();
+  return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+}
+
 function surMolette(e) {
-  e.preventDefault(); // empêche la page de défiler
+  if (!modeMinecraft && !estDansZoneMolette(e)) return; // hors de la zone : la page défile normalement
+  e.preventDefault(); // dans la zone : la page ne défile pas
   if (modeMinecraft) return;
   zoomer(Math.exp(e.deltaY * 0.001));
 }
 
-function surDoubleClic() {
-  if (modeMinecraft) return;
+// La zone en pointillés se renforce quand la souris est dedans,
+// et la main (curseur « grab ») n'apparaît que dans la zone
+function surSurvolVisionneuse(e) {
+  const zone = document.getElementById('zoneMolette');
+  const dedans = e.type === 'pointermove' && estDansZoneMolette(e);
+  zone.classList.toggle('tuto3d-zone-molette--active', dedans);
+  e.currentTarget.style.cursor = dedans || glissement ? '' : 'default';
+}
+
+function surDoubleClic(e) {
+  if (modeMinecraft || !estDansZoneMolette(e)) return;
   zoomer(1 / FACTEUR_ZOOM); // « avancer » vers la structure
 }
 
@@ -612,6 +633,8 @@ function setupListeners() {
   canvas.addEventListener('pointerup', surPointeurHaut);
   canvas.addEventListener('pointercancel', surPointeurHaut);
   canvas.addEventListener('wheel', surMolette, { passive: false });
+  canvas.addEventListener('pointermove', surSurvolVisionneuse);
+  canvas.addEventListener('pointerleave', surSurvolVisionneuse);
   canvas.addEventListener('dblclick', surDoubleClic);
   canvas.addEventListener('keydown', surToucheVisionneuse);
 

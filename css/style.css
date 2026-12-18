@@ -2800,6 +2800,49 @@ html[data-mode="nuit"] .tuto3d-scene:fullscreen {
   border-radius: var(--rayon);
 }
 
+/* ----- Zone en pointillés : la molette y zoome sur le modèle ; en dehors, elle fait défiler la page ----- */
+/* Seule cette zone fait tourner, zoomer et avancer le modèle : elle couvre presque toute
+   la vue 3D, avec une petite marge pour que la molette fasse défiler la page sur les bords */
+.tuto3d-zone-molette {
+  position: absolute;
+  inset: 0.75rem -0.75rem -0.75rem 0.75rem; /* à droite et en bas, la zone dépasse un peu de la vue 3D
+                                          pour laisser une marge autour des boutons */
+  z-index: 1;
+  border: 2px dashed rgba(74, 138, 42, 0.35);
+  border-radius: var(--carte-rayon);
+  pointer-events: none;        /* le glisser et le clic passent à la vue 3D */
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+/* Souris dans la zone : le pointillé se renforce */
+.tuto3d-zone-molette--active {
+  border-color: rgba(74, 138, 42, 0.8);
+  background-color: rgba(74, 138, 42, 0.05);
+}
+
+html[data-mode="nuit"] .tuto3d-zone-molette {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+html[data-mode="nuit"] .tuto3d-zone-molette--active {
+  border-color: rgba(255, 255, 255, 0.7);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Pas de zone en plein écran (la page ne défile plus), en vue Minecraft,
+   avant le chargement de la 3D, ni sur écran tactile (pas de molette) */
+.tuto3d-scene:fullscreen .tuto3d-zone-molette,
+.tuto3d-visionneuse--minecraft .tuto3d-zone-molette,
+.tuto3d-visionneuse:has(#etat3d:not([hidden])) .tuto3d-zone-molette {
+  display: none;
+}
+
+@media (hover: none) {
+  .tuto3d-zone-molette {
+    display: none;
+  }
+}
+
 .tuto3d-visionneuse__aide {
   position: absolute;
   top: 0;

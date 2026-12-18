@@ -354,13 +354,16 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
     <div class="tuto3d-visionneuse" id="visionneuse" data-fichier="<?= e($tuto['fichierNbt']) ?>"
          data-chargement="<?= $preferences['economieDonnees'] ? 'clic' : 'auto' ?>">
       <div class="tuto3d-visionneuse__aide" id="aide3d">
-        <p>Glisse pour tourner · molette pour zoomer · double-clic pour avancer</p>
+        <p>Dans la zone en pointillés : glisse pour tourner · molette pour zoomer · double-clic pour avancer</p>
         <p>Au clavier : flèches pour tourner, + et - pour zoomer</p>
       </div>
 
       <canvas class="tuto3d-visionneuse__canvas" id="canvas3d" tabindex="0"
               aria-label="Aperçu 3D de la construction <?= e($tuto['titre']) ?>"
               aria-describedby="aide3d"></canvas>
+
+      <!-- Zone en pointillés : on y tourne, zoome et avance sur le modèle ; en dehors, la molette fait défiler la page -->
+      <div class="tuto3d-zone-molette" id="zoneMolette" aria-hidden="true"></div>
 
       <p class="tuto3d-visionneuse__etat" id="etat3d" role="status">Chargement de l'aperçu 3D…</p>
       <!-- Mode économie de données : la 3D ne se charge qu'à la demande -->
