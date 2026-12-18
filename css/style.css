@@ -346,9 +346,13 @@ html[data-animations="reduites"] *::after {
   text-decoration: none;
 }
 
-/* Icône engrenage ajoutée en CSS (le lien a déjà son aria-label) */
+/* Icône roue (images/icone-roue.webp, fond transparent) ajoutée en CSS : le lien a déjà son aria-label */
 .compte .profil__parametres::before {
-  content: "⚙";
+  content: "";
+  width: 30px;
+  height: 30px;
+  background: url("../images/icone-roue.webp") center / contain no-repeat;
+  image-rendering: pixelated;
 }
 
 .compte .profil__parametres:hover {

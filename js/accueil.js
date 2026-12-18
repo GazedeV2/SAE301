@@ -13,7 +13,6 @@ const PHRASES = [
   'FEIK!!',
   'ryōiki tenkai',
   'Bye 2026 !',
-  'Im old !',
   'Merry Krissmoss !',
   'Mark !',
   'Blocs.',

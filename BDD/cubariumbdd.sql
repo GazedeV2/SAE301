@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : jeu. 17 déc. 2026 à 15:45
+-- Généré le : ven. 18 déc. 2026 à 09:12
 -- Version du serveur : 10.4.32-MariaDB
--- Version de PHP : 8.0.30
+-- Version de PHP : 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -31,6 +31,13 @@ CREATE TABLE `aime` (
   `idUtilisateur` int(11) NOT NULL,
   `idCreation` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `aime`
+--
+
+INSERT INTO `aime` (`idUtilisateur`, `idCreation`) VALUES
+(1, 1);
 
 -- --------------------------------------------------------
 
@@ -68,7 +75,12 @@ INSERT INTO `bloc` (`idBloc`, `nom`, `texture`, `tailleStack`) VALUES
 (16, 'minecraft:lantern', NULL, 64),
 (17, 'minecraft:stone_brick_stairs', NULL, 64),
 (18, 'minecraft:polished_andesite_stairs', NULL, 64),
-(19, 'minecraft:andesite_wall', NULL, 64);
+(19, 'minecraft:andesite_wall', NULL, 64),
+(20, 'minecraft:netherrack', NULL, 64),
+(21, 'minecraft:stone_bricks', NULL, 64),
+(23, 'minecraft:lava', NULL, 64),
+(24, 'minecraft:stone_brick_slab', NULL, 64),
+(25, 'minecraft:chest', NULL, 64);
 
 -- --------------------------------------------------------
 
@@ -89,7 +101,8 @@ CREATE TABLE `capture` (
 --
 
 INSERT INTO `capture` (`idCapture`, `url`, `texteAlt`, `vue`, `idCreation`) VALUES
-(1, 'uploads/captures/f9ced62f08de932df4578fea185f5f67.png', 'Crâne de squelette pirate – vue d\'ensemble', 'miniature', 1);
+(1, 'uploads/captures/f9ced62f08de932df4578fea185f5f67.png', 'Crâne de squelette pirate – vue d\'ensemble', 'miniature', 1),
+(2, 'uploads/captures/19910bc249ab0899d7dc9faf7dc6bf05.webp', 'Portail en ruine – vue d\'ensemble', 'miniature', 2);
 
 -- --------------------------------------------------------
 
@@ -152,7 +165,13 @@ INSERT INTO `contient` (`idCreation`, `idBloc`, `quantite`) VALUES
 (1, 16, 10),
 (1, 17, 16),
 (1, 18, 18),
-(1, 19, 4);
+(1, 19, 4),
+(2, 12, 11),
+(2, 20, 132),
+(2, 21, 36),
+(2, 23, 2),
+(2, 24, 16),
+(2, 25, 1);
 
 -- --------------------------------------------------------
 
@@ -182,7 +201,8 @@ CREATE TABLE `creation` (
 --
 
 INSERT INTO `creation` (`idCreation`, `titre`, `description`, `fichierNbt`, `categorie`, `dimension`, `difficulte`, `taille`, `tempsEstime`, `lienVideo`, `estPreset`, `statut`, `dateCreation`, `idUtilisateur`) VALUES
-(1, 'Crâne de squelette pirate', 'Build d\'un crâne dans l\'univers des pirates', 'uploads/nbt/d0e224ae2e53397372eb894f14e13e88.nbt', 'Autre', 'Overworld', 'Difficile', 'Grande', 60, NULL, 0, 'publie', '2026-12-17 14:29:39', 3);
+(1, 'Crâne de squelette pirate', 'Build d\'un crâne dans l\'univers des pirates', 'uploads/nbt/d0e224ae2e53397372eb894f14e13e88.nbt', 'Autre', 'Overworld', 'Difficile', 'Grande', 60, NULL, 0, 'publie', '2026-12-17 14:29:39', 3),
+(2, 'Portail en ruine', 'Des portails en ruine se génèrent dans tous les biomes du Nether et de la Surface, sauf les abîmes. Ils peuvent se générer sous terre, sous l\'eau ou exposés à l\'air. S\'ils se génèrent sous terre, ils auront des poches d\'air autour d\'eux. Le terrain naturel autour des portails en ruine est fait en netherrack. Ils généreront également une couche de netherrack en dessous d\'eux.', 'uploads/nbt/77d0de018616de24237f16aa28643bf9.nbt', 'Autre', 'Overworld', 'Facile', 'Petite', 15, 'https://www.youtube.com/watch?reload=9&v=b72iKhiOjfo', 1, 'publie', '2026-12-18 08:53:47', 2);
 
 -- --------------------------------------------------------
 
@@ -218,6 +238,7 @@ CREATE TABLE `favori` (
 --
 
 INSERT INTO `favori` (`idUtilisateur`, `idCreation`, `dateAjout`) VALUES
+(1, 1, '2026-12-17 17:06:10'),
 (3, 1, '2026-12-17 14:46:54');
 
 -- --------------------------------------------------------
@@ -256,6 +277,13 @@ CREATE TABLE `preference` (
   `cookies` varchar(50) NOT NULL DEFAULT 'essentiels',
   `profilVisible` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `preference`
+--
+
+INSERT INTO `preference` (`idUtilisateur`, `niveau`, `reduireAnimations`, `tailleTexte`, `contrasteEleve`, `policeDyslexie`, `modeNuit`, `langue`, `economieDonnees`, `notificationsActives`, `cookies`, `profilVisible`) VALUES
+(1, NULL, 0, 'normale', 0, 0, 0, 'fr', 0, 1, 'essentiels', 1);
 
 -- --------------------------------------------------------
 
@@ -353,7 +381,13 @@ INSERT INTO `visite` (`idVisite`, `idSession`, `dateVisite`, `idUtilisateur`, `i
 (1, 'fai8boham7qst66ts3osjh34ar', '2026-12-17 14:31:11', NULL, 1),
 (2, 'qv7mrj8d68846a8p16s6gij5di', '2026-12-17 14:31:30', NULL, 1),
 (3, '2kgt72duj9ldea1lvpe6mlujo5', '2026-12-17 14:33:33', NULL, 1),
-(4, '99tg3konpuoq9sjudvbckah867', '2026-12-17 14:33:51', NULL, 1);
+(4, '99tg3konpuoq9sjudvbckah867', '2026-12-17 14:33:51', NULL, 1),
+(6, '8o5ub3j8k6gn0drfkfnk92vqri', '2026-12-17 15:50:49', 1, 1),
+(11, 'nkbanlvm7b7pf469iikj1fqc9l', '2026-12-17 17:50:08', 2, 1),
+(12, 'p52n60sk240b6373rn853rgrsg', '2026-12-17 18:00:53', 2, 1),
+(15, 'k70k56v484cdv1uk2scn2ajgds', '2026-12-17 18:26:23', 2, 1),
+(16, 'idekeiro22lgc7pr166gg9f7k2', '2026-12-18 08:32:20', NULL, 1),
+(17, 'eaigecb8hvciig32flifcaiqlc', '2026-12-18 08:32:53', 2, 1);
 
 --
 -- Index pour les tables déchargées
@@ -478,13 +512,13 @@ ALTER TABLE `visite`
 -- AUTO_INCREMENT pour la table `bloc`
 --
 ALTER TABLE `bloc`
-  MODIFY `idBloc` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `idBloc` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT pour la table `capture`
 --
 ALTER TABLE `capture`
-  MODIFY `idCapture` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `idCapture` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT pour la table `categorie`
@@ -496,7 +530,7 @@ ALTER TABLE `categorie`
 -- AUTO_INCREMENT pour la table `creation`
 --
 ALTER TABLE `creation`
-  MODIFY `idCreation` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `idCreation` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT pour la table `decision`
@@ -532,7 +566,7 @@ ALTER TABLE `utilisateur`
 -- AUTO_INCREMENT pour la table `visite`
 --
 ALTER TABLE `visite`
-  MODIFY `idVisite` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `idVisite` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- Contraintes pour les tables déchargées
