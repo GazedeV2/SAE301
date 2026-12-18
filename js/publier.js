@@ -33,6 +33,53 @@ function afficherAnalyse(html, erreur = false) {
 function viderResultatNbt() {
   document.getElementById('blocs').value = '';
   document.getElementById('taille').value = '';
+  document.getElementById('apercuNbt').hidden = true;
+}
+
+/* =========================================================
+   Aperçu 3D du fichier .nbt
+   ========================================================= */
+// Contenu du dernier fichier accepté, et vrai une fois la 3D chargée une première fois
+let donneesApercu = null;
+let apercuCharge = false;
+
+function afficherEtatApercu(message) {
+  const etat = document.getElementById('etatApercu');
+  etat.textContent = message;
+  etat.hidden = message === '';
+}
+
+async function lancerApercu() {
+  document.getElementById('btnApercu').hidden = true;
+  afficherEtatApercu('Chargement de l\'aperçu 3D…');
+  try {
+    // Le moteur 3D (Deepslate) n'est téléchargé que s'il sert
+    const { afficherApercu } = await import('./apercuStructure.js');
+    await afficherApercu(document.getElementById('canvasApercu'), donneesApercu);
+    apercuCharge = true;
+    afficherEtatApercu('');
+  } catch (erreur) {
+    console.error(erreur);
+    afficherEtatApercu('Impossible d\'afficher l\'aperçu 3D de ce fichier.');
+  }
+}
+
+function preparerApercu(donnees) {
+  donneesApercu = donnees;
+  const zone = document.getElementById('apercuNbt');
+  zone.hidden = false;
+
+  // Mode économie de données : on attend un clic avant de charger la 3D
+  if (zone.dataset.chargement === 'clic' && !apercuCharge) {
+    afficherEtatApercu('');
+    document.getElementById('btnApercu').hidden = false;
+    return;
+  }
+  lancerApercu();
+}
+
+function surClicApercu() {
+  lancerApercu();
 }
 
 function refuserNbt(message) {
@@ -54,7 +101,8 @@ async function analyserFichierNbt(fichier) {
   afficherAnalyse('<p>Analyse du fichier…</p>');
 
   try {
-    const nbt = await read(await fichier.arrayBuffer());
+    const donnees = await fichier.arrayBuffer();
+    const nbt = await read(donnees.slice(0)); // copie : l'aperçu 3D relit le fichier ensuite
     // Les fichiers des versions récentes de Minecraft (« id » au lieu de « Name ») sont acceptés aussi
     const { dimensions, taille, blocs, total } = analyserStructure(normaliserStructure(nbt.data));
 
@@ -79,6 +127,7 @@ async function analyserFichierNbt(fichier) {
         <summary>Voir la liste des blocs</summary>
         <ul>${lignes}</ul>
       </details>`);
+    preparerApercu(donnees);
   } catch (erreur) {
     console.error(erreur);
     refuserNbt(erreur instanceof Error && erreur.message.startsWith('Ce fichier')
@@ -208,6 +257,7 @@ function setupListeners() {
   });
 
   document.getElementById('fichierNbt').addEventListener('change', surChangementNbt);
+  document.getElementById('btnApercu').addEventListener('click', surClicApercu);
   document.getElementById('miniature').addEventListener('change', surChangementMiniature);
   document.getElementById('captures').addEventListener('change', surChangementCaptures);
   formulaire.addEventListener('submit', surEnvoiFormulaire);

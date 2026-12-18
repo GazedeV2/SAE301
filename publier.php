@@ -365,6 +365,17 @@ $preferences = chargerPreferences($pdo, $idUtilisateur);
       <?php endif; ?>
 
       <div class="analyse-nbt" id="analyseNbt" aria-live="polite" hidden></div>
+
+      <!-- Aperçu 3D du fichier déposé (js/apercuStructure.js, chargé seulement quand il sert) -->
+      <div class="apercu-nbt" id="apercuNbt" hidden
+           data-chargement="<?= $preferences['economieDonnees'] ? 'clic' : 'auto' ?>">
+        <canvas class="apercu-nbt__canvas" id="canvasApercu" tabindex="0"
+                aria-label="Aperçu 3D de la structure déposée" aria-describedby="aideApercu"></canvas>
+        <p class="apercu-nbt__etat" id="etatApercu" role="status" hidden></p>
+        <!-- Mode économie de données : la 3D ne se charge qu'à la demande -->
+        <button type="button" class="btn apercu-nbt__charger" id="btnApercu" hidden>Afficher l'aperçu 3D</button>
+        <p class="apercu-nbt__aide" id="aideApercu">Glisse ou utilise les flèches pour faire tourner</p>
+      </div>
     </div>
 
     <!-- ===== Informations ===== -->
